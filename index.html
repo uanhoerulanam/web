@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05030d">
+<meta name="description" content="Katalog aplikasi ANKRAIXMOTION: kegunaan, fitur, dan kelebihan tiap aplikasi.">
+<title>Katalog Aplikasi | ANKRAIXMOTION</title>
+<link rel="icon" href="logo.jpg">
+<style>
+:root{--muted:#b4b2d0;--grad:linear-gradient(90deg,#2f6bff,#b43cff)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;color:#f2f4ff;min-height:100vh;
+background:radial-gradient(circle at 0 0,rgba(47,107,255,.34),transparent 50%),radial-gradient(circle at 100% 100%,rgba(180,60,255,.32),transparent 50%),#05030d;background-attachment:fixed}
+main{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 45%,rgba(255,255,255,.09));border:1px solid rgba(255,255,255,.3);box-shadow:0 8px 22px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);border-radius:20px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Header & daftar */
+.top{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:12px}
+.top img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.top b{display:block;font-size:15px}.top small{font-size:11.5px;color:var(--muted)}
+#q{width:100%;padding:13px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-size:15px;outline:0;margin-bottom:10px}
+#q::placeholder{color:#a9a6c4}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px;margin-bottom:6px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#e9ebff;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--grad);border-color:transparent;color:#fff}
+.chip i{font-style:normal;opacity:.7;margin-left:4px;font-size:11px}
+.grid{display:grid;gap:10px}
+.app{display:flex;align-items:center;gap:12px;padding:12px;text-decoration:none;color:#fff}
+.app:active{transform:scale(.985)}
+.lg{width:54px;height:54px;border-radius:15px;flex-shrink:0;overflow:hidden;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+.lg img{width:100%;height:100%;object-fit:cover;display:block}
+.lg.big{width:84px;height:84px;border-radius:22px;font-size:34px;margin:0 auto 10px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.app .tx{min-width:0;flex:1}
+.app b{display:block;font-size:15px}
+.app p{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.pill{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.go{color:var(--muted);font-size:20px}
+.empty{text-align:center;color:var(--muted);font-size:13.5px;padding:34px 14px;line-height:1.6}
+
+/* Detail */
+.back{display:inline-block;color:#cfd6ff;text-decoration:none;font-weight:700;font-size:14px;padding:6px 2px 12px}
+.hero{text-align:center;padding:22px 16px 18px;margin-bottom:12px}
+.hero h1{font-size:24px;margin-bottom:6px}
+.hero .tag{color:#d6d9f7;font-size:14px;line-height:1.5}
+.hero .desc{color:var(--muted);font-size:13px;line-height:1.55;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.st{padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.st b{display:block;font-size:15px}.st span{font-size:11px;color:var(--muted)}
+.cta{display:block;padding:14px;border-radius:14px;text-align:center;text-decoration:none;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+.sec{padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;margin-bottom:10px}
+.sec h3{font-size:14px;margin:14px 0 6px;color:#ffe29a}
+.sec h3:first-of-type{margin-top:2px}
+.shot{width:100%;border-radius:14px;display:block;margin-bottom:10px;border:1px solid rgba(255,255,255,.2)}
+.sec .cap{font-size:13px;color:var(--muted);line-height:1.55}
+ul{list-style:none;display:grid;gap:7px}
+li{font-size:13.5px;line-height:1.5;color:#e4e6fa;display:flex;gap:9px}
+li::before{content:"•";color:#9db7ff;flex-shrink:0}
+.ok li::before{content:"✅";font-size:13px}
+.warn li::before{content:"⚠️";font-size:12px}
+.src{font-size:11.5px;color:#77749a;text-align:center;line-height:1.5;margin:4px 0 14px}
+footer{text-align:center;margin-top:18px;font-size:12px;color:#77749a;line-height:1.7}
+footer a{color:#9db7ff;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+
+  <section id="home">
+    <div class="top card">
+      <img src="logo.jpg" alt="" onerror="this.style.display='none'">
+      <div><b class="grad">Katalog Aplikasi</b><small>Kegunaan, fitur, dan kelebihan tiap aplikasi</small></div>
+    </div>
+    <input id="q" type="search" placeholder="Cari aplikasi..." autocomplete="off">
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="detail" hidden></section>
+
+  <footer>Dibuat oleh <b>TT: ANKRAIXMOTION</b><br><a href="https://ankraixmotionlink.vercel.app" target="_blank" rel="noopener noreferrer">ankraixmotionlink.vercel.app</a></footer>
+</main>
+
+<script>
+/* ============ PENGATURAN ============ */
+const DOWNLOAD = "https://ankraixmotionlink.vercel.app";   /* tujuan tombol "Download di Saluran" */
+
+const KATEGORI = [
+  { id: "semua",   label: "Semua",           ikon: "🧩" },
+  { id: "editor",  label: "Editor",          ikon: "🎬" },
+  { id: "hd",      label: "HD Foto & Video", ikon: "🖼️" },
+  { id: "nonton",  label: "Nonton Video",    ikon: "📺" },
+  { id: "kompres", label: "Kompres Video",   ikon: "🗜️" },
+  { id: "rekam",   label: "Perekam Layar",   ikon: "🔴" },
+  { id: "lainnya", label: "Lainnya",         ikon: "✨" }
+];
+
+/* ============ DAFTAR APLIKASI ============ */
+const APPS = [
+  {
+    id: "video-compressor",
+    nama: "Video Compressor",
+    kategori: "kompres",
+    logo: "https://video-kompres.vercel.app/vmlogo.jpeg",
+    tagline: "Perkecil ukuran video, tetap tajam dan suara tetap jernih.",
+    deskripsi: "Kompres file jadi kecil tanpa menurunkan kualitas audio dan ketajaman.",
+    stats: [{ n: "4,8 ★", l: "Rating" }, { n: "5 jt+", l: "Download" }, { n: "No", l: "Iklan" }],
+    gambarJudul: "Hasil Nyata",
+    gambar: "https://video-kompres.vercel.app/vm.jpg",
+    gambarAlt: "Hasil kompres: dari 112.89 MB jadi 8.99 MB, hemat 93 persen",
+    gambarCap: "Hemat 103,90 MB (93%). Dari 112,89 MB jadi 8,99 MB saja.",
+    kelebihan: ["Ukuran jadi jauh lebih kecil", "Tetap tajam", "Audio tetap jernih", "Banyak format video"],
+    fitur: [
+      { judul: "🎬 Kompres Video", poin: [
+        "Kompres dengan mempertahankan kualitas asli",
+        "Pilih profil kompres siap pakai (kualitas dan ukuran berbeda)",
+        "Tentukan ukuran akhir sendiri secara manual",
+        "Pratinjau singkat hasil kompres sebelum proses dimulai",
+        "Antrean beberapa video sekaligus (mode batch)",
+        "Pilih codec X264 (lebih cepat) atau X265/HEVC (lebih kecil)",
+        "Atur kecepatan proses (makin cepat, ukuran makin besar)",
+        "Atur resolusi sendiri, misalnya 1080p, 720p, 480p, atau angka bebas",
+        "Atur resolusi dan bitrate dengan perkiraan ukuran sebelum mulai"
+      ]},
+      { judul: "🔄 Konversi Video", poin: [
+        "Buka format MP4, MKV, AVI, 3GP, FLV, MTS, MPEG, MPG, WMV, M4V, MOV, VOB",
+        "Ubah ke MP4, MKV, AVI, 3GP, FLV, MTS, M4V, MOV (fitur Pro)"
+      ]},
+      { judul: "🛠️ Fitur Lainnya", poin: [
+        "Bandingkan video asli dan hasil kompres dalam satu layar",
+        "Hapus file asli atau file hasil langsung dari aplikasi",
+        "Putar dan bagikan video hasil kompres",
+        "Hemat dan bersihkan ruang penyimpanan HP"
+      ]}
+    ],
+    tips: [
+      "Pilih codec X265 (HEVC) untuk ukuran paling kecil dengan kualitas bagus.",
+      "Pakai profil yang mempertahankan kualitas asli, jangan turunkan resolusi.",
+      "Lihat pratinjau dulu sebelum mulai kompres.",
+      "Bandingkan hasil dengan video asli sebelum menghapus file aslinya."
+    ],
+    kegunaan: [
+      "Kirim video lewat WhatsApp atau Telegram dengan ukuran kecil",
+      "Upload video ke media sosial lebih cepat",
+      "Kosongkan memori HP yang penuh",
+      "Kecilkan video gameplay atau hasil rekam layar"
+    ],
+    catatan: [
+      "Pada beberapa video, hasil kompres bisa jadi lebih besar dari aslinya. Coba profil atau codec lain.",
+      "Di versi resmi ada iklan, dan beberapa pengguna melaporkan aplikasi perlu internet."
+    ],
+    sumber: "Informasi fitur berdasarkan halaman Google Play Compress Video Size Compressor."
+  },
+  {
+    id: "az-screen-recorder",
+    nama: "AZ Screen Recorder",
+    kategori: "rekam",
+    logo: "https://az.ankraixmotion.my.id/azlogo.png",
+    tagline: "Perekam layar Android dengan suara, editor video, dan live streaming.",
+    stats: [{ n: "4,8 ★", l: "Rating" }, { n: "100 jt+", l: "Download" }, { n: "Pro", l: "Terbuka" }],
+    gambarJudul: "Tampilan Pengaturan",
+    gambar: "https://az.ankraixmotion.my.id/az.jpg",
+    gambarAlt: "Pengaturan AZ Screen Recorder: resolusi 4K, 16 Mbps, 144 FPS, pengubah suara",
+    gambarCap: "Resolusi 4K (UHD), kualitas 16 Mbps, frame rate 144 FPS, pengubah suara, dan tombol melayang tak terlihat (Pro).",
+    kelebihan: ["Mudah dipakai", "Kualitas video tinggi", "Tanpa watermark", "Tanpa batas waktu"],
+    fitur: [
+      { judul: "🎬 Rekam Layar", poin: [
+        "Mulai, berhenti, jeda, lanjut lewat tombol melayang",
+        "Suara dari mic dan suara internal (Android 10+)",
+        "Facecam: wajah tampil di jendela kecil",
+        "Rekam jadi GIF",
+        "Coret-coret di layar saat merekam",
+        "Goyang HP untuk berhenti rekam",
+        "Kirim hasil ke komputer lewat WiFi",
+        "Resolusi HD, Full HD, 2K, sampai 4K (UHD)",
+        "Frame rate 24, 30, 60 fps, bahkan sampai 144 fps",
+        "Tombol melayang tak terlihat (Pro): muncul untuk kontrol tapi tersembunyi di hasil video",
+        "Tombol ajaib: jeda, lanjut, atau hentikan rekaman tanpa meninggalkan tanda di video",
+        "Perekaman satu aplikasi, atau seluruh layar",
+        "Pilihan berhenti lewat notifikasi atau kunci layar",
+        "Pengubah suara (voice changer) untuk mengubah suara mic saat merekam"
+      ]},
+      { judul: "🎙️ Pengubah Suara", poin: [
+        "Ubah suara mic langsung saat merekam, pilih lewat menu Pengaturan > Pengubah suara",
+        "Pilihan \"Asli\" untuk suara normal tanpa efek",
+        "Seru untuk konten gameplay, komedi, atau dubbing"
+      ]},
+      { judul: "✂️ Editor Video", poin: [
+        "Potong video dan hapus bagian tengah",
+        "Gabung beberapa video",
+        "Tambah musik latar dan subtitle",
+        "Ambil frame, crop, dan putar video",
+        "Kompres video untuk hemat memori"
+      ]},
+      { judul: "📡 Live Streaming", poin: [
+        "Siaran layar HP ke YouTube atau Facebook",
+        "Lengkap dengan suara",
+        "Pilihan resolusi siaran",
+        "Bisa tampilkan wajah saat live"
+      ]},
+      { judul: "📸 Screenshot & Edit Gambar", poin: [
+        "Screenshot dengan satu ketukan",
+        "Gabung beberapa gambar jadi satu",
+        "Crop dan blur bagian tertentu",
+        "Tambah teks, emoji, atau coretan"
+      ]}
+    ],
+    kegunaan: [
+      "Rekam gameplay",
+      "Simpan video call keluarga, teman, atau rekan kerja",
+      "Rekam video yang tidak bisa didownload",
+      "Bikin video tutorial",
+      "Siaran langsung dari layar HP"
+    ],
+    catatan: [
+      "Fitur Pro sudah terbuka.",
+      "Hasil rekaman bisa berbeda tergantung perangkat dan versi Android.",
+      "Kalau rekaman berhenti sendiri, matikan penghemat baterai untuk aplikasi ini."
+    ],
+    sumber: "Informasi fitur berdasarkan halaman Google Play AZ Screen Recorder."
+  }
+
+  /* ---- TEMPLATE: salin blok ini untuk menambah aplikasi baru (jangan lupa koma sebelumnya) ----
+  ,{
+    id: "nama-tanpa-spasi",
+    nama: "Nama Aplikasi",
+    kategori: "editor",          // editor | hd | nonton | kompres | rekam | lainnya
+    logo: "namalogo.jpg",
+    tagline: "Satu kalimat kegunaan utama.",
+    deskripsi: "Penjelasan singkat (boleh dihapus).",
+    stats: [{ n: "4,8 ★", l: "Rating" }, { n: "10 jt+", l: "Download" }, { n: "Pro", l: "Terbuka" }],
+    gambarJudul: "Tampilan Aplikasi", gambar: "gambar.jpg", gambarAlt: "Keterangan gambar", gambarCap: "Teks di bawah gambar.",
+    kelebihan: ["Kelebihan 1", "Kelebihan 2"],
+    fitur: [{ judul: "🎬 Judul Kelompok", poin: ["Fitur 1", "Fitur 2"] }],
+    kegunaan: ["Kegunaan 1", "Kegunaan 2"],
+    catatan: ["Catatan 1"],
+    sumber: "Informasi fitur berdasarkan ..."
+  }
+  ------------------------------------------------------------------------------------------------ */
+];
+
+/* ============ KODE (tidak perlu diubah) ============ */
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const labelKat = id => (KATEGORI.find(k => k.id === id) || {}).label || "Lainnya";
+let kat = "semua", q = "", posisi = 0;
+
+function logo(a, cls) {
+  const w = el("div", cls);
+  const img = new Image();
+  img.alt = a.nama; img.loading = "lazy"; img.decoding = "async";
+  img.onerror = () => { img.remove(); w.textContent = a.nama.charAt(0).toUpperCase(); };
+  img.src = a.logo || "";
+  w.appendChild(img);
+  return w;
+}
+function ul(items, cls) {
+  const u = el("ul", cls);
+  items.forEach(t => u.appendChild(el("li", "", t)));
+  return u;
+}
+function sec(judul, ...isi) {
+  const s = el("section", "sec card");
+  s.appendChild(el("h2", "", judul));
+  isi.forEach(i => s.appendChild(i));
+  return s;
+}
+function cta() {
+  const a = el("a", "cta", "⬇ Download di Saluran");
+  a.href = DOWNLOAD; a.target = "_blank"; a.rel = "noopener noreferrer";
+  return a;
+}
+
+/* Daftar */
+function renderChips() {
+  const c = $("chips"); c.textContent = "";
+  KATEGORI.forEach(k => {
+    const n = k.id === "semua" ? APPS.length : APPS.filter(a => a.kategori === k.id).length;
+    const b = el("button", "chip" + (kat === k.id ? " on" : ""), k.ikon + " " + k.label);
+    b.type = "button"; b.dataset.k = k.id;
+    b.appendChild(el("i", "", String(n)));
+    c.appendChild(b);
+  });
+}
+function renderGrid() {
+  const g = $("grid"); g.textContent = "";
+  const kata = q.trim().toLowerCase();
+  const hasil = APPS.filter(a =>
+    (kat === "semua" || a.kategori === kat) &&
+    (!kata || (a.nama + " " + a.tagline + " " + labelKat(a.kategori)).toLowerCase().includes(kata)));
+  if (!hasil.length) {
+    g.appendChild(el("p", "empty", kata
+      ? "Tidak ada aplikasi yang cocok dengan pencarianmu."
+      : "Belum ada aplikasi di kategori ini. Segera hadir! ⏳"));
+    return;
+  }
+  hasil.forEach(a => {
+    const k = el("a", "app card");
+    k.href = "#/" + a.id;
+    const tx = el("div", "tx");
+    tx.append(el("b", "", a.nama), el("p", "", a.tagline));
+    const m = el("div", "meta");
+    m.appendChild(el("span", "pill", labelKat(a.kategori)));
+    if (a.stats && a.stats[0]) m.appendChild(el("span", "pill", a.stats[0].n));
+    tx.appendChild(m);
+    k.append(logo(a, "lg"), tx, el("span", "go", "›"));
+    g.appendChild(k);
+  });
+}
+function tampilDaftar() {
+  document.title = "Katalog Aplikasi | ANKRAIXMOTION";
+  $("detail").hidden = true; $("home").hidden = false;
+  renderChips(); renderGrid();
+  window.scrollTo(0, posisi);
+}
+
+/* Detail */
+function tampilDetail(a) {
+  document.title = a.nama + " | ANKRAIXMOTION";
+  $("home").hidden = true;
+  const d = $("detail"); d.hidden = false; d.textContent = "";
+
+  const back = el("a", "back", "‹ Semua aplikasi"); back.href = "#/";
+  const hero = el("section", "hero card");
+  hero.append(logo(a, "lg big"), el("h1", "", a.nama), el("p", "tag", a.tagline));
+  if (a.deskripsi) hero.appendChild(el("p", "desc", a.deskripsi));
+  const st = el("div", "stats");
+  (a.stats || []).forEach(s => { const b = el("div", "st"); b.append(el("b", "", s.n), el("span", "", s.l)); st.appendChild(b); });
+  hero.append(st, cta());
+  d.append(back, hero);
+
+  if (a.gambar) {
+    const img = new Image();
+    img.className = "shot"; img.alt = a.gambarAlt || a.nama; img.loading = "lazy"; img.decoding = "async";
+    img.onerror = () => img.remove();
+    img.src = a.gambar;
+    d.appendChild(sec(a.gambarJudul || "Tampilan Aplikasi", img, el("p", "cap", a.gambarCap || "")));
+  }
+  if (a.kelebihan && a.kelebihan.length) d.appendChild(sec("Kelebihan", ul(a.kelebihan, "ok")));
+  if (a.fitur && a.fitur.length) {
+    const kids = [];
+    a.fitur.forEach(f => { kids.push(el("h3", "", f.judul)); kids.push(ul(f.poin)); });
+    d.appendChild(sec("Fitur Lengkap", ...kids));
+  }
+  if (a.tips && a.tips.length) d.appendChild(sec("Tips Supaya Tetap Tajam", ul(a.tips)));
+  if (a.kegunaan && a.kegunaan.length) d.appendChild(sec("Kegunaan", ul(a.kegunaan)));
+  if (a.catatan && a.catatan.length) d.appendChild(sec("Catatan", ul(a.catatan, "warn")));
+  if (a.sumber) d.appendChild(el("p", "src", a.sumber));
+  d.appendChild(cta());
+  window.scrollTo(0, 0);
+}
+
+/* Rute: #/id-aplikasi = detail, selain itu = daftar */
+function rute() {
+  const m = /^#\/([\w-]+)$/.exec(location.hash);
+  const a = m && APPS.find(x => x.id === m[1]);
+  a ? tampilDetail(a) : tampilDaftar();
+}
+window.addEventListener("hashchange", rute);
+
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  kat = b.dataset.k; renderChips(); renderGrid();
+});
+$("q").addEventListener("input", e => { q = e.target.value; renderGrid(); });
+$("grid").addEventListener("click", e => { if (e.target.closest("a.app")) posisi = window.scrollY; });
+
+rute();
+</script>
+</body>
+</html>
