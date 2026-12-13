@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05030d">
-<meta name="description" content="Katalog aplikasi ANKRAIXMOTION: kegunaan, fitur, dan kelebihan tiap aplikasi.">
+<meta name="description" content="Katalog aplikasi ANKRAIXMOTION: versi, fitur MOD, kegunaan, dan kelebihan tiap aplikasi.">
 <title>Katalog Aplikasi | ANKRAIXMOTION</title>
 <link rel="icon" href="logo.jpg">
 <style>
@@ -17,13 +17,14 @@ main{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top))
 .card{background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 45%,rgba(255,255,255,.09));border:1px solid rgba(255,255,255,.3);box-shadow:0 8px 22px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);border-radius:20px}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* Header & daftar */
+/* Daftar */
 .top{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:12px}
 .top img{width:40px;height:40px;border-radius:50%;object-fit:cover}
 .top b{display:block;font-size:15px}.top small{font-size:11.5px;color:var(--muted)}
-#q{width:100%;padding:13px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-size:15px;outline:0;margin-bottom:10px}
+#q{width:100%;padding:13px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-size:15px;outline:0;margin-bottom:12px}
 #q::placeholder{color:#a9a6c4}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px;margin-bottom:6px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.8px;color:#9db7ff;margin:2px 2px 8px;text-transform:uppercase}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;margin-bottom:4px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex-shrink:0;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#e9ebff;font-size:13px;font-weight:600;cursor:pointer}
 .chip.on{background:var(--grad);border-color:transparent;color:#fff}
@@ -36,9 +37,8 @@ main{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top))
 .lg.big{width:84px;height:84px;border-radius:22px;font-size:34px;margin:0 auto 10px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .app .tx{min-width:0;flex:1}
 .app b{display:block;font-size:15px}
-.app p{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.meta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.pill{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.app .sm{font-size:12px;color:#d0d3f0;margin-top:2px}
+.app p{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .go{color:var(--muted);font-size:20px}
 .empty{text-align:center;color:var(--muted);font-size:13.5px;padding:34px 14px;line-height:1.6}
 
@@ -48,7 +48,11 @@ main{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top))
 .hero h1{font-size:24px;margin-bottom:6px}
 .hero .tag{color:#d6d9f7;font-size:14px;line-height:1.5}
 .hero .desc{color:var(--muted);font-size:13px;line-height:1.55;margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0 12px;text-align:left}
+.ft{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.ft span{display:block;font-size:11px;color:var(--muted)}
+.ft b{display:block;font-size:14px;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
 .st{padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
 .st b{display:block;font-size:15px}.st span{font-size:11px;color:var(--muted)}
 .cta{display:block;padding:14px;border-radius:14px;text-align:center;text-decoration:none;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.45)}
@@ -61,6 +65,7 @@ main{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top))
 ul{list-style:none;display:grid;gap:7px}
 li{font-size:13.5px;line-height:1.5;color:#e4e6fa;display:flex;gap:9px}
 li::before{content:"•";color:#9db7ff;flex-shrink:0}
+.mod li::before{content:"✓";color:#5ee08a;font-weight:900}
 .ok li::before{content:"✅";font-size:13px}
 .warn li::before{content:"⚠️";font-size:12px}
 .src{font-size:11.5px;color:#77749a;text-align:center;line-height:1.5;margin:4px 0 14px}
@@ -74,10 +79,12 @@ footer a{color:#9db7ff;text-decoration:none}
   <section id="home">
     <div class="top card">
       <img src="logo.jpg" alt="" onerror="this.style.display='none'">
-      <div><b class="grad">Katalog Aplikasi</b><small>Kegunaan, fitur, dan kelebihan tiap aplikasi</small></div>
+      <div><b class="grad">Katalog Aplikasi</b><small>Versi, fitur MOD, dan kegunaan tiap aplikasi</small></div>
     </div>
     <input id="q" type="search" placeholder="Cari aplikasi..." autocomplete="off">
+    <p class="lbl">Jelajahi kategori</p>
     <div class="chips" id="chips"></div>
+    <p class="lbl" id="hjudul">Daftar aplikasi</p>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -100,16 +107,22 @@ const KATEGORI = [
   { id: "lainnya", label: "Lainnya",         ikon: "✨" }
 ];
 
-/* ============ DAFTAR APLIKASI ============ */
+/* ============ DAFTAR APLIKASI ============
+   Urutan di sini = urutan di website (yang paling atas = paling baru).
+   versi / ukuran / android boleh dikosongkan ("") kalau belum tahu: bagian itu otomatis tidak tampil. */
 const APPS = [
   {
     id: "video-compressor",
     nama: "Video Compressor",
     kategori: "kompres",
     logo: "https://video-kompres.vercel.app/vmlogo.jpeg",
+    versi: "Terbaru",
+    ukuran: "",
+    android: "",
     tagline: "Perkecil ukuran video, tetap tajam dan suara tetap jernih.",
     deskripsi: "Kompres file jadi kecil tanpa menurunkan kualitas audio dan ketajaman.",
     stats: [{ n: "4,8 ★", l: "Rating" }, { n: "5 jt+", l: "Download" }, { n: "No", l: "Iklan" }],
+    mod: ["Tanpa iklan"],
     gambarJudul: "Hasil Nyata",
     gambar: "https://video-kompres.vercel.app/vm.jpg",
     gambarAlt: "Hasil kompres: dari 112.89 MB jadi 8.99 MB, hemat 93 persen",
@@ -161,8 +174,12 @@ const APPS = [
     nama: "AZ Screen Recorder",
     kategori: "rekam",
     logo: "https://az.ankraixmotion.my.id/azlogo.png",
+    versi: "Terbaru",
+    ukuran: "",
+    android: "",
     tagline: "Perekam layar Android dengan suara, editor video, dan live streaming.",
     stats: [{ n: "4,8 ★", l: "Rating" }, { n: "100 jt+", l: "Download" }, { n: "Pro", l: "Terbuka" }],
+    mod: ["Fitur Pro terbuka", "Tanpa watermark", "Tanpa batas waktu"],
     gambarJudul: "Tampilan Pengaturan",
     gambar: "https://az.ankraixmotion.my.id/az.jpg",
     gambarAlt: "Pengaturan AZ Screen Recorder: resolusi 4K, 16 Mbps, 144 FPS, pengubah suara",
@@ -231,9 +248,13 @@ const APPS = [
     nama: "Nama Aplikasi",
     kategori: "editor",          // editor | hd | nonton | kompres | rekam | lainnya
     logo: "namalogo.jpg",
+    versi: "Terbaru",            // contoh: "4.2.1" atau "Terbaru"
+    ukuran: "45 MB",             // boleh dikosongkan ""
+    android: "Android 8.0+",     // boleh dikosongkan ""
     tagline: "Satu kalimat kegunaan utama.",
     deskripsi: "Penjelasan singkat (boleh dihapus).",
     stats: [{ n: "4,8 ★", l: "Rating" }, { n: "10 jt+", l: "Download" }, { n: "Pro", l: "Terbuka" }],
+    mod: ["Premium Unlocked", "Tanpa iklan"],      // daftar centang "Fitur MOD"
     gambarJudul: "Tampilan Aplikasi", gambar: "gambar.jpg", gambarAlt: "Keterangan gambar", gambarCap: "Teks di bawah gambar.",
     kelebihan: ["Kelebihan 1", "Kelebihan 2"],
     fitur: [{ judul: "🎬 Judul Kelompok", poin: ["Fitur 1", "Fitur 2"] }],
@@ -248,6 +269,7 @@ const APPS = [
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const labelKat = id => (KATEGORI.find(k => k.id === id) || {}).label || "Lainnya";
+const ver = v => !v ? "" : (/^\d/.test(v) ? "v" + v : v);
 let kat = "semua", q = "", posisi = 0;
 
 function logo(a, cls) {
@@ -293,6 +315,7 @@ function renderGrid() {
   const hasil = APPS.filter(a =>
     (kat === "semua" || a.kategori === kat) &&
     (!kata || (a.nama + " " + a.tagline + " " + labelKat(a.kategori)).toLowerCase().includes(kata)));
+  $("hjudul").textContent = "Daftar aplikasi · " + hasil.length;
   if (!hasil.length) {
     g.appendChild(el("p", "empty", kata
       ? "Tidak ada aplikasi yang cocok dengan pencarianmu."
@@ -303,11 +326,8 @@ function renderGrid() {
     const k = el("a", "app card");
     k.href = "#/" + a.id;
     const tx = el("div", "tx");
-    tx.append(el("b", "", a.nama), el("p", "", a.tagline));
-    const m = el("div", "meta");
-    m.appendChild(el("span", "pill", labelKat(a.kategori)));
-    if (a.stats && a.stats[0]) m.appendChild(el("span", "pill", a.stats[0].n));
-    tx.appendChild(m);
+    const info = [ver(a.versi), a.ukuran, labelKat(a.kategori)].filter(Boolean).join(" · ");
+    tx.append(el("b", "", a.nama), el("div", "sm", info), el("p", "", a.tagline));
     k.append(logo(a, "lg"), tx, el("span", "go", "›"));
     g.appendChild(k);
   });
@@ -329,11 +349,19 @@ function tampilDetail(a) {
   const hero = el("section", "hero card");
   hero.append(logo(a, "lg big"), el("h1", "", a.nama), el("p", "tag", a.tagline));
   if (a.deskripsi) hero.appendChild(el("p", "desc", a.deskripsi));
+
+  const fakta = [["Versi", ver(a.versi)], ["Ukuran", a.ukuran], ["Android", a.android], ["Kategori", labelKat(a.kategori)]].filter(f => f[1]);
+  if (fakta.length) {
+    const fg = el("div", "facts");
+    fakta.forEach(f => { const b = el("div", "ft"); b.append(el("span", "", f[0]), el("b", "", f[1])); fg.appendChild(b); });
+    hero.appendChild(fg);
+  }
   const st = el("div", "stats");
   (a.stats || []).forEach(s => { const b = el("div", "st"); b.append(el("b", "", s.n), el("span", "", s.l)); st.appendChild(b); });
   hero.append(st, cta());
   d.append(back, hero);
 
+  if (a.mod && a.mod.length) d.appendChild(sec("Fitur MOD", ul(a.mod, "mod")));
   if (a.gambar) {
     const img = new Image();
     img.className = "shot"; img.alt = a.gambarAlt || a.nama; img.loading = "lazy"; img.decoding = "async";
@@ -347,7 +375,7 @@ function tampilDetail(a) {
     a.fitur.forEach(f => { kids.push(el("h3", "", f.judul)); kids.push(ul(f.poin)); });
     d.appendChild(sec("Fitur Lengkap", ...kids));
   }
-  if (a.tips && a.tips.length) d.appendChild(sec("Tips Supaya Tetap Tajam", ul(a.tips)));
+  if (a.tips && a.tips.length) d.appendChild(sec("Tips", ul(a.tips)));
   if (a.kegunaan && a.kegunaan.length) d.appendChild(sec("Kegunaan", ul(a.kegunaan)));
   if (a.catatan && a.catatan.length) d.appendChild(sec("Catatan", ul(a.catatan, "warn")));
   if (a.sumber) d.appendChild(el("p", "src", a.sumber));
