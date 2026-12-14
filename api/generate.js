@@ -33,10 +33,11 @@ export default async function handler(req, res) {
     !nama.trim() ||
     !versi.trim() ||
     !ukuran.trim() ||
-    !link.trim()
+    !link.trim() ||
+    !Array.isArray(kategori)
   ) {
     return res.status(400).json({
-      error: "Lengkapi nama, versi, ukuran, dan link aplikasi."
+      error: "Lengkapi data aplikasi terlebih dahulu."
     });
   }
 
@@ -44,11 +45,10 @@ export default async function handler(req, res) {
     nama.length > 100 ||
     versi.length > 40 ||
     ukuran.length > 40 ||
-    link.length > 2000 ||
-    !Array.isArray(kategori)
+    link.length > 2000
   ) {
     return res.status(400).json({
-      error: "Data aplikasi tidak valid."
+      error: "Data aplikasi terlalu panjang."
     });
   }
 
@@ -80,62 +80,56 @@ export default async function handler(req, res) {
     .map(k => `${k.id}: ${k.label}`)
     .join("\n");
 
-  const sumber = isPlayStore
-    ? `
-SUMBER UTAMA:
-Link Google Play Store: ${link}
-ID paket aplikasi: ${packageId}
-
-Cari informasi aplikasi menggunakan Google Search.
-Utamakan halaman Google Play Store yang memiliki ID paket:
-${packageId}
-
-Cocokkan nama aplikasi dan ID paket sebelum menggunakan informasi.
-`
-    : `
-SUMBER:
-Link aplikasi: ${link}
-
-Cari informasi publik yang relevan mengenai aplikasi tersebut.
-Pastikan hasil pencarian cocok dengan nama aplikasi.
-`;
-
   const prompt = `
 Kamu adalah analis aplikasi untuk katalog ANKRAIXMOTION.
 
 DATA APLIKASI:
 Nama: ${nama}
 Versi: ${versi}
-Ukuran: ${ukuran}
+Ukuran APK: ${ukuran}
+Link: ${link}
 
-${sumber}
+${isPlayStore ? `
+ID paket Google Play:
+${packageId}
 
-TUGAS:
-Cari dan analisis informasi aplikasi berdasarkan sumber internet yang ditemukan.
+BACA LINK GOOGLE PLAY STORE DI ATAS MENGGUNAKAN URL CONTEXT.
 
-Buat:
+TUGAS VERIFIKASI:
+- Periksa apakah halaman benar-benar milik aplikasi yang dimaksud.
+- Cocokkan ID paket: ${packageId}.
+- Periksa nama aplikasi dan pengembang jika tersedia.
+- Gunakan informasi yang benar-benar ditemukan pada halaman.
+- Jangan menyimpulkan fitur hanya dari nama aplikasi.
+` : `
+Gunakan URL yang diberikan sebagai sumber informasi.
+Jika halaman tidak dapat dibaca, jelaskan keterbatasannya.
+`}
+
+BUAT INFORMASI:
 1. Kategori aplikasi.
 2. Tagline singkat.
 3. Deskripsi aplikasi dalam bahasa Indonesia.
 4. Fitur utama aplikasi.
 5. Kelebihan aplikasi.
 6. Kegunaan aplikasi.
-7. Catatan tentang informasi yang belum dapat dipastikan.
+7. Catatan verifikasi.
 
 ATURAN:
-- Utamakan sumber Google Play Store.
-- Cocokkan ID paket jika tersedia.
-- Jangan mengambil informasi aplikasi lain yang namanya mirip.
+- Utamakan informasi dari halaman sumber.
+- Jangan mencampur informasi aplikasi lain.
 - Jangan mengarang fitur.
 - Jangan mengarang rating atau jumlah unduhan.
 - Jangan menganggap aplikasi aman atau resmi tanpa bukti.
-- Jika informasi tidak ditemukan, tulis keterbatasannya di catatan.
+- Jangan mengarang nama pengembang.
+- Jika informasi tidak ditemukan, tulis dengan jelas di catatan.
 - Jangan memilih kategori dewasa.
-- Pilih kategori hanya dari daftar berikut:
+- Jangan mengarang informasi yang tidak tersedia.
 
+PILIH KATEGORI HANYA DARI DAFTAR:
 ${daftarKategori}
 
-Kembalikan JSON dengan struktur berikut:
+KEMBALIKAN JSON SAJA DENGAN STRUKTUR:
 
 {
   "kategori": "id_kategori",
@@ -149,10 +143,8 @@ Kembalikan JSON dengan struktur berikut:
   ],
   "kelebihan": ["Kelebihan aplikasi"],
   "kegunaan": ["Kegunaan aplikasi"],
-  "catatan": ["Catatan informasi"]
+  "catatan": ["Catatan verifikasi"]
 }
-
-Jangan menambahkan teks di luar JSON.
 `;
 
   try {
@@ -170,11 +162,10 @@ Jangan menambahkan teks di luar JSON.
             parts: [{ text: prompt }]
           }],
           tools: [{
-            googleSearch: {}
+            url_context: {}
           }],
           generationConfig: {
-            responseMimeType: "application/json",
-            temperature: 0.3,
+            temperature: 0.2,
             maxOutputTokens: 2500
           }
         }),
@@ -185,20 +176,53 @@ Jangan menambahkan teks di luar JSON.
     const data = await response.json();
 
     if (!response.ok) {
-      console.error("Gemini error:", data);
+      console.error("Gemini API error:", {
+        status: response.status,
+        details: data.error?.message
+      });
+
+      if (response.status === 429) {
+        return res.status(429).json({
+          error: "Batas penggunaan Gemini tercapai. Coba lagi nanti."
+        });
+      }
+
+      if (response.status === 503) {
+        return res.status(503).json({
+          error: "Server Gemini sedang sibuk. Coba lagi nanti."
+        });
+      }
 
       return res.status(502).json({
-        error: "Gemini gagal mencari informasi. Periksa API dan dukungan Google Search."
+        error: "Gemini gagal menganalisis aplikasi. Periksa konfigurasi API."
       });
     }
 
-    const textResult = data.candidates?.[0]?.content?.parts
+    const candidate = data.candidates?.[0];
+
+    const textResult = candidate?.content?.parts
       ?.map(p => p.text || "")
-      .join("");
+      .join("")
+      .trim();
 
     if (!textResult) {
       return res.status(502).json({
         error: "AI tidak memberikan hasil analisis."
+      });
+    }
+
+    // Periksa apakah URL benar-benar berhasil dibaca.
+    const metadata = candidate?.urlContextMetadata?.urlMetadata || [];
+
+    const retrievedUrls = metadata
+      .filter(item =>
+        item.urlRetrievalStatus === "URL_RETRIEVAL_STATUS_SUCCESS"
+      )
+      .map(item => item.retrievedUrl);
+
+    if (isPlayStore && retrievedUrls.length === 0) {
+      return res.status(502).json({
+        error: "Gemini belum berhasil membaca halaman Play Store. Informasi belum dapat diverifikasi."
       });
     }
 
@@ -233,6 +257,7 @@ Jangan menambahkan teks di luar JSON.
         ? value
             .filter(x => typeof x === "string")
             .slice(0, 15)
+            .map(x => x.slice(0, 500))
         : [];
 
     result.tagline = String(result.tagline || "").slice(0, 250);
@@ -252,8 +277,10 @@ Jangan menambahkan teks di luar JSON.
     return res.status(200).json({
       success: true,
       sumber: isPlayStore
-        ? "Google Search dan Google Play Store"
-        : "Google Search",
+        ? "Google Play Store melalui Gemini URL Context"
+        : "URL melalui Gemini URL Context",
+      terverifikasi: retrievedUrls.length > 0,
+      linkDibaca: retrievedUrls,
       result
     });
 
