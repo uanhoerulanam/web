@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,12 +12,10 @@
 :root{--muted:#b4b2d0;--grad:linear-gradient(90deg,#2f6bff,#b43cff)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body{font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;color:#f2f4ff;min-height:100vh;
-background:radial-gradient(circle at 0 0,rgba(47,107,255,.34),transparent 50%),radial-gradient(circle at 100% 100%,rgba(180,60,255,.32),transparent 50%),#05030d;background-attachment:fixed}
+body{font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;color:#f2f4ff;min-height:100vh;background:radial-gradient(circle at 0 0,rgba(47,107,255,.34),transparent 50%),radial-gradient(circle at 100% 100%,rgba(180,60,255,.32),transparent 50%),#05030d;background-attachment:fixed}
 .card{background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 45%,rgba(255,255,255,.09));border:1px solid rgba(255,255,255,.3);box-shadow:0 8px 22px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);border-radius:20px}
 .glass{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-
 .bar{position:sticky;top:0;z-index:30;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(5,3,13,.8);border-bottom:1px solid rgba(255,255,255,.14)}
 .ib{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;flex-shrink:0}
 .brand{flex:1;min-width:0;font-weight:800;font-size:16px;letter-spacing:.16em;text-decoration:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -24,7 +23,6 @@ background:radial-gradient(circle at 0 0,rgba(47,107,255,.34),transparent 50%),r
 .crumb{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;letter-spacing:.4px;margin:4px 2px 12px}
 .crumb a{color:#9db7ff;text-decoration:none}.crumb span{color:var(--muted)}
 .lbl{font-size:12px;font-weight:800;letter-spacing:.8px;color:#9db7ff;margin:14px 2px 8px;text-transform:uppercase}
-
 .sbox{display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:16px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#9db7ff;margin-bottom:10px}
 .sbox input{flex:1;min-width:0;padding:14px 0;background:none;border:0;outline:0;color:#fff;font-size:15px}
 .sbox input::placeholder{color:#a9a6c4}
@@ -35,7 +33,6 @@ background:radial-gradient(circle at 0 0,rgba(47,107,255,.34),transparent 50%),r
 .chip i{font-style:normal;opacity:.7;margin-left:5px;font-size:11px}
 .count{font-size:12.5px;color:var(--muted);margin:0 2px 12px}
 .empty{text-align:center;color:var(--muted);font-size:13.5px;padding:34px 14px;line-height:1.6}
-
 .tg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 @media(max-width:340px){.tg{grid-template-columns:repeat(4,1fr)}}
 .tile{display:block;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.24);background:#120d26;box-shadow:0 4px 12px rgba(0,0,0,.35)}
@@ -44,7 +41,6 @@ background:radial-gradient(circle at 0 0,rgba(47,107,255,.34),transparent 50%),r
 .ti img{width:100%;height:100%;object-fit:cover;display:block}
 .ti.ph{display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;background:var(--grad)}
 .tn{min-height:32px;padding:5px 3px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;font-weight:700;line-height:1.2;background:linear-gradient(90deg,#2f6bff,#b43cff);word-break:break-word}
-
 .hero{text-align:center;padding:22px 16px 18px;margin-bottom:6px}
 .hero .hl{width:76px;height:76px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px;box-shadow:-4px 0 16px rgba(47,107,255,.55),4px 0 16px rgba(180,60,255,.55)}
 .hero h1{font-size:23px;margin-bottom:6px}
@@ -57,7 +53,6 @@ background:radial-gradient(circle at 0 0,rgba(47,107,255,.34),transparent 50%),r
 .kc:active{transform:scale(.98)}
 .kc .ki{font-size:26px}
 .kc b{display:block;font-size:14px}.kc small{font-size:11.5px;color:var(--muted)}
-
 .back{display:inline-block;color:#cfd6ff;text-decoration:none;font-weight:700;font-size:14px;padding:6px 2px 12px}
 .lg{width:54px;height:54px;border-radius:15px;flex-shrink:0;overflow:hidden;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
 .lg img{width:100%;height:100%;object-fit:cover;display:block}
@@ -79,7 +74,11 @@ background:radial-gradient(circle at 0 0,rgba(47,107,255,.34),transparent 50%),r
 .sec h3{font-size:14px;margin:14px 0 6px;color:#ffe29a}
 .sec h3:first-of-type{margin-top:2px}
 .sec .cta2{margin-top:10px}
-.shot{width:100%;border-radius:14px;display:block;margin-bottom:12px;border:1px solid rgba(255,255,255,.2)}
+.shot{width:100%;height:auto;border-radius:14px;display:block;margin-bottom:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05)}
+.gallery{display:flex;flex-direction:column;gap:12px}
+.gallery-item{margin:0}
+.gallery-item img{margin-bottom:6px}
+.gallery-item figcaption{font-size:12px;color:var(--muted);line-height:1.5;padding:0 2px}
 .sec .cap{font-size:13px;color:var(--muted);line-height:1.55}
 ul,ol{list-style:none;display:grid;gap:7px}
 li{font-size:13.5px;line-height:1.5;color:#e4e6fa;display:flex;gap:9px}
@@ -94,12 +93,10 @@ ol.nm li::before{content:counter(s);width:22px;height:22px;border-radius:50%;bac
 .err{padding:14px 16px;margin:0 0 12px;border:1px solid rgba(255,154,168,.7);border-radius:16px;background:rgba(255,80,100,.12);font-size:13px;line-height:1.6;color:#ffd6dc}
 .err b{display:block;margin-bottom:4px;color:#fff}
 footer{text-align:center;margin-top:18px;font-size:12px;color:#77749a;line-height:1.7}
-
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(94vw,500px);z-index:30;display:flex;padding:6px;border-radius:22px;background:rgba(18,13,38,.82);border:1px solid rgba(255,255,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.4)}
 .ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 7px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;border-radius:16px;position:relative}
 .ni.on{color:#fff;background:rgba(255,255,255,.14)}
 .ni.on::before{content:"";position:absolute;top:2px;left:50%;width:22px;height:3px;border-radius:3px;transform:translateX(-50%);background:var(--grad)}
-
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:40}
 .drawer{position:fixed;top:0;left:0;bottom:0;width:min(82vw,330px);z-index:50;transform:translateX(-103%);transition:transform .28s;background:linear-gradient(180deg,#120d26,#080615);border-right:1px solid rgba(255,255,255,.2);overflow-y:auto;padding-bottom:30px}
 .drawer.open{transform:none}
@@ -112,13 +109,11 @@ footer{text-align:center;margin-top:18px;font-size:12px;color:#77749a;line-heigh
 .di{display:flex;align-items:center;gap:12px;padding:12px 18px;color:#f2f4ff;text-decoration:none;font-size:15px;font-weight:600}
 .di:active{background:rgba(255,255,255,.1)}
 .de{width:24px;text-align:center;font-size:17px}
-
 .gate{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:18px}
 .gate .box{width:100%;max-width:340px;padding:22px;text-align:center;background:#120d26}
 .gate h2{font-size:19px;margin-bottom:8px}
 .gate p{font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:16px}
 .gate .cta2{margin-top:10px}
-
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -149,7 +144,7 @@ footer{text-align:center;margin-top:18px;font-size:12px;color:#77749a;line-heigh
 <script>
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-const ID18 = "dewasa";   /* kategori dengan id ini ditutup sampai pengunjung konfirmasi 18+ */
+const ID18 = "dewasa";
 let LINK = {}, KATEGORI = [], APPS = [], TUT = {}, PERINGATAN = [], JUM_KAT = 0;
 let kat = "semua", q = "", simpan = { k: "", y: 0 }, navCount = 0;
 
@@ -170,7 +165,6 @@ const IC = {
 };
 const svg = n => '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>';
 
-/* ====== Muat data dari apps.json ====== */
 async function muat() {
   const r = await fetch("apps.json?v=" + Date.now(), { cache: "no-store" });
   if (!r.ok) throw new Error("File apps.json tidak ditemukan (kode " + r.status + "). Pastikan apps.json ada di folder yang sama dengan index.html.");
@@ -188,7 +182,6 @@ async function muat() {
   });
 }
 
-/* ====== Elemen dasar ====== */
 function logo(a, cls) {
   const w = el("div", cls);
   if (!a.logo) { w.textContent = a.nama.charAt(0).toUpperCase(); return w; }
@@ -243,7 +236,6 @@ function crumb(...bagian) {
 }
 const V = () => { const v = $("view"); v.textContent = ""; return v; };
 
-/* ====== Gerbang 18+ ====== */
 function gerbang() {
   if ($("gate")) return;
   const g = el("div", "gate"); g.id = "gate";
@@ -257,7 +249,6 @@ function gerbang() {
   document.body.appendChild(g);
 }
 
-/* ====== Home ====== */
 function viewHome() {
   document.title = "Katalog Aplikasi | ANKRAIXMOTION";
   const v = V();
@@ -278,11 +269,9 @@ function viewHome() {
   hb.append(cta(), j, t);
   hero.append(duo, hb);
   v.appendChild(hero);
-
   v.appendChild(el("p", "lbl", "Terbaru"));
   const baru = APPS.filter(terlihat).slice(0, 10);
   v.appendChild(baru.length ? tiles(baru) : el("p", "empty", "Belum ada aplikasi."));
-
   v.appendChild(el("p", "lbl", "Kategori"));
   const c = el("div", "chips"); c.style.flexWrap = "wrap"; c.style.overflow = "visible";
   KATEGORI.filter(k => k.id !== "semua").forEach(k => {
@@ -292,7 +281,6 @@ function viewHome() {
   v.appendChild(c);
 }
 
-/* ====== Kategori ====== */
 function viewKategori() {
   document.title = "Kategori | ANKRAIXMOTION";
   const v = V();
@@ -309,7 +297,6 @@ function viewKategori() {
   v.appendChild(g);
 }
 
-/* ====== Jelajahi ====== */
 function renderChips() {
   const c = $("chips"); c.textContent = "";
   KATEGORI.forEach(k => {
@@ -357,7 +344,7 @@ function viewJelajahi() {
   });
 }
 
-/* ====== Detail ====== */
+/* ====== Detail + Galeri Banyak Foto ====== */
 function detail(a) {
   document.title = a.nama + " | ANKRAIXMOTION";
   const d = V();
@@ -367,7 +354,6 @@ function detail(a) {
   hero.append(logo(a, "lg big"), el("h1", "", a.nama));
   if (a.tagline) hero.appendChild(el("p", "tag", a.tagline));
   if (a.deskripsi) hero.appendChild(el("p", "desc", a.deskripsi));
-
   const fakta = [["Versi", ver(a.versi)], ["Ukuran", a.ukuran], ["Android", a.android], ["Kategori", labelKat(a.kategori)]].filter(f => f[1]);
   if (fakta.length) {
     const fg = el("div", "facts");
@@ -383,13 +369,40 @@ function detail(a) {
   d.append(back, hero);
 
   if (a.mod && a.mod.length) d.appendChild(sec("Fitur MOD", ul(a.mod, "mod")));
+
   if (a.gambar) {
-    const img = new Image();
-    img.className = "shot"; img.alt = a.gambarAlt || a.nama; img.loading = "lazy"; img.decoding = "async";
-    img.onerror = () => img.remove();
-    img.src = a.gambar;
-    d.appendChild(sec(a.gambarJudul || "Tampilan Aplikasi", img, el("p", "cap", a.gambarCap || "")));
+    const daftarFoto = Array.isArray(a.gambar) ? a.gambar : [a.gambar];
+    const galeri = el("div", "gallery");
+
+    daftarFoto.forEach((foto, index) => {
+      const data = typeof foto === "string" ? { src: foto } : foto;
+      if (!data || !data.src) return;
+
+      const figure = el("figure", "gallery-item");
+      const img = new Image();
+      img.className = "shot";
+      img.alt = data.alt || a.gambarAlt || (a.nama + " - Foto " + (index + 1));
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.onerror = () => figure.remove();
+      img.src = data.src;
+      figure.appendChild(img);
+
+      if (data.caption) {
+        figure.appendChild(el("figcaption", "", data.caption));
+      }
+      galeri.appendChild(figure);
+    });
+
+    if (galeri.children.length) {
+      d.appendChild(sec(
+        a.gambarJudul || "Tampilan Aplikasi",
+        galeri,
+        el("p", "cap", a.gambarCap || "")
+      ));
+    }
   }
+
   if (a.kelebihan && a.kelebihan.length) d.appendChild(sec("Kelebihan", ul(a.kelebihan, "ok")));
   if (a.fitur && a.fitur.length) {
     const kids = [];
@@ -403,7 +416,6 @@ function detail(a) {
   d.appendChild(cta(a));
 }
 
-/* ====== Tutorial ====== */
 function viewTutorial() {
   document.title = "Tutorial Download | ANKRAIXMOTION";
   const v = V();
@@ -416,7 +428,6 @@ function viewTutorial() {
     hero.appendChild(a);
   });
   v.appendChild(hero);
-
   if ((TUT.langkah || []).length) v.appendChild(sec("Cara Download", ul(TUT.langkah, "nm", true)));
   (TUT.masalah || []).forEach(m => {
     const kids = [];
@@ -433,7 +444,6 @@ function viewTutorial() {
   });
 }
 
-/* ====== Menu samping ====== */
 function bangunDrawer() {
   const d = $("drawer"); d.textContent = "";
   const hd = el("div", "dhd");
@@ -465,7 +475,6 @@ function bangunDrawer() {
 function bukaDrawer() { $("drawer").classList.add("open"); $("drawer").setAttribute("aria-hidden", "false"); $("ov").hidden = false; }
 function tutupDrawer() { $("drawer").classList.remove("open"); $("drawer").setAttribute("aria-hidden", "true"); $("ov").hidden = true; }
 
-/* ====== Rute ====== */
 function rute() {
   navCount++;
   tutupDrawer();
@@ -494,7 +503,6 @@ function rute() {
   if (!isDetail) simpan = { k: "", y: 0 };
 }
 
-/* ====== Mulai ====== */
 async function mulai() {
   document.querySelectorAll("[data-ic]").forEach(e => e.insertAdjacentHTML("afterbegin", svg(e.dataset.ic)));
   $("menu").addEventListener("click", bukaDrawer);
