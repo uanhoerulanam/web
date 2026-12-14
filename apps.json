@@ -21,26 +21,25 @@
       "Buka halaman aplikasi yang kamu mau, lalu tekan tombol Download.",
       "Tunggu sampai file selesai diunduh. Hasilnya biasanya berupa file APK di folder Download HP.",
       "Buka folder Download, lalu tekan file APK-nya.",
-      "Kalau muncul pertanyaan izin \"Instal dari sumber ini\", aktifkan izinnya, lalu kembali dan tekan Instal.",
-      "Kalau muncul peringatan Google Play Protect, lihat solusinya di bawah.",
-      "Tunggu proses menginstal selesai, lalu buka aplikasinya."
+      "Kalau muncul pertanyaan izin instalasi, periksa sumber file dan pastikan aplikasi tepercaya sebelum memberikan izin.",
+      "Jika muncul peringatan keamanan, ikuti rekomendasi keamanan perangkat dan jangan lanjutkan jika sumber aplikasi tidak dapat dipercaya.",
+      "Tunggu proses instalasi selesai, lalu buka aplikasinya."
     ],
     "masalah": [
       {
-        "judul": "Muncul \"Aplikasi berbahaya diblokir\" (Google Play Protect)",
+        "judul": "Muncul peringatan keamanan Google Play Protect",
         "gambar": "playprotect.jpg",
         "isi": [
-          "Jangan tekan tombol biru \"Oke\", karena itu membatalkan pemasangan.",
-          "Scroll kotak peringatannya, lalu cari tulisan kecil \"Tetap instal\".",
-          "Tekan \"Tetap instal\", lalu tunggu sampai proses \"Menginstal...\" selesai.",
-          "Peringatan ini muncul karena aplikasi tidak berasal dari Play Store. Pasang hanya aplikasi dari sumber yang kamu percaya, dan jangan beri izin yang tidak masuk akal."
+          "Google Play Protect membantu memeriksa aplikasi yang berpotensi berbahaya.",
+          "Jangan abaikan peringatan jika keamanan atau sumber APK belum dapat dipastikan.",
+          "Periksa nama pengembang dan unduh aplikasi dari sumber resmi jika memungkinkan."
         ]
       },
       {
         "judul": "Gagal mengurai paket / APK tidak bisa dibuka",
         "isi": [
-          "Hapus file APK yang gagal itu, lalu download ulang.",
-          "Kalau masih gagal, download pakai aplikasi 1DM supaya file tidak rusak saat diunduh.",
+          "Hapus file APK yang gagal itu, lalu unduh ulang dari sumber resmi.",
+          "Pastikan file selesai diunduh dan tidak rusak.",
           "Pastikan ruang penyimpanan HP cukup dan versi Android sesuai dengan aplikasinya."
         ],
         "tombol": {
@@ -362,101 +361,130 @@
         "Kalau rekaman berhenti sendiri, matikan penghemat baterai untuk aplikasi ini."
       ],
       "sumber": "Informasi fitur berdasarkan halaman Google Play AZ Screen Recorder."
+    },
+    {
+      "id": "beautyplus",
+      "nama": "BeautyPlus",
+      "kategori": "foto",
+      "logo": "beautypluslogo.jpg",
+      "gambar": "beautyplus.jpg",
+      "versi": "7.50.0",
+      "ukuran": "323 MB",
+      "tagline": "Edit foto dan selfie dengan filter, efek kreatif, serta teknologi AI.",
+      "deskripsi": "BeautyPlus adalah aplikasi kamera selfie dan editor foto berbasis AI yang dikembangkan oleh PIXOCIAL TECHNOLOGY (SINGAPORE) PTE. LTD. Aplikasi ini menyediakan berbagai alat untuk mengambil foto, mempercantik hasil selfie, mengedit gambar, membuat avatar AI, mengubah latar belakang, serta menambahkan filter dan efek kreatif. BeautyPlus juga dilengkapi editor video untuk memberikan efek dan musik pada video. Aplikasi ini dapat digunakan untuk kebutuhan fotografi sehari-hari, pembuatan konten media sosial, dan pengolahan gambar secara praktis.",
+      "link": "https://sfl.gl/8v0m8w",
+      "tombol": "Download APK",
+      "stats": [
+        {
+          "n": "4,5 ★",
+          "l": "Rating Google Play"
+        },
+        {
+          "n": "500 jt+",
+          "l": "Download"
+        },
+        {
+          "n": "4,81 jt",
+          "l": "Ulasan"
+        }
+      ],
+      "fitur": [
+        {
+          "judul": "📸 Kamera Selfie & Percantik Foto",
+          "poin": [
+            "Mengambil foto selfie menggunakan kamera BeautyPlus",
+            "AI Auto-Beautification untuk membantu menyempurnakan tampilan foto secara otomatis",
+            "HD Retouch untuk mengolah tampilan foto",
+            "Menghilangkan noda dan lingkaran hitam pada foto",
+            "Pengaturan warna rambut dan efek riasan wajah",
+            "Fitur pemutih gigi dan berbagai pilihan makeup"
+          ]
+        },
+        {
+          "judul": "🎨 Editor Foto",
+          "poin": [
+            "Menambahkan filter dan efek visual pada foto",
+            "Mengatur kecerahan, kontras, dan warna gambar",
+            "Menambahkan teks menggunakan berbagai pilihan font",
+            "Menambahkan stiker atau membuat stiker sendiri",
+            "Memotong dan menyesuaikan komposisi foto",
+            "Menggunakan berbagai efek kamera untuk menghasilkan tampilan foto yang berbeda"
+          ]
+        },
+        {
+          "judul": "🤖 Fitur AI",
+          "poin": [
+            "Membuat avatar menggunakan teknologi AI",
+            "Mengubah foto menjadi tampilan kartun atau anime",
+            "Menghapus objek atau orang yang tidak diinginkan dari foto",
+            "Meningkatkan kualitas gambar menggunakan Photo Enhancer",
+            "Mempertajam foto yang buram",
+            "Memulihkan tampilan foto lama yang sudah memudar"
+          ]
+        },
+        {
+          "judul": "🖼️ Pengeditan Latar Belakang",
+          "poin": [
+            "Menghapus latar belakang foto",
+            "Mengganti latar belakang dengan gambar lain",
+            "Membuat latar belakang menjadi blur",
+            "Menghasilkan gambar dengan latar belakang transparan"
+          ]
+        },
+        {
+          "judul": "🎞️ Editor Video",
+          "poin": [
+            "Menambahkan musik ke dalam video",
+            "Menggunakan filter untuk mempercantik tampilan video",
+            "Mengolah tampilan wajah pada video",
+            "Memotong dan menyesuaikan durasi video"
+          ]
+        },
+        {
+          "judul": "💄 Makeup & Efek Kreatif",
+          "poin": [
+            "Mencoba berbagai tampilan makeup digital",
+            "Menggunakan filter anime dan efek khusus",
+            "Menambahkan berbagai pilihan stiker dan template",
+            "Menggunakan kamera film dengan efek bergaya fotografi analog"
+          ]
+        }
+      ],
+      "kelebihan": [
+        "Menggabungkan kamera selfie dan editor foto dalam satu aplikasi",
+        "Menyediakan lebih dari 50 alat pengeditan",
+        "Memiliki berbagai fitur pengeditan berbasis AI",
+        "Menyediakan filter, stiker, dan efek kreatif yang beragam",
+        "Mendukung pengeditan foto dan video",
+        "Memiliki fitur penghapus serta pengganti latar belakang",
+        "Dapat digunakan untuk membuat konten media sosial"
+      ],
+      "kegunaan": [
+        "Mengedit foto selfie dan foto pribadi",
+        "Membuat foto dengan filter dan efek kreatif",
+        "Mengubah foto menjadi karakter kartun atau anime",
+        "Membuat avatar menggunakan AI",
+        "Menghapus atau mengganti latar belakang foto",
+        "Meningkatkan kualitas foto yang buram",
+        "Membuat desain foto dengan teks dan stiker",
+        "Mengedit video dengan musik dan filter",
+        "Menyiapkan foto dan video untuk dibagikan ke media sosial"
+      ],
+      "catatan": [
+        "Aplikasi dikembangkan oleh PIXOCIAL TECHNOLOGY (SINGAPORE) PTE. LTD.",
+        "Versi 7.50.0 tercatat dalam riwayat pembaruan Google Play pada November 2026.",
+        "Rating 4,5 bintang dan sekitar 4,81 juta ulasan berdasarkan informasi Google Play yang ditemukan saat pemeriksaan.",
+        "Google Play mencantumkan lebih dari 500 juta unduhan.",
+        "Aplikasi dapat diunduh secara gratis, tetapi memiliki iklan dan pembelian dalam aplikasi.",
+        "BeautyPlus Premium menyediakan pengalaman tanpa iklan serta akses ke lebih dari 50 fitur premium dan lebih dari 1.000 filter eksklusif, makeup, template, serta stiker.",
+        "Tidak semua fitur tersedia secara gratis. Ketersediaan fitur dapat berbeda berdasarkan versi dan status langganan.",
+        "Ukuran APK 323 MB mengikuti informasi yang diberikan dan belum diverifikasi secara independen.",
+        "Kompatibilitas, kebutuhan penyimpanan, dan performa dapat berbeda tergantung perangkat.",
+        "Informasi fitur dan statistik dapat berubah mengikuti pembaruan aplikasi.",
+        "Tautan Play Store: https://play.google.com/store/apps/details?id=com.commsource.beautyplus",
+        "Situs resmi: https://www.beautyplus.com/"
+      ],
+      "sumber": "Informasi berdasarkan halaman Google Play BeautyPlus, situs resmi BeautyPlus, dan riwayat versi aplikasi. https://play.google.com/store/apps/details?id=com.commsource.beautyplus"
     }
   ]
-}
-
-{
-  "id": "beautyplus",
-  "nama": "BeautyPlus",
-  "kategori": "foto",
-  "logo": "beautypluslogo.jpg",
-  "versi": "7.50.0",
-  "ukuran": "323 MB",
-  "tagline": "Kamera selfie dan editor foto dengan filter, alat AI, serta fitur pengeditan video.",
-  "deskripsi": "BeautyPlus adalah aplikasi kamera selfie dan editor foto yang menyediakan berbagai alat untuk mengedit gambar dan video. Pengguna dapat mengambil foto, menerapkan filter, mengedit riasan, memperbaiki tampilan foto, menghapus latar belakang, menambahkan stiker dan teks, serta menggunakan sejumlah fitur berbasis AI.",
-  "link": "https://sfl.gl/8v0m8w",
-  "tombol": "Download APK",
-  "gambarJudul": "Tampilan BeautyPlus",
-  "gambar": "beautyplus.jpg",
-  "gambarAlt": "Screenshot tampilan aplikasi BeautyPlus",
-  "gambarCap": "Contoh tampilan dan fitur pengeditan yang tersedia di BeautyPlus.",
-  "fitur": [
-    {
-      "judul": "Kamera dan Selfie",
-      "poin": [
-        "Kamera untuk mengambil foto selfie dan foto biasa",
-        "Filter kamera untuk memberikan berbagai efek visual",
-        "Film Cam dengan gaya kamera vintage",
-        "Pilihan filter dan stiker pada kamera"
-      ]
-    },
-    {
-      "judul": "Edit Foto dan Retouch",
-      "poin": [
-        "HD Retouch untuk memperbaiki tampilan foto",
-        "Alat pengeditan wajah dan riasan",
-        "Penghapus noda dan lingkaran gelap pada foto",
-        "Pengaturan warna rambut dan pemutih gigi",
-        "Filter dan efek untuk foto"
-      ]
-    },
-    {
-      "judul": "Fitur AI",
-      "poin": [
-        "AI Anime untuk mengubah foto menjadi gaya anime",
-        "AI Avatar untuk membuat variasi avatar dari foto",
-        "Menghapus objek atau orang yang tidak diinginkan dari foto",
-        "Alat peningkatan kualitas foto berbasis AI"
-      ]
-    },
-    {
-      "judul": "Editor Foto",
-      "poin": [
-        "Menambahkan teks dengan berbagai pilihan font",
-        "Menambahkan dan membuat stiker",
-        "Mengatur kecerahan, kontras, dan warna",
-        "Memotong dan mengatur komposisi foto",
-        "Menghapus, mengganti, dan memburamkan latar belakang",
-        "Memperjelas foto yang buram"
-      ]
-    },
-    {
-      "judul": "Editor Video",
-      "poin": [
-        "Menambahkan musik ke video",
-        "Menerapkan filter pada video",
-        "Menggunakan alat pengeditan tampilan wajah pada video"
-      ]
-    }
-  ],
-  "kelebihan": [
-    "Menggabungkan kamera selfie dan editor foto dalam satu aplikasi",
-    "Menyediakan berbagai pilihan filter, efek, dan stiker",
-    "Memiliki sejumlah alat pengeditan berbasis AI",
-    "Mendukung pengeditan foto dan video",
-    "Menyediakan alat untuk menghapus dan mengganti latar belakang"
-  ],
-  "tips": [
-    "Gunakan foto asli dengan pencahayaan yang cukup agar hasil pengeditan lebih baik.",
-    "Coba pratinjau filter sebelum menyimpan hasil foto.",
-    "Simpan salinan foto asli sebelum melakukan pengeditan.",
-    "Periksa ketersediaan fitur karena sebagian alat mungkin memerlukan Premium."
-  ],
-  "kegunaan": [
-    "Mengambil foto selfie dengan berbagai filter kamera",
-    "Mengedit foto dan menambahkan efek visual",
-    "Membuat avatar dan foto bergaya anime menggunakan AI",
-    "Menghapus atau mengganti latar belakang foto",
-    "Meningkatkan kejernihan foto",
-    "Mengedit video dengan musik dan filter"
-  ],
-  "catatan": [
-    "Versi aplikasi yang dicantumkan adalah 7.50.0 sesuai informasi yang diberikan.",
-    "Catatan rilis versi 7.50.0 menyebutkan perbaikan bug dan peningkatan kinerja.",
-    "Daftar fitur diambil dari deskripsi resmi BeautyPlus di Google Play dan tidak semuanya dapat dipastikan tersedia pada versi 7.50.0.",
-    "Sebagian fitur, filter, stiker, dan alat pengeditan memerlukan akses Premium atau pembelian dalam aplikasi.",
-    "Ukuran 323 MB dan tautan download mengikuti data yang diberikan dan belum diverifikasi secara independen."
-  ],
-  "sumber": "Google Play resmi: https://play.google.com/store/apps/details?id=com.commsource.beautyplus | Catatan versi 7.50.0: https://apps.apple.com/us/app/beautyplus-selfie-photo-editor/id622434129"
 }
