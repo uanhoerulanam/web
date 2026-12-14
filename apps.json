@@ -12,7 +12,10 @@
     "judul": "Tutorial Download Aplikasi",
     "pembuka": "Belum paham? Tonton video tutorialnya, lalu ikuti langkah di bawah.",
     "video": [
-      { "label": "🎬 Tonton Video Tutorial", "url": "https://dow.ankraixmotion.my.id" }
+      {
+        "label": "🎬 Tonton Video Tutorial",
+        "url": "https://dow.ankraixmotion.my.id"
+      }
     ],
     "langkah": [
       "Buka halaman aplikasi yang kamu mau, lalu tekan tombol Download.",
@@ -48,23 +51,126 @@
     ]
   },
   "kategori": [
-    { "id": "editor", "label": "Editor Video", "ikon": "🎬" },
-    { "id": "foto", "label": "Editor Foto", "ikon": "📷" },
-    { "id": "hd", "label": "HD Foto & Video", "ikon": "🖼️" },
-    { "id": "anime", "label": "Anime", "ikon": "🍥" },
-    { "id": "film", "label": "Film & Drama", "ikon": "🎞️" },
-    { "id": "nonton", "label": "Aplikasi Nonton", "ikon": "📺" },
-    { "id": "komik", "label": "Komik & Manga", "ikon": "📚" },
-    { "id": "musik", "label": "Musik", "ikon": "🎵" },
-    { "id": "game", "label": "Game Mod", "ikon": "🎮" },
-    { "id": "kompres", "label": "Kompres Video", "ikon": "🗜️" },
-    { "id": "rekam", "label": "Perekam Layar", "ikon": "🔴" },
-    { "id": "downloader", "label": "Downloader", "ikon": "⬇️" },
-    { "id": "tools", "label": "Tools", "ikon": "🛠️" },
-    { "id": "dewasa", "label": "18+", "ikon": "🔞" },
-    { "id": "lainnya", "label": "Lainnya", "ikon": "✨" }
+    {
+      "id": "editor",
+      "label": "Editor Video",
+      "ikon": "🎬"
+    },
+    {
+      "id": "foto",
+      "label": "Editor Foto",
+      "ikon": "📷"
+    },
+    {
+      "id": "hd",
+      "label": "HD Foto & Video",
+      "ikon": "🖼️"
+    },
+    {
+      "id": "anime",
+      "label": "Anime",
+      "ikon": "🍥"
+    },
+    {
+      "id": "film",
+      "label": "Film & Drama",
+      "ikon": "🎞️"
+    },
+    {
+      "id": "nonton",
+      "label": "Aplikasi Nonton",
+      "ikon": "📺"
+    },
+    {
+      "id": "komik",
+      "label": "Komik & Manga",
+      "ikon": "📚"
+    },
+    {
+      "id": "musik",
+      "label": "Musik",
+      "ikon": "🎵"
+    },
+    {
+      "id": "game",
+      "label": "Game Mod",
+      "ikon": "🎮"
+    },
+    {
+      "id": "kompres",
+      "label": "Kompres Video",
+      "ikon": "🗜️"
+    },
+    {
+      "id": "rekam",
+      "label": "Perekam Layar",
+      "ikon": "🔴"
+    },
+    {
+      "id": "downloader",
+      "label": "Downloader",
+      "ikon": "⬇️"
+    },
+    {
+      "id": "tools",
+      "label": "Tools",
+      "ikon": "🛠️"
+    },
+    {
+      "id": "dewasa",
+      "label": "18+",
+      "ikon": "🔞"
+    },
+    {
+      "id": "lainnya",
+      "label": "Lainnya",
+      "ikon": "✨"
+    }
   ],
   "apps": [
+    {
+      "id": "panda-video-compressor",
+      "nama": "panda video compressor",
+      "kategori": "kompres",
+      "logo": "panda.jpg",
+      "versi": "1.3.32",
+      "ukuran": "55 MB",
+      "tagline": "Kompres ukuran file video dengan mudah tanpa mengorbankan kualitas visual.",
+      "deskripsi": "Panda Video Compressor adalah aplikasi pengompres video yang dirancang untuk memperkecil ukuran berkas video secara cepat dan praktis. Aplikasi ini membantu menghemat kapasitas penyimpanan perangkat serta mempermudah pengiriman video melalui email, media sosial, atau aplikasi pesan instan.",
+      "link": "https://sfl.gl/SWmncfl",
+      "tombol": "Download APK",
+      "fitur": [
+        {
+          "judul": "Kompresi Berkas",
+          "poin": [
+            "Pilihan tingkat kompresi sesuai kebutuhan pengguna",
+            "Pengurangan ukuran file video untuk kemudahan berbagi",
+            "Opsi mempertahankan resolusi atau mengubah dimensi video"
+          ]
+        },
+        {
+          "judul": "Format dan Pratinjau",
+          "poin": [
+            "Dukungan untuk berbagai format video umum",
+            "Fitur pratinjau untuk membandingkan video sebelum dan sesudah diproses"
+          ]
+        }
+      ],
+      "kelebihan": [
+        "Antarmuka yang sederhana dan mudah dipahami",
+        "Membantu menghemat ruang penyimpanan perangkat",
+        "Mempercepat proses pengunggahan video ke berbagai platform"
+      ],
+      "kegunaan": [
+        "Mengecilkan ukuran video agar dapat dikirim melalui aplikasi chat atau email",
+        "Menghemat memori internal dan kartu memori pada perangkat",
+        "Menyesuaikan berkas video untuk kebutuhan upload di media sosial"
+      ],
+      "catatan": [
+        "Daftar format video yang didukung secara penuh dapat bervariasi tergantung versi dan kemampuan perangkat.",
+        "Perlu verifikasi lebih lanjut terkait ada atau tidaknya batasan fitur gratis pada versi 1.3.32."
+      ]
+    },
     {
       "id": "video-compressor",
       "nama": "Video Compressor",
@@ -74,16 +180,32 @@
       "tagline": "Perkecil ukuran video, tetap tajam dan suara tetap jernih.",
       "deskripsi": "Kompres file jadi kecil tanpa menurunkan kualitas audio dan ketajaman.",
       "stats": [
-        { "n": "4,8 ★", "l": "Rating" },
-        { "n": "5 jt+", "l": "Download" },
-        { "n": "No", "l": "Iklan" }
+        {
+          "n": "4,8 ★",
+          "l": "Rating"
+        },
+        {
+          "n": "5 jt+",
+          "l": "Download"
+        },
+        {
+          "n": "No",
+          "l": "Iklan"
+        }
       ],
-      "mod": ["Tanpa iklan"],
+      "mod": [
+        "Tanpa iklan"
+      ],
       "gambarJudul": "Hasil Nyata",
       "gambar": "https://video-kompres.vercel.app/vm.jpg",
       "gambarAlt": "Hasil kompres: dari 112.89 MB jadi 8.99 MB, hemat 93 persen",
       "gambarCap": "Hemat 103,90 MB (93%). Dari 112,89 MB jadi 8,99 MB saja.",
-      "kelebihan": ["Ukuran jadi jauh lebih kecil", "Tetap tajam", "Audio tetap jernih", "Banyak format video"],
+      "kelebihan": [
+        "Ukuran jadi jauh lebih kecil",
+        "Tetap tajam",
+        "Audio tetap jernih",
+        "Banyak format video"
+      ],
       "fitur": [
         {
           "judul": "🎬 Kompres Video",
@@ -142,16 +264,34 @@
       "versi": "Terbaru",
       "tagline": "Perekam layar Android dengan suara, editor video, dan live streaming.",
       "stats": [
-        { "n": "4,8 ★", "l": "Rating" },
-        { "n": "100 jt+", "l": "Download" },
-        { "n": "Pro", "l": "Terbuka" }
+        {
+          "n": "4,8 ★",
+          "l": "Rating"
+        },
+        {
+          "n": "100 jt+",
+          "l": "Download"
+        },
+        {
+          "n": "Pro",
+          "l": "Terbuka"
+        }
       ],
-      "mod": ["Fitur Pro terbuka", "Tanpa watermark", "Tanpa batas waktu"],
+      "mod": [
+        "Fitur Pro terbuka",
+        "Tanpa watermark",
+        "Tanpa batas waktu"
+      ],
       "gambarJudul": "Tampilan Pengaturan",
       "gambar": "https://az.ankraixmotion.my.id/az.jpg",
       "gambarAlt": "Pengaturan AZ Screen Recorder: resolusi 4K, 16 Mbps, 144 FPS, pengubah suara",
       "gambarCap": "Resolusi 4K (UHD), kualitas 16 Mbps, frame rate 144 FPS, pengubah suara, dan tombol melayang tak terlihat (Pro).",
-      "kelebihan": ["Mudah dipakai", "Kualitas video tinggi", "Tanpa watermark", "Tanpa batas waktu"],
+      "kelebihan": [
+        "Mudah dipakai",
+        "Kualitas video tinggi",
+        "Tanpa watermark",
+        "Tanpa batas waktu"
+      ],
       "fitur": [
         {
           "judul": "🎬 Rekam Layar",
