@@ -365,3 +365,98 @@
     }
   ]
 }
+
+{
+  "id": "beautyplus",
+  "nama": "BeautyPlus",
+  "kategori": "foto",
+  "logo": "beautypluslogo.jpg",
+  "versi": "7.50.0",
+  "ukuran": "323 MB",
+  "tagline": "Kamera selfie dan editor foto dengan filter, alat AI, serta fitur pengeditan video.",
+  "deskripsi": "BeautyPlus adalah aplikasi kamera selfie dan editor foto yang menyediakan berbagai alat untuk mengedit gambar dan video. Pengguna dapat mengambil foto, menerapkan filter, mengedit riasan, memperbaiki tampilan foto, menghapus latar belakang, menambahkan stiker dan teks, serta menggunakan sejumlah fitur berbasis AI.",
+  "link": "https://sfl.gl/8v0m8w",
+  "tombol": "Download APK",
+  "gambarJudul": "Tampilan BeautyPlus",
+  "gambar": "beautyplus.jpg",
+  "gambarAlt": "Screenshot tampilan aplikasi BeautyPlus",
+  "gambarCap": "Contoh tampilan dan fitur pengeditan yang tersedia di BeautyPlus.",
+  "fitur": [
+    {
+      "judul": "Kamera dan Selfie",
+      "poin": [
+        "Kamera untuk mengambil foto selfie dan foto biasa",
+        "Filter kamera untuk memberikan berbagai efek visual",
+        "Film Cam dengan gaya kamera vintage",
+        "Pilihan filter dan stiker pada kamera"
+      ]
+    },
+    {
+      "judul": "Edit Foto dan Retouch",
+      "poin": [
+        "HD Retouch untuk memperbaiki tampilan foto",
+        "Alat pengeditan wajah dan riasan",
+        "Penghapus noda dan lingkaran gelap pada foto",
+        "Pengaturan warna rambut dan pemutih gigi",
+        "Filter dan efek untuk foto"
+      ]
+    },
+    {
+      "judul": "Fitur AI",
+      "poin": [
+        "AI Anime untuk mengubah foto menjadi gaya anime",
+        "AI Avatar untuk membuat variasi avatar dari foto",
+        "Menghapus objek atau orang yang tidak diinginkan dari foto",
+        "Alat peningkatan kualitas foto berbasis AI"
+      ]
+    },
+    {
+      "judul": "Editor Foto",
+      "poin": [
+        "Menambahkan teks dengan berbagai pilihan font",
+        "Menambahkan dan membuat stiker",
+        "Mengatur kecerahan, kontras, dan warna",
+        "Memotong dan mengatur komposisi foto",
+        "Menghapus, mengganti, dan memburamkan latar belakang",
+        "Memperjelas foto yang buram"
+      ]
+    },
+    {
+      "judul": "Editor Video",
+      "poin": [
+        "Menambahkan musik ke video",
+        "Menerapkan filter pada video",
+        "Menggunakan alat pengeditan tampilan wajah pada video"
+      ]
+    }
+  ],
+  "kelebihan": [
+    "Menggabungkan kamera selfie dan editor foto dalam satu aplikasi",
+    "Menyediakan berbagai pilihan filter, efek, dan stiker",
+    "Memiliki sejumlah alat pengeditan berbasis AI",
+    "Mendukung pengeditan foto dan video",
+    "Menyediakan alat untuk menghapus dan mengganti latar belakang"
+  ],
+  "tips": [
+    "Gunakan foto asli dengan pencahayaan yang cukup agar hasil pengeditan lebih baik.",
+    "Coba pratinjau filter sebelum menyimpan hasil foto.",
+    "Simpan salinan foto asli sebelum melakukan pengeditan.",
+    "Periksa ketersediaan fitur karena sebagian alat mungkin memerlukan Premium."
+  ],
+  "kegunaan": [
+    "Mengambil foto selfie dengan berbagai filter kamera",
+    "Mengedit foto dan menambahkan efek visual",
+    "Membuat avatar dan foto bergaya anime menggunakan AI",
+    "Menghapus atau mengganti latar belakang foto",
+    "Meningkatkan kejernihan foto",
+    "Mengedit video dengan musik dan filter"
+  ],
+  "catatan": [
+    "Versi aplikasi yang dicantumkan adalah 7.50.0 sesuai informasi yang diberikan.",
+    "Catatan rilis versi 7.50.0 menyebutkan perbaikan bug dan peningkatan kinerja.",
+    "Daftar fitur diambil dari deskripsi resmi BeautyPlus di Google Play dan tidak semuanya dapat dipastikan tersedia pada versi 7.50.0.",
+    "Sebagian fitur, filter, stiker, dan alat pengeditan memerlukan akses Premium atau pembelian dalam aplikasi.",
+    "Ukuran 323 MB dan tautan download mengikuti data yang diberikan dan belum diverifikasi secara independen."
+  ],
+  "sumber": "Google Play resmi: https://play.google.com/store/apps/details?id=com.commsource.beautyplus | Catatan versi 7.50.0: https://apps.apple.com/us/app/beautyplus-selfie-photo-editor/id622434129"
+}
