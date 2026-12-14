@@ -36,7 +36,7 @@ export default async function handler(req, res) {
     !link.trim()
   ) {
     return res.status(400).json({
-      error: "Nama, versi, ukuran, dan link wajib diisi."
+      error: "Lengkapi nama, versi, ukuran, dan link aplikasi."
     });
   }
 
@@ -45,193 +45,114 @@ export default async function handler(req, res) {
     versi.length > 40 ||
     ukuran.length > 40 ||
     link.length > 2000 ||
-    !Array.isArray(kategori) ||
-    kategori.length > 30
+    !Array.isArray(kategori)
   ) {
     return res.status(400).json({
-      error: "Data yang dikirim tidak valid."
+      error: "Data aplikasi tidak valid."
     });
   }
 
-  let appInfo = {
-    judul: "",
-    deskripsi: "",
-    pengembang: ""
-  };
+  let appUrl;
 
-  const isPlayStore =
-    /^https:\/\/play\.google\.com\/store\/apps\/details\?/i.test(link.trim());
+  try {
+    appUrl = new URL(link);
 
-  if (isPlayStore) {
-    try {
-      const url = new URL(link.trim());
-
-      if (
-        url.hostname !== "play.google.com" ||
-        !url.searchParams.get("id")
-      ) {
-        throw new Error("Link Play Store tidak valid.");
-      }
-
-      const response = await fetch(url.toString(), {
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36",
-          "Accept-Language": "id-ID,id;q=0.9,en;q=0.8"
-        },
-        signal: AbortSignal.timeout(15000)
-      });
-
-      if (!response.ok) {
-        throw new Error("Halaman Play Store tidak dapat dibaca.");
-      }
-
-      const html = await response.text();
-
-      function decodeHTML(value) {
-        return value
-          .replace(/&amp;/g, "&")
-          .replace(/&quot;/g, '"')
-          .replace(/&#39;|&apos;/g, "'")
-          .replace(/&lt;/g, "<")
-          .replace(/&gt;/g, ">")
-          .replace(/&#(\d+);/g, (_, n) =>
-            String.fromCodePoint(Number(n))
-          )
-          .replace(/&#x([0-9a-f]+);/gi, (_, n) =>
-            String.fromCodePoint(parseInt(n, 16))
-          );
-      }
-
-      function getMeta(key) {
-        const tags = html.match(/<meta\b[^>]*>/gi) || [];
-
-        for (const tag of tags) {
-          const name = tag.match(
-            /\b(?:name|property|itemprop)=["']([^"']+)["']/i
-          );
-
-          const content = tag.match(
-            /\bcontent=["']([\s\S]*?)["']/i
-          );
-
-          if (
-            name &&
-            content &&
-            name[1].toLowerCase() === key.toLowerCase()
-          ) {
-            return decodeHTML(content[1]);
-          }
-        }
-
-        return "";
-      }
-
-      const titleMatch = html.match(
-        /<title[^>]*>([\s\S]*?)<\/title>/i
-      );
-
-      const descriptionMatch = html.match(
-        /<div[^>]*itemprop=["']description["'][^>]*>([\s\S]*?)<\/div>/i
-      );
-
-      appInfo.judul =
-        getMeta("og:title") ||
-        (titleMatch ? titleMatch[1] : "");
-
-      appInfo.deskripsi =
-        getMeta("description") ||
-        getMeta("og:description") ||
-        getMeta("itemprop:description") ||
-        (descriptionMatch ? descriptionMatch[1] : "");
-
-      appInfo.pengembang =
-        getMeta("author") ||
-        getMeta("og:site_name") ||
-        "";
-
-      appInfo.judul = appInfo.judul
-        .replace(/<[^>]*>/g, " ")
-        .trim();
-
-      appInfo.deskripsi = decodeHTML(
-        appInfo.deskripsi.replace(/<[^>]*>/g, " ")
-      )
-        .replace(/\s+/g, " ")
-        .trim()
-        .slice(0, 12000);
-
-      if (appInfo.deskripsi.length < 40) {
-        throw new Error(
-          "Informasi Play Store tidak berhasil dibaca. Coba lagi atau periksa link."
-        );
-      }
-
-    } catch (error) {
-      return res.status(422).json({
-        error: error.message ||
-          "Gagal mengambil informasi dari Play Store."
-      });
+    if (!["http:", "https:"].includes(appUrl.protocol)) {
+      throw new Error();
     }
+  } catch {
+    return res.status(400).json({
+      error: "Link aplikasi tidak valid."
+    });
   }
 
+  const isPlayStore =
+    appUrl.hostname === "play.google.com" &&
+    appUrl.pathname === "/store/apps/details" &&
+    !!appUrl.searchParams.get("id");
+
+  const packageId = isPlayStore
+    ? appUrl.searchParams.get("id")
+    : "";
+
   const daftarKategori = kategori
-    .filter(k => k.id !== "dewasa")
+    .filter(k => k && k.id !== "dewasa")
     .map(k => `${k.id}: ${k.label}`)
     .join("\n");
 
+  const sumber = isPlayStore
+    ? `
+SUMBER UTAMA:
+Link Google Play Store: ${link}
+ID paket aplikasi: ${packageId}
+
+Cari informasi aplikasi menggunakan Google Search.
+Utamakan halaman Google Play Store yang memiliki ID paket:
+${packageId}
+
+Cocokkan nama aplikasi dan ID paket sebelum menggunakan informasi.
+`
+    : `
+SUMBER:
+Link aplikasi: ${link}
+
+Cari informasi publik yang relevan mengenai aplikasi tersebut.
+Pastikan hasil pencarian cocok dengan nama aplikasi.
+`;
+
   const prompt = `
-Kamu adalah asisten analisis aplikasi untuk katalog ANKRAIXMOTION.
+Kamu adalah analis aplikasi untuk katalog ANKRAIXMOTION.
 
-DATA YANG DIMASUKKAN:
-Nama aplikasi: ${nama.trim()}
-Versi: ${versi.trim()}
-Ukuran: ${ukuran.trim()}
-Link: ${link.trim()}
+DATA APLIKASI:
+Nama: ${nama}
+Versi: ${versi}
+Ukuran: ${ukuran}
 
-INFORMASI DARI GOOGLE PLAY STORE:
-Judul: ${appInfo.judul || "Tidak tersedia"}
-Pengembang: ${appInfo.pengembang || "Tidak tersedia"}
-Deskripsi:
-${appInfo.deskripsi || "Tidak tersedia atau bukan link Play Store."}
+${sumber}
 
 TUGAS:
-Analisis informasi aplikasi berdasarkan data yang tersedia.
+Cari dan analisis informasi aplikasi berdasarkan sumber internet yang ditemukan.
 
-1. Tentukan kategori yang paling sesuai.
-2. Buat tagline singkat.
-3. Buat deskripsi aplikasi dalam bahasa Indonesia.
-4. Susun fitur utama berdasarkan informasi sumber.
-5. Jelaskan kelebihan aplikasi.
-6. Jelaskan kegunaan aplikasi.
-7. Berikan catatan jika ada informasi yang belum dapat dipastikan.
+Buat:
+1. Kategori aplikasi.
+2. Tagline singkat.
+3. Deskripsi aplikasi dalam bahasa Indonesia.
+4. Fitur utama aplikasi.
+5. Kelebihan aplikasi.
+6. Kegunaan aplikasi.
+7. Catatan tentang informasi yang belum dapat dipastikan.
 
-ATURAN PENTING:
-- Utamakan informasi dari halaman Play Store.
-- Jangan mengarang fitur yang tidak didukung sumber.
-- Jangan mengarang rating, jumlah unduhan, atau status premium.
-- Jika sumber tidak cukup, jelaskan keterbatasannya dalam catatan.
+ATURAN:
+- Utamakan sumber Google Play Store.
+- Cocokkan ID paket jika tersedia.
+- Jangan mengambil informasi aplikasi lain yang namanya mirip.
+- Jangan mengarang fitur.
+- Jangan mengarang rating atau jumlah unduhan.
 - Jangan menganggap aplikasi aman atau resmi tanpa bukti.
-- Gunakan bahasa Indonesia yang mudah dipahami.
+- Jika informasi tidak ditemukan, tulis keterbatasannya di catatan.
 - Jangan memilih kategori dewasa.
 - Pilih kategori hanya dari daftar berikut:
 
 ${daftarKategori}
 
-KEMBALIKAN JSON SAJA:
+Kembalikan JSON dengan struktur berikut:
+
 {
   "kategori": "id_kategori",
-  "tagline": "Tagline singkat",
+  "tagline": "Tagline aplikasi",
   "deskripsi": "Deskripsi aplikasi",
   "fitur": [
     {
-      "judul": "Nama bagian",
-      "poin": ["Fitur 1", "Fitur 2"]
+      "judul": "Nama fitur",
+      "poin": ["Penjelasan fitur"]
     }
   ],
-  "kelebihan": ["Kelebihan 1"],
-  "kegunaan": ["Kegunaan 1"],
+  "kelebihan": ["Kelebihan aplikasi"],
+  "kegunaan": ["Kegunaan aplikasi"],
   "catatan": ["Catatan informasi"]
 }
+
+Jangan menambahkan teks di luar JSON.
 `;
 
   try {
@@ -248,21 +169,26 @@ KEMBALIKAN JSON SAJA:
             role: "user",
             parts: [{ text: prompt }]
           }],
+          tools: [{
+            googleSearch: {}
+          }],
           generationConfig: {
             responseMimeType: "application/json",
             temperature: 0.3,
-            maxOutputTokens: 1800
+            maxOutputTokens: 2500
           }
-        })
+        }),
+        signal: AbortSignal.timeout(60000)
       }
     );
 
     const data = await response.json();
 
     if (!response.ok) {
-      console.error("Gemini API error:", data);
+      console.error("Gemini error:", data);
+
       return res.status(502).json({
-        error: "AI gagal menganalisis aplikasi. Periksa pengaturan API."
+        error: "Gemini gagal mencari informasi. Periksa API dan dukungan Google Search."
       });
     }
 
@@ -272,22 +198,30 @@ KEMBALIKAN JSON SAJA:
 
     if (!textResult) {
       return res.status(502).json({
-        error: "AI tidak memberikan hasil."
+        error: "AI tidak memberikan hasil analisis."
       });
     }
 
     let result;
 
     try {
-      result = JSON.parse(textResult);
+      const cleaned = textResult
+        .replace(/^```json\s*/i, "")
+        .replace(/^```\s*/i, "")
+        .replace(/\s*```$/i, "")
+        .trim();
+
+      result = JSON.parse(cleaned);
     } catch {
+      console.error("Hasil AI bukan JSON:", textResult);
+
       return res.status(502).json({
-        error: "Hasil AI tidak dapat dibaca."
+        error: "Format hasil AI tidak dapat dibaca. Silakan coba lagi."
       });
     }
 
     const validCategories = kategori
-      .filter(k => k.id !== "dewasa")
+      .filter(k => k && k.id !== "dewasa")
       .map(k => k.id);
 
     if (!validCategories.includes(result.kategori)) {
@@ -303,12 +237,13 @@ KEMBALIKAN JSON SAJA:
 
     result.tagline = String(result.tagline || "").slice(0, 250);
     result.deskripsi = String(result.deskripsi || "").slice(0, 1500);
+
     result.kelebihan = cleanList(result.kelebihan);
     result.kegunaan = cleanList(result.kegunaan);
     result.catatan = cleanList(result.catatan);
 
     result.fitur = Array.isArray(result.fitur)
-      ? result.fitur.slice(0, 8).map(f => ({
+      ? result.fitur.slice(0, 10).map(f => ({
           judul: String(f.judul || "Fitur").slice(0, 100),
           poin: cleanList(f.poin)
         }))
@@ -316,15 +251,17 @@ KEMBALIKAN JSON SAJA:
 
     return res.status(200).json({
       success: true,
-      result,
-      sumber: isPlayStore ? "Google Play Store" : "Data manual"
+      sumber: isPlayStore
+        ? "Google Search dan Google Play Store"
+        : "Google Search",
+      result
     });
 
   } catch (error) {
-    console.error(error);
+    console.error("Server error:", error);
 
     return res.status(500).json({
-      error: "Terjadi kesalahan pada server."
+      error: "Terjadi kesalahan server atau waktu analisis habis."
     });
   }
 }
