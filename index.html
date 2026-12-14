@@ -13,48 +13,74 @@
 [hidden]{display:none!important}
 body{font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;color:#f2f4ff;min-height:100vh;
 background:radial-gradient(circle at 0 0,rgba(47,107,255,.34),transparent 50%),radial-gradient(circle at 100% 100%,rgba(180,60,255,.32),transparent 50%),#05030d;background-attachment:fixed}
-main{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}
+a{-webkit-user-drag:none}
 .card{background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 45%,rgba(255,255,255,.09));border:1px solid rgba(255,255,255,.3);box-shadow:0 8px 22px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);border-radius:20px}
+.glass{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* Daftar */
-.top{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:12px}
-.top img{width:40px;height:40px;border-radius:50%;object-fit:cover}
-.top b{display:block;font-size:15px}.top small{font-size:11.5px;color:var(--muted)}
-#q{width:100%;padding:13px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-size:15px;outline:0;margin-bottom:12px}
-#q::placeholder{color:#a9a6c4}
-.lbl{font-size:12px;font-weight:800;letter-spacing:.8px;color:#9db7ff;margin:2px 2px 8px;text-transform:uppercase}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;margin-bottom:4px}
+/* Header */
+.bar{position:sticky;top:0;z-index:30;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(5,3,13,.8);border-bottom:1px solid rgba(255,255,255,.14)}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;flex-shrink:0}
+.brand{flex:1;min-width:0;font-weight:800;font-size:16px;letter-spacing:.16em;text-decoration:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.wrap{max-width:520px;margin:0 auto;padding:12px 14px calc(120px + env(safe-area-inset-bottom))}
+.crumb{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;letter-spacing:.4px;margin:4px 2px 12px}
+.crumb a{color:#9db7ff;text-decoration:none}.crumb span{color:var(--muted)}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.8px;color:#9db7ff;margin:14px 2px 8px;text-transform:uppercase}
+
+/* Cari & kategori */
+.sbox{display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:16px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#9db7ff;margin-bottom:10px}
+.sbox input{flex:1;min-width:0;padding:14px 0;background:none;border:0;outline:0;color:#fff;font-size:15px}
+.sbox input::placeholder{color:#a9a6c4}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex-shrink:0;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#e9ebff;font-size:13px;font-weight:600;cursor:pointer}
+.chip{flex-shrink:0;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#e9ebff;font-size:13px;font-weight:600;cursor:pointer}
 .chip.on{background:var(--grad);border-color:transparent;color:#fff}
-.chip i{font-style:normal;opacity:.7;margin-left:4px;font-size:11px}
-.grid{display:grid;gap:10px}
-.app{display:flex;align-items:center;gap:12px;padding:12px;text-decoration:none;color:#fff}
-.app:active{transform:scale(.985)}
-.lg{width:54px;height:54px;border-radius:15px;flex-shrink:0;overflow:hidden;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
-.lg img{width:100%;height:100%;object-fit:cover;display:block}
-.lg.big{width:84px;height:84px;border-radius:22px;font-size:34px;margin:0 auto 10px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
-.app .tx{min-width:0;flex:1}
-.app b{display:block;font-size:15px}
-.app .sm{font-size:12px;color:#d0d3f0;margin-top:2px}
-.app p{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.go{color:var(--muted);font-size:20px}
+.chip i{font-style:normal;opacity:.7;margin-left:5px;font-size:11px}
+.count{font-size:12.5px;color:var(--muted);margin:0 2px 12px}
 .empty{text-align:center;color:var(--muted);font-size:13.5px;padding:34px 14px;line-height:1.6}
+
+/* Kotak ikon aplikasi */
+.tg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media(max-width:340px){.tg{grid-template-columns:repeat(4,1fr)}}
+.tile{display:block;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.24);background:#120d26;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.tile:active{transform:scale(.96)}
+.ti{aspect-ratio:1;background:linear-gradient(160deg,#1b1438,#0c0920);overflow:hidden}
+.ti img{width:100%;height:100%;object-fit:cover;display:block}
+.ti.ph{display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;background:var(--grad)}
+.tn{min-height:32px;padding:5px 3px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;font-weight:700;line-height:1.2;background:linear-gradient(90deg,#2f6bff,#b43cff);word-break:break-word}
+
+/* Home */
+.hero{text-align:center;padding:22px 16px 18px;margin-bottom:6px}
+.hero .hl{width:76px;height:76px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px;box-shadow:-4px 0 16px rgba(47,107,255,.55),4px 0 16px rgba(180,60,255,.55)}
+.hero h1{font-size:23px;margin-bottom:6px}
+.hero .tag{color:#d6d9f7;font-size:14px;line-height:1.5}
+.hero .desc{color:var(--muted);font-size:13px;line-height:1.55;margin-top:8px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.hb{display:grid;gap:9px;margin-top:2px}
+.cta2{display:block;padding:13px;border-radius:14px;text-align:center;text-decoration:none;font-weight:700;font-size:14px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3)}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kc{display:flex;align-items:center;gap:10px;padding:14px;text-decoration:none;color:#fff}
+.kc:active{transform:scale(.98)}
+.kc .ki{font-size:26px}
+.kc b{display:block;font-size:14px}.kc small{font-size:11.5px;color:var(--muted)}
 
 /* Detail */
 .back{display:inline-block;color:#cfd6ff;text-decoration:none;font-weight:700;font-size:14px;padding:6px 2px 12px}
-.hero{text-align:center;padding:22px 16px 18px;margin-bottom:12px}
-.hero h1{font-size:24px;margin-bottom:6px}
-.hero .tag{color:#d6d9f7;font-size:14px;line-height:1.5}
-.hero .desc{color:var(--muted);font-size:13px;line-height:1.55;margin-top:8px}
+.lg{width:54px;height:54px;border-radius:15px;flex-shrink:0;overflow:hidden;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+.lg img{width:100%;height:100%;object-fit:cover;display:block}
+.lg.big{width:84px;height:84px;border-radius:22px;font-size:34px;margin:0 auto 10px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.dh{text-align:center;padding:22px 16px 18px;margin-bottom:12px}
+.dh h1{font-size:24px;margin-bottom:6px}
+.dh .tag{color:#d6d9f7;font-size:14px;line-height:1.5}
+.dh .desc{color:var(--muted);font-size:13px;line-height:1.55;margin-top:8px}
 .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0 12px;text-align:left}
 .ft{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
 .ft span{display:block;font-size:11px;color:var(--muted)}
 .ft b{display:block;font-size:14px;margin-top:2px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
-.st{padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
-.st b{display:block;font-size:15px}.st span{font-size:11px;color:var(--muted)}
+.st{padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);text-align:center}
+.st b{display:block;font-size:15px}.st span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
 .cta{display:block;padding:14px;border-radius:14px;text-align:center;text-decoration:none;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.45)}
 .sec{padding:16px;margin-bottom:12px}
 .sec h2{font-size:16px;margin-bottom:10px}
@@ -71,31 +97,67 @@ li::before{content:"•";color:#9db7ff;flex-shrink:0}
 .src{font-size:11.5px;color:#77749a;text-align:center;line-height:1.5;margin:4px 0 14px}
 footer{text-align:center;margin-top:18px;font-size:12px;color:#77749a;line-height:1.7}
 footer a{color:#9db7ff;text-decoration:none}
+
+/* Navigasi bawah */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(94vw,500px);z-index:30;display:flex;padding:6px;border-radius:22px;background:rgba(18,13,38,.82);border:1px solid rgba(255,255,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 7px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;border-radius:16px;position:relative}
+.ni.on{color:#fff;background:rgba(255,255,255,.14)}
+.ni.on::before{content:"";position:absolute;top:2px;left:50%;width:22px;height:3px;border-radius:3px;transform:translateX(-50%);background:var(--grad)}
+
+/* Menu samping */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:40}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(82vw,330px);z-index:50;transform:translateX(-103%);transition:transform .28s;background:linear-gradient(180deg,#120d26,#080615);border-right:1px solid rgba(255,255,255,.2);overflow-y:auto;padding-bottom:30px}
+.drawer.open{transform:none}
+.dhd{display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 16px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.dstat{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid rgba(255,255,255,.12)}
+.dstat div{padding:14px 16px}.dstat div+div{border-left:1px solid rgba(255,255,255,.12)}
+.dstat b{display:block;font-size:24px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dstat span{font-size:11px;letter-spacing:.8px;color:var(--muted)}
+.dg{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#7e7aa6;padding:18px 18px 6px;text-transform:uppercase}
+.di{display:flex;align-items:center;gap:12px;padding:12px 18px;color:#f2f4ff;text-decoration:none;font-size:15px;font-weight:600}
+.di:active{background:rgba(255,255,255,.1)}
+.de{width:24px;text-align:center;font-size:17px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
 
-  <section id="home">
-    <div class="top card">
-      <img src="logo.jpg" alt="" onerror="this.style.display='none'">
-      <div><b class="grad">Katalog Aplikasi</b><small>Versi, fitur MOD, dan kegunaan tiap aplikasi</small></div>
-    </div>
-    <input id="q" type="search" placeholder="Cari aplikasi..." autocomplete="off">
-    <p class="lbl">Jelajahi kategori</p>
-    <div class="chips" id="chips"></div>
-    <p class="lbl" id="hjudul">Daftar aplikasi</p>
-    <div class="grid" id="grid"></div>
-  </section>
+<header class="bar glass">
+  <button id="menu" class="ib" aria-label="Buka menu" data-ic="menu"></button>
+  <a class="brand" href="#/">ANKRAIXMOTION</a>
+  <a class="ib" href="#/jelajahi" aria-label="Jelajahi" data-ic="compass"></a>
+  <a class="ib" id="dlbtn" target="_blank" rel="noopener noreferrer" aria-label="Download di saluran" data-ic="dl"></a>
+</header>
 
-  <section id="detail" hidden></section>
-
-  <footer>Dibuat oleh <b>TT: ANKRAIXMOTION</b><br><a href="https://ankraixmotionlink.vercel.app" target="_blank" rel="noopener noreferrer">ankraixmotionlink.vercel.app</a></footer>
+<main class="wrap">
+  <div id="view"></div>
+  <footer>Dibuat oleh <b>TT: ANKRAIXMOTION</b><br><a id="flink" target="_blank" rel="noopener noreferrer">Semua link kami</a></footer>
 </main>
 
+<nav class="nav" aria-label="Navigasi utama">
+  <a class="ni" data-nav="home" data-ic="home" href="#/"><span>Home</span></a>
+  <a class="ni" data-nav="kategori" data-ic="grid" href="#/kategori"><span>Kategori</span></a>
+  <a class="ni" data-nav="jelajahi" data-ic="compass" href="#/jelajahi"><span>Jelajahi</span></a>
+  <a class="ni" id="ntut" data-ic="pen" target="_blank" rel="noopener noreferrer"><span>Tutorial</span></a>
+</nav>
+
+<div id="ov" class="ov" hidden></div>
+<aside id="drawer" class="drawer" aria-label="Menu" aria-hidden="true"></aside>
+
 <script>
-/* ============ PENGATURAN ============ */
-const DOWNLOAD = "https://ankraixmotionlink.vercel.app";   /* tujuan tombol "Download di Saluran" */
+/* ============ PENGATURAN LINK ============ */
+const LINK = {
+  download: "https://ankraixmotionlink.vercel.app",   /* tombol "Download di Saluran" */
+  youtube:  "https://youtube.com/@ankraixmotion2007?si=QDzzEcPD17GMuGTo",
+  tiktok:   "https://www.tiktok.com/@ankraixmotion",
+  wa:       "https://whatsapp.com/channel/0029VbC1J5S8kyyMKhJ1Na2w",
+  tg:       "https://t.me/ankraixmotion",
+  beli:     "https://ankraixmotionpremium.vercel.app/",
+  tutorial: "https://anganteng.blogspot.com/2026/09/cara-dowload-aplikasinya.html?m=1",
+  donasi:   "https://tinyurl.com/mw29z45c",
+  semua:    "https://ankraixmotion.vercel.app"
+};
 
 const KATEGORI = [
   { id: "semua",   label: "Semua",           ikon: "🧩" },
@@ -109,7 +171,8 @@ const KATEGORI = [
 
 /* ============ DAFTAR APLIKASI ============
    Urutan di sini = urutan di website (yang paling atas = paling baru).
-   versi / ukuran / android boleh dikosongkan ("") kalau belum tahu: bagian itu otomatis tidak tampil. */
+   versi / ukuran / android boleh dikosongkan ("") kalau belum tahu: bagian itu otomatis tidak tampil.
+   Logo sebaiknya persegi (contoh 256 x 256 px). */
 const APPS = [
   {
     id: "video-compressor",
@@ -247,7 +310,7 @@ const APPS = [
     id: "nama-tanpa-spasi",
     nama: "Nama Aplikasi",
     kategori: "editor",          // editor | hd | nonton | kompres | rekam | lainnya
-    logo: "namalogo.jpg",
+    logo: "namalogo.jpg",        // persegi, contoh 256 x 256 px
     versi: "Terbaru",            // contoh: "4.2.1" atau "Terbaru"
     ukuran: "45 MB",             // boleh dikosongkan ""
     android: "Android 8.0+",     // boleh dikosongkan ""
@@ -270,16 +333,50 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const labelKat = id => (KATEGORI.find(k => k.id === id) || {}).label || "Lainnya";
 const ver = v => !v ? "" : (/^\d/.test(v) ? "v" + v : v);
-let kat = "semua", q = "", posisi = 0;
+const JUM_KAT = KATEGORI.length - 1;
+let kat = "semua", q = "", simpan = { k: "", y: 0 }, navCount = 0;
 
+const IC = {
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  pen: '<path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16z"/>',
+  dl: '<path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'
+};
+const svg = n => '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>';
+
+/* Elemen dasar */
 function logo(a, cls) {
   const w = el("div", cls);
+  if (!a.logo) { w.textContent = a.nama.charAt(0).toUpperCase(); return w; }
   const img = new Image();
   img.alt = a.nama; img.loading = "lazy"; img.decoding = "async";
   img.onerror = () => { img.remove(); w.textContent = a.nama.charAt(0).toUpperCase(); };
-  img.src = a.logo || "";
+  img.src = a.logo;
   w.appendChild(img);
   return w;
+}
+function tile(a) {
+  const k = el("a", "tile"); k.href = "#/app/" + a.id; k.title = a.nama;
+  const ti = el("div", "ti");
+  if (a.logo) {
+    const img = new Image();
+    img.alt = a.nama; img.loading = "lazy"; img.decoding = "async";
+    img.onerror = () => { img.remove(); ti.classList.add("ph"); ti.textContent = a.nama.charAt(0).toUpperCase(); };
+    img.src = a.logo;
+    ti.appendChild(img);
+  } else { ti.classList.add("ph"); ti.textContent = a.nama.charAt(0).toUpperCase(); }
+  k.append(ti, el("div", "tn", a.nama));
+  k.addEventListener("click", () => { simpan = { k: location.hash || "#/", y: window.scrollY }; });
+  return k;
+}
+function tiles(list) {
+  const g = el("div", "tg");
+  list.forEach(a => g.appendChild(tile(a)));
+  return g;
 }
 function ul(items, cls) {
   const u = el("ul", cls);
@@ -294,11 +391,64 @@ function sec(judul, ...isi) {
 }
 function cta() {
   const a = el("a", "cta", "⬇ Download di Saluran");
-  a.href = DOWNLOAD; a.target = "_blank"; a.rel = "noopener noreferrer";
+  a.href = LINK.download; a.target = "_blank"; a.rel = "noopener noreferrer";
   return a;
 }
+function crumb(...bagian) {
+  const c = el("div", "crumb");
+  const h = el("a", "", "HOME"); h.href = "#/";
+  c.appendChild(h);
+  bagian.forEach(b => { c.append(el("span", "", "›"), el("b", "", b)); });
+  return c;
+}
+const V = () => { const v = $("view"); v.textContent = ""; return v; };
 
-/* Daftar */
+/* Home */
+function viewHome() {
+  document.title = "Katalog Aplikasi | ANKRAIXMOTION";
+  const v = V();
+  const hero = el("section", "hero card");
+  const hl = new Image(); hl.className = "hl"; hl.alt = ""; hl.onerror = () => hl.remove(); hl.src = "logo.jpg";
+  hero.append(hl, el("h1", "grad", "Katalog Aplikasi"),
+    el("p", "tag", "Cari aplikasi, lihat fitur MOD dan kegunaannya, lalu download lewat saluran."));
+  const duo = el("div", "duo");
+  [[APPS.length, "APPS"], [JUM_KAT, "KATEGORI"]].forEach(s => { const b = el("div", "st"); b.append(el("b", "", String(s[0])), el("span", "", s[1])); duo.appendChild(b); });
+  const hb = el("div", "hb");
+  hb.appendChild(cta());
+  const j = el("a", "cta2", "🧭 Jelajahi Semua Aplikasi"); j.href = "#/jelajahi";
+  hb.appendChild(j);
+  hero.append(duo, hb);
+  v.appendChild(hero);
+
+  v.appendChild(el("p", "lbl", "Terbaru"));
+  v.appendChild(APPS.length ? tiles(APPS.slice(0, 10)) : el("p", "empty", "Belum ada aplikasi."));
+
+  v.appendChild(el("p", "lbl", "Kategori"));
+  const c = el("div", "chips"); c.style.flexWrap = "wrap"; c.style.overflow = "visible";
+  KATEGORI.filter(k => k.id !== "semua").forEach(k => {
+    const a = el("a", "chip", k.ikon + " " + k.label); a.href = "#/jelajahi/" + k.id; a.style.textDecoration = "none";
+    c.appendChild(a);
+  });
+  v.appendChild(c);
+}
+
+/* Kategori */
+function viewKategori() {
+  document.title = "Kategori | ANKRAIXMOTION";
+  const v = V();
+  v.appendChild(crumb("KATEGORI"));
+  const g = el("div", "kgrid");
+  KATEGORI.filter(k => k.id !== "semua").forEach(k => {
+    const n = APPS.filter(a => a.kategori === k.id).length;
+    const a = el("a", "kc card"); a.href = "#/jelajahi/" + k.id;
+    const t = el("div"); t.append(el("b", "", k.label), el("small", "", n + " aplikasi"));
+    a.append(el("span", "ki", k.ikon), t);
+    g.appendChild(a);
+  });
+  v.appendChild(g);
+}
+
+/* Jelajahi */
 function renderChips() {
   const c = $("chips"); c.textContent = "";
   KATEGORI.forEach(k => {
@@ -310,43 +460,46 @@ function renderChips() {
   });
 }
 function renderGrid() {
-  const g = $("grid"); g.textContent = "";
   const kata = q.trim().toLowerCase();
   const hasil = APPS.filter(a =>
     (kat === "semua" || a.kategori === kat) &&
-    (!kata || (a.nama + " " + a.tagline + " " + labelKat(a.kategori)).toLowerCase().includes(kata)));
-  $("hjudul").textContent = "Daftar aplikasi · " + hasil.length;
-  if (!hasil.length) {
-    g.appendChild(el("p", "empty", kata
-      ? "Tidak ada aplikasi yang cocok dengan pencarianmu."
-      : "Belum ada aplikasi di kategori ini. Segera hadir! ⏳"));
-    return;
-  }
-  hasil.forEach(a => {
-    const k = el("a", "app card");
-    k.href = "#/" + a.id;
-    const tx = el("div", "tx");
-    const info = [ver(a.versi), a.ukuran, labelKat(a.kategori)].filter(Boolean).join(" · ");
-    tx.append(el("b", "", a.nama), el("div", "sm", info), el("p", "", a.tagline));
-    k.append(logo(a, "lg"), tx, el("span", "go", "›"));
-    g.appendChild(k);
-  });
+    (!kata || (a.nama + " " + a.tagline + " " + (a.deskripsi || "") + " " + labelKat(a.kategori)).toLowerCase().includes(kata)));
+  $("cnt").textContent = hasil.length + " item ditemukan";
+  const w = $("gw"); w.textContent = "";
+  w.appendChild(hasil.length ? tiles(hasil) : el("p", "empty", kata
+    ? "Tidak ada aplikasi yang cocok dengan pencarianmu."
+    : "Belum ada aplikasi di kategori ini. Segera hadir! ⏳"));
 }
-function tampilDaftar() {
-  document.title = "Katalog Aplikasi | ANKRAIXMOTION";
-  $("detail").hidden = true; $("home").hidden = false;
+function viewJelajahi() {
+  document.title = "Jelajahi | ANKRAIXMOTION";
+  const v = V();
+  v.appendChild(crumb("JELAJAHI"));
+  const sb = el("div", "sbox");
+  sb.insertAdjacentHTML("afterbegin", svg("search"));
+  const inp = el("input"); inp.id = "q"; inp.type = "search"; inp.autocomplete = "off";
+  inp.placeholder = "Cari nama, kategori, atau deskripsi..."; inp.value = q;
+  sb.appendChild(inp);
+  const chips = el("div", "chips"); chips.id = "chips";
+  const cnt = el("p", "count"); cnt.id = "cnt";
+  const gw = el("div"); gw.id = "gw";
+  v.append(sb, chips, cnt, gw);
   renderChips(); renderGrid();
-  window.scrollTo(0, posisi);
+  inp.addEventListener("input", e => { q = e.target.value; renderGrid(); });
+  chips.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    kat = b.dataset.k;
+    history.replaceState(null, "", "#/jelajahi" + (kat !== "semua" ? "/" + kat : ""));
+    renderChips(); renderGrid();
+  });
 }
 
 /* Detail */
-function tampilDetail(a) {
+function detail(a) {
   document.title = a.nama + " | ANKRAIXMOTION";
-  $("home").hidden = true;
-  const d = $("detail"); d.hidden = false; d.textContent = "";
-
-  const back = el("a", "back", "‹ Semua aplikasi"); back.href = "#/";
-  const hero = el("section", "hero card");
+  const d = V();
+  const back = el("a", "back", "‹ Kembali"); back.href = "#/jelajahi";
+  back.addEventListener("click", e => { if (navCount > 1) { e.preventDefault(); history.back(); } });
+  const hero = el("section", "dh card");
   hero.append(logo(a, "lg big"), el("h1", "", a.nama), el("p", "tag", a.tagline));
   if (a.deskripsi) hero.appendChild(el("p", "desc", a.deskripsi));
 
@@ -380,24 +533,67 @@ function tampilDetail(a) {
   if (a.catatan && a.catatan.length) d.appendChild(sec("Catatan", ul(a.catatan, "warn")));
   if (a.sumber) d.appendChild(el("p", "src", a.sumber));
   d.appendChild(cta());
-  window.scrollTo(0, 0);
 }
 
-/* Rute: #/id-aplikasi = detail, selain itu = daftar */
+/* Menu samping */
+const MENU = [
+  { g: "Utama", i: [["🏠", "Home", "#/"], ["🧭", "Jelajahi", "#/jelajahi"], ["🗂️", "Kategori", "#/kategori"]] },
+  { g: "Komunitas", i: [["▶️", "YouTube Kami", LINK.youtube, 1], ["🎵", "TikTok Kami", LINK.tiktok, 1], ["💬", "Saluran WhatsApp", LINK.wa, 1], ["✈️", "Telegram Kami", LINK.tg, 1]] },
+  { g: "Lainnya", i: [["🛒", "Beli Akun Premium", LINK.beli, 1], ["📝", "Tutorial Download APK", LINK.tutorial, 1], ["❤️", "Donasi", LINK.donasi, 1], ["🔗", "Semua Link Kami", LINK.semua, 1]] }
+];
+function bangunDrawer() {
+  const d = $("drawer");
+  const hd = el("div", "dhd");
+  hd.appendChild(el("span", "brand", "ANKRAIXMOTION"));
+  const x = el("button", "ib"); x.type = "button"; x.setAttribute("aria-label", "Tutup menu");
+  x.insertAdjacentHTML("afterbegin", svg("x")); x.addEventListener("click", tutupDrawer);
+  hd.appendChild(x);
+  const st = el("div", "dstat");
+  [[APPS.length, "APPS"], [JUM_KAT, "KATEGORI"]].forEach(s => { const c = el("div"); c.append(el("b", "", String(s[0])), el("span", "", s[1])); st.appendChild(c); });
+  d.append(hd, st);
+  MENU.forEach(m => {
+    d.appendChild(el("p", "dg", m.g));
+    m.i.forEach(it => {
+      const a = el("a", "di"); a.href = it[2];
+      if (it[3]) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      a.append(el("span", "de", it[0]), document.createTextNode(it[1]));
+      a.addEventListener("click", tutupDrawer);
+      d.appendChild(a);
+    });
+  });
+}
+function bukaDrawer() { $("drawer").classList.add("open"); $("drawer").setAttribute("aria-hidden", "false"); $("ov").hidden = false; }
+function tutupDrawer() { $("drawer").classList.remove("open"); $("drawer").setAttribute("aria-hidden", "true"); $("ov").hidden = true; }
+
+/* Rute */
 function rute() {
-  const m = /^#\/([\w-]+)$/.exec(location.hash);
-  const a = m && APPS.find(x => x.id === m[1]);
-  a ? tampilDetail(a) : tampilDaftar();
+  navCount++;
+  tutupDrawer();
+  const h = location.hash || "#/";
+  let m, a, aktif = "home", isDetail = false;
+  if ((m = /^#\/app\/([\w-]+)$/.exec(h)) && (a = APPS.find(x => x.id === m[1]))) { detail(a); aktif = "jelajahi"; isDetail = true; }
+  else if (/^#\/kategori\/?$/.test(h)) { viewKategori(); aktif = "kategori"; }
+  else if ((m = /^#\/jelajahi(?:\/([\w-]+))?\/?$/.exec(h))) {
+    kat = (m[1] && KATEGORI.some(k => k.id === m[1])) ? m[1] : "semua";
+    viewJelajahi(); aktif = "jelajahi";
+  }
+  else if ((m = /^#\/([\w-]+)$/.exec(h)) && (a = APPS.find(x => x.id === m[1]))) { detail(a); aktif = "jelajahi"; isDetail = true; }
+  else viewHome();
+  document.querySelectorAll("[data-nav]").forEach(n => n.classList.toggle("on", n.dataset.nav === aktif));
+  window.scrollTo(0, (!isDetail && simpan.k === h) ? simpan.y : 0);
+  if (!isDetail) simpan = { k: "", y: 0 };
 }
+
+/* Mulai */
+document.querySelectorAll("[data-ic]").forEach(e => e.insertAdjacentHTML("afterbegin", svg(e.dataset.ic)));
+$("dlbtn").href = LINK.download;
+$("ntut").href = LINK.tutorial;
+$("flink").href = LINK.semua;
+$("menu").addEventListener("click", bukaDrawer);
+$("ov").addEventListener("click", tutupDrawer);
+document.addEventListener("keydown", e => { if (e.key === "Escape") tutupDrawer(); });
 window.addEventListener("hashchange", rute);
-
-$("chips").addEventListener("click", e => {
-  const b = e.target.closest(".chip"); if (!b) return;
-  kat = b.dataset.k; renderChips(); renderGrid();
-});
-$("q").addEventListener("input", e => { q = e.target.value; renderGrid(); });
-$("grid").addEventListener("click", e => { if (e.target.closest("a.app")) posisi = window.scrollY; });
-
+bangunDrawer();
 rute();
 </script>
 </body>
