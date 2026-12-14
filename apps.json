@@ -1,0 +1,227 @@
+{
+  "link": {
+    "download": "https://ankraixmotionlink.vercel.app",
+    "youtube": "https://youtube.com/@ankraixmotion2007?si=QDzzEcPD17GMuGTo",
+    "tiktok": "https://www.tiktok.com/@ankraixmotion",
+    "wa": "https://whatsapp.com/channel/0029VbC1J5S8kyyMKhJ1Na2w",
+    "tg": "https://t.me/ankraixmotion",
+    "beli": "https://ankraixmotionpremium.vercel.app/",
+    "donasi": "https://tinyurl.com/mw29z45c"
+  },
+  "tutorial": {
+    "judul": "Tutorial Download Aplikasi",
+    "pembuka": "Belum paham? Tonton video tutorialnya, lalu ikuti langkah di bawah.",
+    "video": [
+      { "label": "🎬 Tonton Video Tutorial", "url": "https://dow.ankraixmotion.my.id" }
+    ],
+    "langkah": [
+      "Buka halaman aplikasi yang kamu mau, lalu tekan tombol Download.",
+      "Tunggu sampai file selesai diunduh. Hasilnya biasanya berupa file APK di folder Download HP.",
+      "Buka folder Download, lalu tekan file APK-nya.",
+      "Kalau muncul pertanyaan izin \"Instal dari sumber ini\", aktifkan izinnya, lalu kembali dan tekan Instal.",
+      "Kalau muncul peringatan Google Play Protect, lihat solusinya di bawah.",
+      "Tunggu proses menginstal selesai, lalu buka aplikasinya."
+    ],
+    "masalah": [
+      {
+        "judul": "Muncul \"Aplikasi berbahaya diblokir\" (Google Play Protect)",
+        "gambar": "playprotect.jpg",
+        "isi": [
+          "Jangan tekan tombol biru \"Oke\", karena itu membatalkan pemasangan.",
+          "Scroll kotak peringatannya, lalu cari tulisan kecil \"Tetap instal\".",
+          "Tekan \"Tetap instal\", lalu tunggu sampai proses \"Menginstal...\" selesai.",
+          "Peringatan ini muncul karena aplikasi tidak berasal dari Play Store. Pasang hanya aplikasi dari sumber yang kamu percaya, dan jangan beri izin yang tidak masuk akal."
+        ]
+      },
+      {
+        "judul": "Gagal mengurai paket / APK tidak bisa dibuka",
+        "isi": [
+          "Hapus file APK yang gagal itu, lalu download ulang.",
+          "Kalau masih gagal, download pakai aplikasi 1DM supaya file tidak rusak saat diunduh.",
+          "Pastikan ruang penyimpanan HP cukup dan versi Android sesuai dengan aplikasinya."
+        ],
+        "tombol": {
+          "label": "⬇ Download 1DM di Play Store",
+          "url": "https://play.google.com/store/apps/details?id=idm.internet.download.manager"
+        }
+      }
+    ]
+  },
+  "kategori": [
+    { "id": "editor", "label": "Editor Video", "ikon": "🎬" },
+    { "id": "foto", "label": "Editor Foto", "ikon": "📷" },
+    { "id": "hd", "label": "HD Foto & Video", "ikon": "🖼️" },
+    { "id": "anime", "label": "Anime", "ikon": "🍥" },
+    { "id": "film", "label": "Film & Drama", "ikon": "🎞️" },
+    { "id": "nonton", "label": "Aplikasi Nonton", "ikon": "📺" },
+    { "id": "komik", "label": "Komik & Manga", "ikon": "📚" },
+    { "id": "musik", "label": "Musik", "ikon": "🎵" },
+    { "id": "game", "label": "Game Mod", "ikon": "🎮" },
+    { "id": "kompres", "label": "Kompres Video", "ikon": "🗜️" },
+    { "id": "rekam", "label": "Perekam Layar", "ikon": "🔴" },
+    { "id": "downloader", "label": "Downloader", "ikon": "⬇️" },
+    { "id": "tools", "label": "Tools", "ikon": "🛠️" },
+    { "id": "dewasa", "label": "18+", "ikon": "🔞" },
+    { "id": "lainnya", "label": "Lainnya", "ikon": "✨" }
+  ],
+  "apps": [
+    {
+      "id": "video-compressor",
+      "nama": "Video Compressor",
+      "kategori": "kompres",
+      "logo": "https://video-kompres.vercel.app/vmlogo.jpeg",
+      "versi": "Terbaru",
+      "tagline": "Perkecil ukuran video, tetap tajam dan suara tetap jernih.",
+      "deskripsi": "Kompres file jadi kecil tanpa menurunkan kualitas audio dan ketajaman.",
+      "stats": [
+        { "n": "4,8 ★", "l": "Rating" },
+        { "n": "5 jt+", "l": "Download" },
+        { "n": "No", "l": "Iklan" }
+      ],
+      "mod": ["Tanpa iklan"],
+      "gambarJudul": "Hasil Nyata",
+      "gambar": "https://video-kompres.vercel.app/vm.jpg",
+      "gambarAlt": "Hasil kompres: dari 112.89 MB jadi 8.99 MB, hemat 93 persen",
+      "gambarCap": "Hemat 103,90 MB (93%). Dari 112,89 MB jadi 8,99 MB saja.",
+      "kelebihan": ["Ukuran jadi jauh lebih kecil", "Tetap tajam", "Audio tetap jernih", "Banyak format video"],
+      "fitur": [
+        {
+          "judul": "🎬 Kompres Video",
+          "poin": [
+            "Kompres dengan mempertahankan kualitas asli",
+            "Pilih profil kompres siap pakai (kualitas dan ukuran berbeda)",
+            "Tentukan ukuran akhir sendiri secara manual",
+            "Pratinjau singkat hasil kompres sebelum proses dimulai",
+            "Antrean beberapa video sekaligus (mode batch)",
+            "Pilih codec X264 (lebih cepat) atau X265/HEVC (lebih kecil)",
+            "Atur kecepatan proses (makin cepat, ukuran makin besar)",
+            "Atur resolusi sendiri, misalnya 1080p, 720p, 480p, atau angka bebas",
+            "Atur resolusi dan bitrate dengan perkiraan ukuran sebelum mulai"
+          ]
+        },
+        {
+          "judul": "🔄 Konversi Video",
+          "poin": [
+            "Buka format MP4, MKV, AVI, 3GP, FLV, MTS, MPEG, MPG, WMV, M4V, MOV, VOB",
+            "Ubah ke MP4, MKV, AVI, 3GP, FLV, MTS, M4V, MOV (fitur Pro)"
+          ]
+        },
+        {
+          "judul": "🛠️ Fitur Lainnya",
+          "poin": [
+            "Bandingkan video asli dan hasil kompres dalam satu layar",
+            "Hapus file asli atau file hasil langsung dari aplikasi",
+            "Putar dan bagikan video hasil kompres",
+            "Hemat dan bersihkan ruang penyimpanan HP"
+          ]
+        }
+      ],
+      "tips": [
+        "Pilih codec X265 (HEVC) untuk ukuran paling kecil dengan kualitas bagus.",
+        "Pakai profil yang mempertahankan kualitas asli, jangan turunkan resolusi.",
+        "Lihat pratinjau dulu sebelum mulai kompres.",
+        "Bandingkan hasil dengan video asli sebelum menghapus file aslinya."
+      ],
+      "kegunaan": [
+        "Kirim video lewat WhatsApp atau Telegram dengan ukuran kecil",
+        "Upload video ke media sosial lebih cepat",
+        "Kosongkan memori HP yang penuh",
+        "Kecilkan video gameplay atau hasil rekam layar"
+      ],
+      "catatan": [
+        "Pada beberapa video, hasil kompres bisa jadi lebih besar dari aslinya. Coba profil atau codec lain.",
+        "Di versi resmi ada iklan, dan beberapa pengguna melaporkan aplikasi perlu internet."
+      ],
+      "sumber": "Informasi fitur berdasarkan halaman Google Play Compress Video Size Compressor."
+    },
+    {
+      "id": "az-screen-recorder",
+      "nama": "AZ Screen Recorder",
+      "kategori": "rekam",
+      "logo": "https://az.ankraixmotion.my.id/azlogo.png",
+      "versi": "Terbaru",
+      "tagline": "Perekam layar Android dengan suara, editor video, dan live streaming.",
+      "stats": [
+        { "n": "4,8 ★", "l": "Rating" },
+        { "n": "100 jt+", "l": "Download" },
+        { "n": "Pro", "l": "Terbuka" }
+      ],
+      "mod": ["Fitur Pro terbuka", "Tanpa watermark", "Tanpa batas waktu"],
+      "gambarJudul": "Tampilan Pengaturan",
+      "gambar": "https://az.ankraixmotion.my.id/az.jpg",
+      "gambarAlt": "Pengaturan AZ Screen Recorder: resolusi 4K, 16 Mbps, 144 FPS, pengubah suara",
+      "gambarCap": "Resolusi 4K (UHD), kualitas 16 Mbps, frame rate 144 FPS, pengubah suara, dan tombol melayang tak terlihat (Pro).",
+      "kelebihan": ["Mudah dipakai", "Kualitas video tinggi", "Tanpa watermark", "Tanpa batas waktu"],
+      "fitur": [
+        {
+          "judul": "🎬 Rekam Layar",
+          "poin": [
+            "Mulai, berhenti, jeda, lanjut lewat tombol melayang",
+            "Suara dari mic dan suara internal (Android 10+)",
+            "Facecam: wajah tampil di jendela kecil",
+            "Rekam jadi GIF",
+            "Coret-coret di layar saat merekam",
+            "Goyang HP untuk berhenti rekam",
+            "Kirim hasil ke komputer lewat WiFi",
+            "Resolusi HD, Full HD, 2K, sampai 4K (UHD)",
+            "Frame rate 24, 30, 60 fps, bahkan sampai 144 fps",
+            "Tombol melayang tak terlihat (Pro): muncul untuk kontrol tapi tersembunyi di hasil video",
+            "Tombol ajaib: jeda, lanjut, atau hentikan rekaman tanpa meninggalkan tanda di video",
+            "Perekaman satu aplikasi, atau seluruh layar",
+            "Pilihan berhenti lewat notifikasi atau kunci layar",
+            "Pengubah suara (voice changer) untuk mengubah suara mic saat merekam"
+          ]
+        },
+        {
+          "judul": "🎙️ Pengubah Suara",
+          "poin": [
+            "Ubah suara mic langsung saat merekam, pilih lewat menu Pengaturan > Pengubah suara",
+            "Pilihan \"Asli\" untuk suara normal tanpa efek",
+            "Seru untuk konten gameplay, komedi, atau dubbing"
+          ]
+        },
+        {
+          "judul": "✂️ Editor Video",
+          "poin": [
+            "Potong video dan hapus bagian tengah",
+            "Gabung beberapa video",
+            "Tambah musik latar dan subtitle",
+            "Ambil frame, crop, dan putar video",
+            "Kompres video untuk hemat memori"
+          ]
+        },
+        {
+          "judul": "📡 Live Streaming",
+          "poin": [
+            "Siaran layar HP ke YouTube atau Facebook",
+            "Lengkap dengan suara",
+            "Pilihan resolusi siaran",
+            "Bisa tampilkan wajah saat live"
+          ]
+        },
+        {
+          "judul": "📸 Screenshot & Edit Gambar",
+          "poin": [
+            "Screenshot dengan satu ketukan",
+            "Gabung beberapa gambar jadi satu",
+            "Crop dan blur bagian tertentu",
+            "Tambah teks, emoji, atau coretan"
+          ]
+        }
+      ],
+      "kegunaan": [
+        "Rekam gameplay",
+        "Simpan video call keluarga, teman, atau rekan kerja",
+        "Rekam video yang tidak bisa didownload",
+        "Bikin video tutorial",
+        "Siaran langsung dari layar HP"
+      ],
+      "catatan": [
+        "Fitur Pro sudah terbuka.",
+        "Hasil rekaman bisa berbeda tergantung perangkat dan versi Android.",
+        "Kalau rekaman berhenti sendiri, matikan penghemat baterai untuk aplikasi ini."
+      ],
+      "sumber": "Informasi fitur berdasarkan halaman Google Play AZ Screen Recorder."
+    }
+  ]
+}
