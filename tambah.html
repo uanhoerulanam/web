@@ -1,21 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#080615">
 <title>Tambah Aplikasi | ANKRAIXMOTION</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:radial-gradient(circle at top left,#18265a,#080615 55%);color:#f4f4ff;min-height:100vh;padding:20px 14px 50px}
 .container{max-width:560px;margin:auto}
 header{text-align:center;padding:20px 10px}
-header h1{font-size:24px;background:linear-gradient(90deg,#39a5ff,#d45cff);background-clip:text;color:transparent}
+header h1{font-size:24px;background:linear-gradient(90deg,#39a5ff,#d45cff);background-clip:text;-webkit-background-clip:text;color:transparent}
 header p{font-size:13px;color:#aaa8c5;margin-top:8px}
 .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.17);border-radius:18px;padding:18px;margin-bottom:15px;box-shadow:0 8px 25px #0004}
-h2{font-size:16px;margin-bottom:15px}
+h2{font-size:16px;margin-bottom:6px}
 label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px;color:#d8d9f4}
 input,textarea,select{width:100%;padding:13px;border-radius:11px;border:1px solid #ffffff30;background:#100d25;color:white;font:14px Arial;outline:none}
 textarea{resize:vertical;min-height:90px;line-height:1.5}
@@ -25,81 +24,104 @@ small,.help{display:block;color:#aaa8c5;font-size:11.5px;line-height:1.5;margin-
 button{width:100%;padding:14px;border:0;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;color:white;background:linear-gradient(100deg,#3478ff,#a83cff);margin-top:12px}
 button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:#ffffff15;border:1px solid #ffffff30}
+.danger{background:#8a2231}
 .status{font-size:13px;line-height:1.6;color:#c6c8e8;margin-top:12px;white-space:pre-wrap}
 .preview{background:#080615;border:1px solid #ffffff20;border-radius:12px;padding:13px;margin-top:12px;overflow-wrap:anywhere}
-.preview h3{font-size:14px;margin-bottom:8px;color:#9dbaff}
-.preview p{font-size:13px;line-height:1.6;color:#d5d5e8}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max-height:400px;overflow:auto}
 .item{padding:12px;border:1px solid #ffffff20;border-radius:12px;margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .item b{font-size:13px}
 .item button{width:auto;margin:0;padding:9px 12px;font-size:11px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.source{font-size:11px;color:#8edcff;margin-top:8px}
+.source{font-size:11.5px;color:#8edcff;margin-top:8px;line-height:1.6;white-space:pre-wrap}
+.mode{background:#3a2a07;border:1px solid #ffd56a80;color:#ffe29a;border-radius:12px;padding:12px;font-size:13px;margin-bottom:15px;line-height:1.5}
+.filebtn{display:block;text-align:center;padding:13px;border-radius:12px;background:#ffffff15;border:1px dashed #ffffff55;font-size:13.5px;font-weight:700;cursor:pointer;margin-top:8px;color:#fff}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.th{position:relative;width:72px}
+.th img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid #ffffff40;display:block}
+.th span{display:block;font-size:10px;text-align:center;color:#aaa8c5;margin-top:3px}
+.th button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;padding:0;margin:0;border-radius:50%;font-size:11px;background:#8a2231}
 @media(max-width:380px){.row{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 <div class="container">
 
 <header>
 <h1>ANKRAIXMOTION</h1>
-<p>Tambah aplikasi dengan bantuan AI</p>
+<p>Tambah dan edit aplikasi</p>
 </header>
+
+<div id="mode" class="mode" hidden></div>
 
 <section class="card">
 <h2>📱 Informasi Aplikasi</h2>
 
 <label>Nama aplikasi</label>
-<input id="nama" placeholder="Contoh: ULTRA MOTION">
+<input id="nama" placeholder="Contoh: BeautyPlus">
 
 <div class="row">
-<div>
-<label>Versi aplikasi</label>
-<input id="versi" placeholder="Contoh: 8.0.1">
-</div>
-<div>
-<label>Ukuran APK</label>
-<input id="ukuran" placeholder="Contoh: 45 MB">
-</div>
+<div><label>Versi aplikasi</label><input id="versi" placeholder="Contoh: 7.50.0"></div>
+<div><label>Ukuran APK</label><input id="ukuran" placeholder="Contoh: 323 MB"></div>
 </div>
 
-<label>Link Play Store / APK</label>
-<input id="link" type="url" placeholder="https://play.google.com/store/apps/details?id=...">
-<small>
-Masukkan link Google Play Store agar AI mencoba membaca deskripsi aplikasi. Link download APK langsung juga bisa digunakan sebagai tautan download, tetapi belum tentu dapat dianalisis.
-</small>
+<label>Versi Android (boleh kosong)</label>
+<input id="android" placeholder="Contoh: Android 8.0+">
 
-<label>Logo aplikasi</label>
-<input id="logo" placeholder="Contoh: images/logo.jpg">
-<small>Masukkan alamat gambar atau lokasi file logo di website.</small>
+<label>Link Download</label>
+<input id="link" type="url" placeholder="https://...">
+<small>Tombol Download di halaman aplikasi akan membawa pengunjung ke link ini (link saluran, short link, atau file APK).</small>
 
-<label>Foto galeri aplikasi</label>
-<textarea id="foto" placeholder="uan.jpg&#10;wink.jpg"></textarea>
-<small>
-Masukkan nama file satu per baris. Foto harus ditambahkan sendiri ke folder <b>images/</b> di GitHub.
-</small>
-
-<button id="buat" type="button">✨ Analisis Aplikasi dengan AI</button>
-<div id="status" class="status"></div>
+<label>Link Google Play Store (boleh kosong)</label>
+<input id="playstore" type="url" placeholder="https://play.google.com/store/apps/details?id=...">
+<small>Hanya dipakai AI untuk membaca informasi resmi aplikasi. Tidak dipakai untuk tombol Download.</small>
 </section>
 
-<section class="card" id="hasil" hidden>
-<h2>📝 Hasil Analisis AI</h2>
-<p class="help">Periksa hasilnya sebelum disimpan. Kamu bisa mengubah teks yang kurang tepat.</p>
+<section class="card">
+<h2>🖼️ Logo dan Foto</h2>
+<p class="help">Pilih gambar dari HP, lalu tekan Upload. Gambar dikecilkan otomatis dan masuk ke folder images/ di GitHub, jadi kamu tidak perlu membuka GitHub.</p>
+
+<label>Logo aplikasi</label>
+<input id="logo" placeholder="images/nama-logo.jpg">
+<label class="filebtn">📷 Pilih logo dari HP<input type="file" id="fLogo" accept="image/*" hidden></label>
+
+<label>Foto tampilan aplikasi (screenshot)</label>
+<textarea id="foto" placeholder="images/foto1.jpg&#10;images/foto2.jpg"></textarea>
+<label class="filebtn">🖼️ Pilih foto dari HP (boleh banyak)<input type="file" id="fFoto" accept="image/*" multiple hidden></label>
+
+<div id="thumbs" class="thumbs"></div>
+<button id="upload" type="button" hidden>⬆ Upload ke website</button>
+<div id="ustatus" class="status"></div>
+<small>Setelah upload, gambar baru tampil di website sekitar 1 menit (menunggu Vercel selesai deploy). Kalau upload otomatis belum diatur, kamu tetap bisa mengunggah manual ke GitHub lalu menulis alamatnya di kolom di atas, satu alamat per baris.</small>
+</section>
+
+<section class="card">
+<h2>✨ Isi Otomatis dengan AI (opsional)</h2>
+<p class="help">Butuh nama, versi, ukuran, dan Link Google Play Store. AI hanya merangkum data dari Google Play Store dan tidak menulis fitur yang tidak ada di sana.</p>
+<button id="buat" type="button">✨ Analisis Aplikasi dengan AI</button>
+<div id="status" class="status"></div>
 <div id="sumber" class="source"></div>
+</section>
+
+<section class="card">
+<h2>📝 Isi Halaman Aplikasi</h2>
+<p class="help">Semua kolom bisa kamu isi atau ubah sendiri tanpa AI.</p>
 
 <label>Kategori</label>
 <select id="kategori"></select>
 
 <label>Tagline</label>
-<input id="tagline">
+<input id="tagline" placeholder="Satu kalimat kegunaan utama">
 
 <label>Deskripsi</label>
 <textarea id="deskripsi"></textarea>
 
-<label>Fitur aplikasi</label>
-<textarea id="fitur" placeholder="Satu fitur per baris"></textarea>
+<label>⭐ Fitur unggulan (yang ingin ditonjolkan)</label>
+<textarea id="unggulan" placeholder="✨ HD Foto: Tingkatkan kualitas foto buram jadi lebih jernih&#10;🎨 Filter dan efek: ..."></textarea>
+<small>Satu fitur per baris, format <b>Judul: penjelasan singkat</b>. Boleh diawali emoji. Baris pertama tampil paling besar dan tiga baris pertama tampil sebagai chip di bagian atas halaman. Isi hanya fitur yang benar-benar ada di versi yang kamu bagikan.</small>
+
+<label>Fitur lengkap</label>
+<textarea id="fitur" style="min-height:140px" placeholder="📸 Kamera Selfie: poin 1 | poin 2 | poin 3&#10;🎨 Editor Foto: poin 1 | poin 2"></textarea>
+<small>Satu kelompok per baris, format <b>Judul kelompok: poin 1 | poin 2 | poin 3</b>.</small>
 
 <label>Kelebihan</label>
 <textarea id="kelebihan" placeholder="Satu kelebihan per baris"></textarea>
@@ -111,11 +133,12 @@ Masukkan nama file satu per baris. Foto harus ditambahkan sendiri ke folder <b>i
 <textarea id="catatan" placeholder="Satu catatan per baris"></textarea>
 
 <button id="simpan" type="button">💾 Simpan dan Buat JSON</button>
+<button id="kosong" type="button" class="secondary">Kosongkan formulir</button>
 </section>
 
 <section class="card" id="keluaran" hidden>
 <h2>✅ JSON Aplikasi</h2>
-<p class="help">Salin hasil ini, lalu perbarui file apps.json di GitHub.</p>
+<p class="help">Salin hasil ini, lalu tempel untuk <b>menimpa seluruh isi apps.json</b> di GitHub, kemudian Commit.</p>
 <div class="preview"><pre id="json"></pre></div>
 <button id="salin" type="button">📋 Salin JSON</button>
 </section>
@@ -129,365 +152,375 @@ Masukkan nama file satu per baris. Foto harus ditambahkan sendiri ke folder <b>i
 
 <script>
 const $ = id => document.getElementById(id);
+const val = id => $(id).value.trim();
 
-let D = {
-  link:{},
-  tutorial:{},
-  kategori:[],
-  apps:[]
-};
+let D = { link: {}, tutorial: {}, kategori: [], apps: [] };
+let kodeAdmin = "", jsonTerakhir = "", editId = null, antrean = [];
 
-let hasilAI = null;
-let kodeAdmin = "";
-let jsonTerakhir = "";
+const ORD = ["id","nama","kategori","logo","versi","ukuran","android","tagline","deskripsi","link","tombol","playstore","unggulan","stats","mod","gambarJudul","gambar","gambarAlt","gambarCap","kelebihan","fitur","tips","kegunaan","catatan","sumber"];
 
-function status(teks){
-  $("status").textContent = teks;
+function status(t) { $("status").textContent = t; }
+function ustatus(t) { $("ustatus").textContent = t; }
+function slug(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+function baris(t) { return String(t || "").split("\n").map(x => x.trim()).filter(Boolean); }
+const adaHttp = u => /^https?:\/\//i.test(String(u || ""));
+function linkPlayStore(link) {
+  try { const u = new URL(link); return u.hostname === "play.google.com" && u.pathname === "/store/apps/details" && !!u.searchParams.get("id"); }
+  catch { return false; }
+}
+function ambilKode() {
+  if (!kodeAdmin) kodeAdmin = prompt("Masukkan kode admin:") || "";
+  return kodeAdmin;
 }
 
-function slug(teks){
-  return teks.toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"")
-    .replace(/[^a-z0-9]+/g,"-")
-    .replace(/^-|-$/g,"");
+/* ===== Data ===== */
+function kategoriOptions() {
+  const s = $("kategori"); s.textContent = "";
+  D.kategori.filter(k => k.id !== "dewasa").forEach(k => {
+    const o = document.createElement("option");
+    o.value = k.id; o.textContent = (k.ikon || "") + " " + k.label;
+    s.appendChild(o);
+  });
 }
-
-function baris(teks){
-  return teks.split("\n")
-    .map(x => x.trim())
-    .filter(Boolean);
-}
-
-function kategoriOptions(){
-  const s = $("kategori");
-  s.textContent = "";
-
-  D.kategori
-    .filter(k => k.id !== "dewasa")
-    .forEach(k => {
-      const o = document.createElement("option");
-      o.value = k.id;
-      o.textContent = (k.ikon || "") + " " + k.label;
-      s.appendChild(o);
-    });
-}
-
-async function loadData(){
-  try{
-    const r = await fetch("apps.json?v=" + Date.now(),{
-      cache:"no-store"
-    });
-
-    if(!r.ok) throw new Error("Tidak bisa memuat apps.json.");
-
+async function loadData() {
+  try {
+    const r = await fetch("apps.json?v=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("Tidak bisa memuat apps.json.");
     D = await r.json();
-
-    if(!Array.isArray(D.apps) || !Array.isArray(D.kategori)){
-      throw new Error("Struktur apps.json tidak sesuai.");
-    }
-
+    if (!Array.isArray(D.apps) || !Array.isArray(D.kategori)) throw new Error("Struktur apps.json tidak sesuai.");
     kategoriOptions();
     tampilDaftar();
-
-  }catch(e){
+  } catch (e) {
     $("daftar").textContent = e.message;
     status(e.message);
   }
 }
-
-function tampilDaftar(){
-  const box = $("daftar");
-  box.textContent = "";
-
-  if(!D.apps.length){
-    box.textContent = "Belum ada aplikasi.";
-    return;
-  }
-
+function tampilDaftar() {
+  const box = $("daftar"); box.textContent = "";
+  if (!D.apps.length) { box.textContent = "Belum ada aplikasi."; return; }
   D.apps.forEach(a => {
-    const item = document.createElement("div");
-    item.className = "item";
-
-    const nama = document.createElement("b");
-    nama.textContent = a.nama;
-
-    const info = document.createElement("span");
-    info.style.fontSize = "11px";
-    info.style.color = "#aaa8c5";
-    info.textContent = a.versi ? "v" + a.versi : "";
-
+    const item = document.createElement("div"); item.className = "item";
     const kiri = document.createElement("div");
-    kiri.append(nama,info);
+    const nama = document.createElement("b"); nama.textContent = a.nama;
+    const info = document.createElement("div");
+    info.style.cssText = "font-size:11px;color:#aaa8c5;margin-top:2px";
+    info.textContent = a.versi ? "v" + a.versi : "";
+    kiri.append(nama, info);
 
     const kanan = document.createElement("div");
-    kanan.style.display = "flex";
-    kanan.style.gap = "6px";
-
-    const edit = document.createElement("button");
-    edit.className = "secondary";
-    edit.textContent = "Lihat";
-
-    edit.onclick = () => {
-      $("nama").value = a.nama || "";
-      $("versi").value = a.versi || "";
-      $("ukuran").value = a.ukuran || "";
-      $("link").value = a.link || "";
-      $("logo").value = a.logo || "";
-
-      const foto = Array.isArray(a.gambar)
-        ? a.gambar.map(x => {
-            const src = typeof x === "string" ? x : x.src;
-            return src ? src.replace(/^images\//,"") : "";
-          }).filter(Boolean).join("\n")
-        : (a.gambar || "").replace(/^images\//,"");
-
-      $("foto").value = foto;
-      window.scrollTo({top:0,behavior:"smooth"});
+    kanan.style.cssText = "display:flex;gap:6px";
+    const edit = document.createElement("button"); edit.className = "secondary"; edit.textContent = "Edit";
+    edit.onclick = () => isiForm(a);
+    const hapus = document.createElement("button"); hapus.className = "danger"; hapus.textContent = "Hapus";
+    hapus.onclick = () => {
+      if (!confirm("Hapus " + a.nama + " dari daftar?\nPerubahan baru berlaku setelah kamu menempelkan JSON ke apps.json.")) return;
+      D.apps = D.apps.filter(x => x.id !== a.id);
+      if (editId === a.id) kosongkanForm();
+      tampilJSON(); tampilDaftar();
     };
-
-    kanan.appendChild(edit);
-    item.append(kiri,kanan);
+    kanan.append(edit, hapus);
+    item.append(kiri, kanan);
     box.appendChild(item);
   });
 }
 
-function ambilFoto(){
-  const namaFile = baris($("foto").value);
-  const hasil = [];
-
-  for(const nama of namaFile){
-    if(!/^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(nama)){
-      throw new Error(
-        "Nama foto tidak valid: " + nama +
-        "\nGunakan JPG, JPEG, PNG, atau WEBP."
-      );
+/* ===== Format teks <-> data ===== */
+function fiturKeTeks(fitur) {
+  return (Array.isArray(fitur) ? fitur : []).map(f => {
+    if (typeof f === "string") return f;
+    const poin = Array.isArray(f.poin) ? f.poin.filter(Boolean) : [];
+    if (!poin.length || (poin.length === 1 && poin[0] === f.judul)) return f.judul || "";
+    return (f.judul || "") + ": " + poin.join(" | ");
+  }).filter(Boolean).join("\n");
+}
+function teksKeFitur(teks) {
+  return baris(teks).map(line => {
+    const i = line.indexOf(":");
+    if (i > 0 && i < 80) {
+      const judul = line.slice(0, i).trim();
+      const poin = line.slice(i + 1).split("|").map(s => s.trim()).filter(Boolean);
+      return { judul, poin: poin.length ? poin : [judul] };
     }
-
-    hasil.push("images/" + nama);
+    return { judul: line, poin: [line] };
+  });
+}
+function unggulanKeTeks(u) {
+  return (Array.isArray(u) ? u : []).map(x => {
+    if (typeof x === "string") return x;
+    return ((x.ikon ? x.ikon + " " : "") + (x.judul || "") + (x.teks ? ": " + x.teks : "")).trim();
+  }).filter(Boolean).join("\n");
+}
+function galeriKeTeks(g) {
+  const arr = Array.isArray(g) ? g : (g ? [g] : []);
+  return arr.map(x => typeof x === "string" ? x : (x && x.src) || "").filter(Boolean).join("\n");
+}
+function ambilFoto() {
+  const hasil = [];
+  for (const n of baris($("foto").value)) {
+    if (!/^(https?:\/\/\S+|[\w\-./]+\.(jpg|jpeg|png|webp|gif))$/i.test(n)) {
+      throw new Error("Alamat foto tidak valid: " + n + "\nContoh yang benar: images/foto1.jpg");
+    }
+    hasil.push(n);
   }
-
   return [...new Set(hasil)];
 }
 
-function linkPlayStore(link){
-  try{
-    const u = new URL(link);
-    return u.hostname === "play.google.com" &&
-      u.pathname === "/store/apps/details" &&
-      !!u.searchParams.get("id");
-  }catch{
-    return false;
-  }
+/* ===== Isi form dari aplikasi yang ada ===== */
+function isiForm(a) {
+  editId = a.id;
+  $("nama").value = a.nama || "";
+  $("versi").value = a.versi || "";
+  $("ukuran").value = a.ukuran || "";
+  $("android").value = a.android || "";
+  const link = a.link || "";
+  const playAda = a.playstore || (linkPlayStore(link) ? link : "");
+  $("playstore").value = playAda;
+  $("link").value = linkPlayStore(link) ? "" : link;
+  $("logo").value = a.logo || "";
+  if ([...$("kategori").options].some(o => o.value === a.kategori)) $("kategori").value = a.kategori;
+  $("tagline").value = a.tagline || "";
+  $("deskripsi").value = a.deskripsi || "";
+  $("unggulan").value = unggulanKeTeks(a.unggulan);
+  $("fitur").value = fiturKeTeks(a.fitur);
+  $("kelebihan").value = (a.kelebihan || []).join("\n");
+  $("kegunaan").value = (a.kegunaan || []).join("\n");
+  $("catatan").value = (a.catatan || []).join("\n");
+  $("foto").value = galeriKeTeks(a.gambar);
+  antrean.forEach(f => URL.revokeObjectURL(f.url)); antrean = []; gambarKecil();
+  const m = $("mode");
+  m.hidden = false;
+  m.textContent = "Sedang mengedit: " + a.nama + (linkPlayStore(link) ? "\nLink Download belum diisi. Isi dengan link download-mu." : "");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function kosongkanForm() {
+  editId = null;
+  ["nama","versi","ukuran","android","link","playstore","logo","tagline","deskripsi","unggulan","fitur","kelebihan","kegunaan","catatan","foto"].forEach(id => $(id).value = "");
+  antrean.forEach(f => URL.revokeObjectURL(f.url)); antrean = []; gambarKecil();
+  $("mode").hidden = true; $("sumber").textContent = ""; status(""); ustatus("");
 }
 
-async function buatAI(){
-  const nama = $("nama").value.trim();
-  const versi = $("versi").value.trim();
-  const ukuran = $("ukuran").value.trim();
-  const link = $("link").value.trim();
-
-  if(!nama || !versi || !ukuran || !link){
-    status("Isi nama, versi, ukuran, dan link aplikasi terlebih dahulu.");
-    return;
-  }
-
-  try{
-    new URL(link);
-  }catch{
-    status("Link aplikasi tidak valid.");
-    return;
-  }
-
-  if(!/^https?:\/\//i.test(link)){
-    status("Link harus menggunakan HTTP atau HTTPS.");
-    return;
-  }
-
-  if(!D.kategori.length){
-    status("Kategori belum berhasil dimuat dari apps.json.");
-    return;
-  }
-
-  $("buat").disabled = true;
-  $("hasil").hidden = true;
-  hasilAI = null;
-
-  status(
-    linkPlayStore(link)
-    ? "AI sedang membaca informasi Google Play Store dan menganalisis aplikasi..."
-    : "AI sedang menganalisis informasi aplikasi..."
-  );
-
-  try{
-    if(!kodeAdmin){
-      kodeAdmin = prompt("Masukkan kode admin:") || "";
-    }
-
-    if(!kodeAdmin){
-      status("Kode admin belum dimasukkan.");
-      return;
-    }
-
-    const r = await fetch("/api/generate",{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "x-admin-code":kodeAdmin
-      },
-      body:JSON.stringify({
-        nama,
-        versi,
-        ukuran,
-        link,
-        kategori:D.kategori.filter(k => k.id !== "dewasa")
-      })
-    });
-
-    const data = await r.json();
-
-    if(!r.ok){
-      if(r.status === 401 || r.status === 403){
-        kodeAdmin = "";
-      }
-      throw new Error(data.error || "AI gagal menganalisis aplikasi.");
-    }
-
-    hasilAI = data.result || data;
-
-    $("hasil").hidden = false;
-
-    const katAI = hasilAI.kategori || "";
-    if([...$("kategori").options].some(o => o.value === katAI)){
-      $("kategori").value = katAI;
-    }
-
-    $("tagline").value = hasilAI.tagline || "";
-    $("deskripsi").value = hasilAI.deskripsi || "";
-
-    $("fitur").value = Array.isArray(hasilAI.fitur)
-      ? hasilAI.fitur.map(f => {
-          if(typeof f === "string") return f;
-          return (f.judul || "") +
-            (Array.isArray(f.poin) ? ": " + f.poin.join(", ") : "");
-        }).join("\n")
-      : "";
-
-    $("kelebihan").value = (hasilAI.kelebihan || []).join("\n");
-    $("kegunaan").value = (hasilAI.kegunaan || []).join("\n");
-    $("catatan").value = (hasilAI.catatan || []).join("\n");
-
-    $("sumber").textContent =
-      "Sumber analisis: " +
-      (data.sumber || (linkPlayStore(link) ? "Google Play Store" : "AI"));
-
-    status("Analisis berhasil dibuat. Periksa hasil AI di bawah.");
-
-    $("hasil").scrollIntoView({behavior:"smooth"});
-
-  }catch(e){
-    status("Gagal: " + e.message);
-  }finally{
-    $("buat").disabled = false;
-  }
+/* ===== Simpan ===== */
+function tampilJSON() {
+  jsonTerakhir = JSON.stringify(D, null, 2);
+  $("json").textContent = jsonTerakhir;
+  $("keluaran").hidden = false;
 }
+function simpanAplikasi() {
+  try {
+    const nama = val("nama"), versi = val("versi"), ukuran = val("ukuran"), link = val("link"), logo = val("logo"), playstore = val("playstore");
+    if (!nama || !versi || !ukuran) throw new Error("Isi nama, versi, dan ukuran.");
+    if (!link) throw new Error("Isi Link Download. Tombol Download di halaman aplikasi akan mengarah ke sana.");
+    if (!adaHttp(link)) throw new Error("Link Download harus diawali http:// atau https://.");
+    if (playstore && !linkPlayStore(playstore)) throw new Error("Link Play Store tidak valid. Contoh: https://play.google.com/store/apps/details?id=nama.paket");
+    if (!logo) throw new Error("Isi logo, atau pilih logo dari HP lalu tekan Upload.");
+    if (antrean.length) throw new Error("Masih ada gambar yang belum diupload. Tekan \"Upload ke website\" dulu.");
 
-function buatFitur(){
-  return baris($("fitur").value).map(teks => ({
-    judul:teks,
-    poin:[teks]
-  }));
-}
+    const id = editId || slug(nama);
+    if (!id) throw new Error("Nama aplikasi tidak valid.");
+    const index = D.apps.findIndex(a => a.id === id);
+    const lama = index >= 0 ? D.apps[index] : {};
+    const a = Object.assign({}, lama);
+    const put = (k, v) => { if (Array.isArray(v) ? v.length : v) a[k] = v; else delete a[k]; };
 
-function simpanAplikasi(){
-  try{
-    if(!hasilAI){
-      throw new Error("Buat analisis AI terlebih dahulu.");
-    }
-
-    const nama = $("nama").value.trim();
-    const versi = $("versi").value.trim();
-    const ukuran = $("ukuran").value.trim();
-    const link = $("link").value.trim();
-    const logo = $("logo").value.trim();
-
-    if(!nama || !versi || !ukuran || !link || !logo){
-      throw new Error("Lengkapi nama, versi, ukuran, link, dan logo.");
-    }
-
-    if(!/^https?:\/\//i.test(link)){
-      throw new Error("Link harus menggunakan HTTP atau HTTPS.");
-    }
+    a.id = id; a.nama = nama; a.kategori = val("kategori");
+    put("logo", logo); put("versi", versi); put("ukuran", ukuran); put("android", val("android"));
+    put("tagline", val("tagline")); put("deskripsi", val("deskripsi"));
+    a.link = link;
+    a.tombol = (lama.tombol && !/play store/i.test(lama.tombol)) ? lama.tombol : "Download APK";
+    put("playstore", playstore);
+    put("unggulan", baris(val("unggulan")));
+    put("fitur", teksKeFitur(val("fitur")));
+    put("kelebihan", baris(val("kelebihan")));
+    put("kegunaan", baris(val("kegunaan")));
+    put("catatan", baris(val("catatan")));
 
     const foto = ambilFoto();
-    const id = slug(nama);
+    if (foto.length) {
+      const objLama = new Map();
+      (Array.isArray(lama.gambar) ? lama.gambar : []).forEach(x => { if (x && typeof x === "object" && x.src) objLama.set(x.src, x); });
+      a.gambar = foto.map(src => objLama.get(src) || src);
+      a.gambarJudul = a.gambarJudul || "Tampilan Aplikasi";
+    } else { delete a.gambar; delete a.gambarJudul; }
 
-    if(!id) throw new Error("Nama aplikasi tidak valid.");
+    const o = {};
+    ORD.forEach(k => { if (k in a) o[k] = a[k]; });
+    Object.keys(a).forEach(k => { if (!(k in o)) o[k] = a[k]; });
 
-    const aplikasi = {
-      id,
-      nama,
-      kategori:$("kategori").value,
-      logo,
-      versi,
-      ukuran,
-      tagline:$("tagline").value.trim(),
-      deskripsi:$("deskripsi").value.trim(),
-      link,
-      tombol:linkPlayStore(link)
-        ? "Buka Play Store"
-        : "Download APK",
-      fitur:buatFitur(),
-      kelebihan:baris($("kelebihan").value),
-      kegunaan:baris($("kegunaan").value),
-      catatan:baris($("catatan").value)
-    };
-
-    if(foto.length){
-      aplikasi.gambar = foto;
-      aplikasi.gambarJudul = "Tampilan Aplikasi";
-    }
-
-    const index = D.apps.findIndex(a => a.id === id);
-
-    if(index >= 0){
-      D.apps[index] = aplikasi;
-    }else{
-      D.apps.unshift(aplikasi);
-    }
-
-    jsonTerakhir = JSON.stringify(D,null,2);
-    $("json").textContent = jsonTerakhir;
-    $("keluaran").hidden = false;
-
-    tampilDaftar();
-    $("keluaran").scrollIntoView({behavior:"smooth"});
-
-  }catch(e){
-    alert(e.message);
-  }
+    if (index >= 0) D.apps[index] = o; else D.apps.unshift(o);
+    editId = id;
+    tampilJSON(); tampilDaftar();
+    $("keluaran").scrollIntoView({ behavior: "smooth" });
+  } catch (e) { alert(e.message); }
 }
-
-async function salinJSON(){
-  if(!jsonTerakhir) return;
-
-  try{
-    await navigator.clipboard.writeText(jsonTerakhir);
-    $("salin").textContent = "Berhasil disalin!";
-  }catch(e){
+async function salinJSON() {
+  if (!jsonTerakhir) return;
+  try { await navigator.clipboard.writeText(jsonTerakhir); }
+  catch (e) {
     const area = document.createElement("textarea");
-    area.value = jsonTerakhir;
-    document.body.appendChild(area);
-    area.select();
-    document.execCommand("copy");
-    area.remove();
-    $("salin").textContent = "Berhasil disalin!";
+    area.value = jsonTerakhir; document.body.appendChild(area); area.select();
+    document.execCommand("copy"); area.remove();
   }
+  $("salin").textContent = "Berhasil disalin!";
+  setTimeout(() => { $("salin").textContent = "📋 Salin JSON"; }, 2500);
 }
 
-$("buat").addEventListener("click",buatAI);
-$("simpan").addEventListener("click",simpanAplikasi);
-$("salin").addEventListener("click",salinJSON);
+/* ===== AI (opsional) ===== */
+async function buatAI() {
+  const nama = val("nama"), versi = val("versi"), ukuran = val("ukuran"), playstore = val("playstore");
+  if (!nama || !versi || !ukuran || !playstore) { status("Isi nama, versi, ukuran, dan Link Google Play Store dulu."); return; }
+  if (!linkPlayStore(playstore)) { status("Link Play Store tidak valid. Contoh: https://play.google.com/store/apps/details?id=nama.paket"); return; }
+  if (!D.kategori.length) { status("Kategori belum berhasil dimuat dari apps.json."); return; }
+  const kode = ambilKode();
+  if (!kode) { status("Kode admin belum dimasukkan."); return; }
+
+  $("buat").disabled = true; $("sumber").textContent = "";
+  status("AI sedang membaca Google Play Store dan menganalisis aplikasi... (bisa sampai 1 menit)");
+  try {
+    const r = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-code": kode },
+      body: JSON.stringify({ nama, versi, ukuran, link: playstore, kategori: D.kategori.filter(k => k.id !== "dewasa") })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      if (r.status === 401 || r.status === 403) kodeAdmin = "";
+      throw new Error(data.error || "AI gagal menganalisis aplikasi.");
+    }
+    const h = data.result || data;
+    if ([...$("kategori").options].some(o => o.value === h.kategori)) $("kategori").value = h.kategori;
+    $("tagline").value = h.tagline || "";
+    $("deskripsi").value = h.deskripsi || "";
+    $("fitur").value = fiturKeTeks(h.fitur);
+    $("kelebihan").value = (h.kelebihan || []).join("\n");
+    $("kegunaan").value = (h.kegunaan || []).join("\n");
+    $("catatan").value = (h.catatan || []).join("\n");
+
+    const v = data.verifikasi || {};
+    const baris2 = ["Sumber: " + (data.sumber || "Google Play Store")];
+    if (v.nama) baris2.push("Terverifikasi di Play Store: " + v.nama + (v.pengembang ? " (" + v.pengembang + ")" : "") + (v.packageId ? " [" + v.packageId + "]" : ""));
+    if (v.namaCocok === false) baris2.push("⚠️ Nama yang kamu isi berbeda dengan nama di Play Store. Pastikan link-nya benar.");
+    if (data.aiTersedia === false) baris2.push("⚠️ Analisis AI belum tersedia. Hanya deskripsi dari Play Store yang terisi. Alasannya ada di kolom Catatan.");
+    $("sumber").textContent = baris2.join("\n");
+    status("Selesai. Periksa dan ubah hasilnya di bagian \"Isi Halaman Aplikasi\", lalu isi fitur unggulan sendiri.");
+    $("kategori").scrollIntoView({ behavior: "smooth" });
+  } catch (e) { status("Gagal: " + e.message); }
+  finally { $("buat").disabled = false; }
+}
+
+/* ===== Upload gambar ===== */
+function muatGambar(file) {
+  return new Promise((ok, gagal) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { URL.revokeObjectURL(url); ok(im); };
+    im.onerror = () => { URL.revokeObjectURL(url); gagal(new Error("Gambar tidak bisa dibaca.")); };
+    im.src = url;
+  });
+}
+async function kecilkan(file, maks, png) {
+  const im = await muatGambar(file);
+  const s = Math.min(1, maks / Math.max(im.naturalWidth, im.naturalHeight));
+  const w = Math.max(1, Math.round(im.naturalWidth * s)), h = Math.max(1, Math.round(im.naturalHeight * s));
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const ctx = c.getContext("2d");
+  if (!png) { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
+  ctx.drawImage(im, 0, 0, w, h);
+  return new Promise((ok, gagal) => c.toBlob(b => b ? ok(b) : gagal(new Error("Gagal mengecilkan gambar.")), png ? "image/png" : "image/jpeg", 0.82));
+}
+function keBase64(blob) {
+  return new Promise((ok, gagal) => {
+    const r = new FileReader();
+    r.onload = () => ok(String(r.result).split(",")[1]);
+    r.onerror = () => gagal(new Error("Gagal membaca gambar."));
+    r.readAsDataURL(blob);
+  });
+}
+async function buatItem(tipe, blob, ext) {
+  const dasar = (slug(val("nama")) || "app").slice(0, 40);
+  return {
+    tipe,
+    nama: `${dasar}-${tipe === "logo" ? "logo" : "ss"}-${Math.random().toString(36).slice(2, 6)}.${ext}`,
+    b64: await keBase64(blob),
+    url: URL.createObjectURL(blob)
+  };
+}
+function gambarKecil() {
+  const w = $("thumbs"); w.textContent = "";
+  antrean.forEach((f, i) => {
+    const d = document.createElement("div"); d.className = "th";
+    const im = document.createElement("img"); im.src = f.url; im.alt = "";
+    const t = document.createElement("span"); t.textContent = f.tipe === "logo" ? "Logo" : "Foto";
+    const x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", "Buang gambar");
+    x.onclick = () => { URL.revokeObjectURL(f.url); antrean.splice(i, 1); gambarKecil(); };
+    d.append(im, t, x); w.appendChild(d);
+  });
+  $("upload").hidden = !antrean.length;
+}
+$("fLogo").addEventListener("change", async e => {
+  const file = e.target.files[0]; e.target.value = "";
+  if (!file) return;
+  try {
+    ustatus("Menyiapkan logo...");
+    antrean = antrean.filter(x => { if (x.tipe === "logo") URL.revokeObjectURL(x.url); return x.tipe !== "logo"; });
+    const png = file.type === "image/png";
+    antrean.push(await buatItem("logo", await kecilkan(file, 512, png), png ? "png" : "jpg"));
+    gambarKecil(); ustatus("Logo siap. Tekan \"Upload ke website\".");
+  } catch (err) { ustatus("Gagal menyiapkan logo: " + err.message); }
+});
+$("fFoto").addEventListener("change", async e => {
+  const files = [...e.target.files]; e.target.value = "";
+  if (!files.length) return;
+  try {
+    for (let i = 0; i < files.length; i++) {
+      ustatus("Menyiapkan foto " + (i + 1) + " dari " + files.length + "...");
+      antrean.push(await buatItem("foto", await kecilkan(files[i], 1280, false), "jpg"));
+    }
+    gambarKecil(); ustatus(files.length + " foto siap. Tekan \"Upload ke website\".");
+  } catch (err) { ustatus("Gagal menyiapkan foto: " + err.message); }
+});
+async function uploadAntrean() {
+  if (!antrean.length) return;
+  const kode = ambilKode();
+  if (!kode) { ustatus("Kode admin belum dimasukkan."); return; }
+  $("upload").disabled = true;
+  try {
+    const batch = []; let cur = [], ukur = 0;
+    for (const f of antrean) {
+      if (cur.length && ukur + f.b64.length > 3300000) { batch.push(cur); cur = []; ukur = 0; }
+      cur.push(f); ukur += f.b64.length;
+    }
+    if (cur.length) batch.push(cur);
+
+    for (let i = 0; i < batch.length; i++) {
+      ustatus("Mengunggah " + (i + 1) + " dari " + batch.length + "...");
+      const r = await fetch("/api/upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-code": kode },
+        body: JSON.stringify({ files: batch[i].map(f => ({ name: f.nama, data: f.b64 })), pesan: "Upload gambar " + (val("nama") || "aplikasi") })
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        if (r.status === 401 || r.status === 403) kodeAdmin = "";
+        if (data.kode === "belum-diatur") throw new Error("Upload otomatis belum diatur di Vercel (GITHUB_TOKEN dan GITHUB_REPO). Untuk sementara, unggah manual ke GitHub folder images/ lalu tulis alamatnya, contoh: images/nama.jpg");
+        throw new Error(data.error || "Upload gagal.");
+      }
+      (data.files || []).forEach((hasil, idx) => {
+        const f = batch[i][idx]; if (!f) return;
+        if (f.tipe === "logo") $("logo").value = hasil.path;
+        else $("foto").value = ($("foto").value.trim() ? $("foto").value.trim() + "\n" : "") + hasil.path;
+        URL.revokeObjectURL(f.url);
+      });
+    }
+    antrean = []; gambarKecil();
+    ustatus("✅ Upload selesai. Alamat gambar sudah terisi di kolom Logo dan Foto. Gambar tampil di website sekitar 1 menit lagi.");
+  } catch (e) { ustatus("Gagal: " + e.message); }
+  finally { $("upload").disabled = false; }
+}
+
+$("buat").addEventListener("click", buatAI);
+$("simpan").addEventListener("click", simpanAplikasi);
+$("kosong").addEventListener("click", kosongkanForm);
+$("salin").addEventListener("click", salinJSON);
+$("upload").addEventListener("click", uploadAntrean);
 
 loadData();
 </script>
