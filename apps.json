@@ -128,363 +128,44 @@
   ],
   "apps": [
     {
-      "id": "panda-video-compressor",
-      "nama": "panda video compressor",
-      "kategori": "kompres",
-      "logo": "panda.jpg",
-      "versi": "1.3.32",
-      "ukuran": "55 MB",
-      "tagline": "Kompres ukuran file video dengan mudah tanpa mengorbankan kualitas visual.",
-      "deskripsi": "Panda Video Compressor adalah aplikasi pengompres video yang dirancang untuk memperkecil ukuran berkas video secara cepat dan praktis. Aplikasi ini membantu menghemat kapasitas penyimpanan perangkat serta mempermudah pengiriman video melalui email, media sosial, atau aplikasi pesan instan.",
-      "link": "https://sfl.gl/SWmncfl",
+      "id": "netflix",
+      "slug": "Netflix",
+      "nama": "Netflix",
+      "kategori": "nonton",
+      "logo": "images/netflix-logo-qs1s.jpg",
+      "versi": "9.96.1",
+      "ukuran": "50.15",
+      "tagline": "Layanan berlangganan terkemuka untuk menonton acara TV dan film.",
+      "deskripsi": "Netflix adalah layanan berlangganan terkemuka yang dirancang untuk memudahkan Anda menonton berbagai acara TV dan film favorit. Nikmati kemudahan akses hiburan langsung melalui perangkat Anda dengan mudah dan praktis.",
+      "link": "https://sfl.gl/YqdAPk",
       "tombol": "Download APK",
+      "playstore": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient",
+      "gambarJudul": "Tampilan Aplikasi",
+      "gambar": [
+        "images/netflix-ss-igbr.jpg",
+        "images/netflix-ss-7fur.jpg",
+        "images/netflix-ss-lp8e.jpg"
+      ],
+      "kelebihan": [
+        "Layanan berlangganan terkemuka",
+        "Akses mudah untuk hiburan"
+      ],
       "fitur": [
         {
-          "judul": "Kompresi Berkas",
+          "judul": "Tonton Acara TV dan Film",
           "poin": [
-            "Pilihan tingkat kompresi sesuai kebutuhan pengguna",
-            "Pengurangan ukuran file video untuk kemudahan berbagi",
-            "Opsi mempertahankan resolusi atau mengubah dimensi video"
-          ]
-        },
-        {
-          "judul": "Format dan Pratinjau",
-          "poin": [
-            "Dukungan untuk berbagai format video umum",
-            "Fitur pratinjau untuk membandingkan video sebelum dan sesudah diproses"
+            "Menyediakan berbagai pilihan acara TV",
+            "Menyediakan berbagai pilihan film"
           ]
         }
       ],
-      "kelebihan": [
-        "Antarmuka yang sederhana dan mudah dipahami",
-        "Membantu menghemat ruang penyimpanan perangkat",
-        "Mempercepat proses pengunggahan video ke berbagai platform"
-      ],
       "kegunaan": [
-        "Mengecilkan ukuran video agar dapat dikirim melalui aplikasi chat atau email",
-        "Menghemat memori internal dan kartu memori pada perangkat",
-        "Menyesuaikan berkas video untuk kebutuhan upload di media sosial"
+        "Menonton acara TV",
+        "Menonton film"
       ],
       "catatan": [
-        "Daftar format video yang didukung secara penuh dapat bervariasi tergantung versi dan kemampuan perangkat.",
-        "Perlu verifikasi lebih lanjut terkait ada atau tidaknya batasan fitur gratis pada versi 1.3.32."
+        "mending pakai movie box Netflix ini kadang ada yang subtitle indo ada yang enggak"
       ]
-    },
-    {
-      "id": "video-compressor",
-      "nama": "Video Compressor",
-      "kategori": "kompres",
-      "logo": "https://video-kompres.vercel.app/vmlogo.jpeg",
-      "versi": "Terbaru",
-      "tagline": "Perkecil ukuran video, tetap tajam dan suara tetap jernih.",
-      "deskripsi": "Kompres file jadi kecil tanpa menurunkan kualitas audio dan ketajaman.",
-      "stats": [
-        {
-          "n": "4,8 ★",
-          "l": "Rating"
-        },
-        {
-          "n": "5 jt+",
-          "l": "Download"
-        },
-        {
-          "n": "No",
-          "l": "Iklan"
-        }
-      ],
-      "mod": [
-        "Tanpa iklan"
-      ],
-      "gambarJudul": "Hasil Nyata",
-      "gambar": "https://video-kompres.vercel.app/vm.jpg",
-      "gambarAlt": "Hasil kompres: dari 112.89 MB jadi 8.99 MB, hemat 93 persen",
-      "gambarCap": "Hemat 103,90 MB (93%). Dari 112,89 MB jadi 8,99 MB saja.",
-      "kelebihan": [
-        "Ukuran jadi jauh lebih kecil",
-        "Tetap tajam",
-        "Audio tetap jernih",
-        "Banyak format video"
-      ],
-      "fitur": [
-        {
-          "judul": "🎬 Kompres Video",
-          "poin": [
-            "Kompres dengan mempertahankan kualitas asli",
-            "Pilih profil kompres siap pakai (kualitas dan ukuran berbeda)",
-            "Tentukan ukuran akhir sendiri secara manual",
-            "Pratinjau singkat hasil kompres sebelum proses dimulai",
-            "Antrean beberapa video sekaligus (mode batch)",
-            "Pilih codec X264 (lebih cepat) atau X265/HEVC (lebih kecil)",
-            "Atur kecepatan proses (makin cepat, ukuran makin besar)",
-            "Atur resolusi sendiri, misalnya 1080p, 720p, 480p, atau angka bebas",
-            "Atur resolusi dan bitrate dengan perkiraan ukuran sebelum mulai"
-          ]
-        },
-        {
-          "judul": "🔄 Konversi Video",
-          "poin": [
-            "Buka format MP4, MKV, AVI, 3GP, FLV, MTS, MPEG, MPG, WMV, M4V, MOV, VOB",
-            "Ubah ke MP4, MKV, AVI, 3GP, FLV, MTS, M4V, MOV (fitur Pro)"
-          ]
-        },
-        {
-          "judul": "🛠️ Fitur Lainnya",
-          "poin": [
-            "Bandingkan video asli dan hasil kompres dalam satu layar",
-            "Hapus file asli atau file hasil langsung dari aplikasi",
-            "Putar dan bagikan video hasil kompres",
-            "Hemat dan bersihkan ruang penyimpanan HP"
-          ]
-        }
-      ],
-      "tips": [
-        "Pilih codec X265 (HEVC) untuk ukuran paling kecil dengan kualitas bagus.",
-        "Pakai profil yang mempertahankan kualitas asli, jangan turunkan resolusi.",
-        "Lihat pratinjau dulu sebelum mulai kompres.",
-        "Bandingkan hasil dengan video asli sebelum menghapus file aslinya."
-      ],
-      "kegunaan": [
-        "Kirim video lewat WhatsApp atau Telegram dengan ukuran kecil",
-        "Upload video ke media sosial lebih cepat",
-        "Kosongkan memori HP yang penuh",
-        "Kecilkan video gameplay atau hasil rekam layar"
-      ],
-      "catatan": [
-        "Pada beberapa video, hasil kompres bisa jadi lebih besar dari aslinya. Coba profil atau codec lain.",
-        "Di versi resmi ada iklan, dan beberapa pengguna melaporkan aplikasi perlu internet."
-      ],
-      "sumber": "Informasi fitur berdasarkan halaman Google Play Compress Video Size Compressor."
-    },
-    {
-      "id": "az-screen-recorder",
-      "nama": "AZ Screen Recorder",
-      "kategori": "rekam",
-      "logo": "https://az.ankraixmotion.my.id/azlogo.png",
-      "versi": "Terbaru",
-      "tagline": "Perekam layar Android dengan suara, editor video, dan live streaming.",
-      "stats": [
-        {
-          "n": "4,8 ★",
-          "l": "Rating"
-        },
-        {
-          "n": "100 jt+",
-          "l": "Download"
-        },
-        {
-          "n": "Pro",
-          "l": "Terbuka"
-        }
-      ],
-      "mod": [
-        "Fitur Pro terbuka",
-        "Tanpa watermark",
-        "Tanpa batas waktu"
-      ],
-      "gambarJudul": "Tampilan Pengaturan",
-      "gambar": "https://az.ankraixmotion.my.id/az.jpg",
-      "gambarAlt": "Pengaturan AZ Screen Recorder: resolusi 4K, 16 Mbps, 144 FPS, pengubah suara",
-      "gambarCap": "Resolusi 4K (UHD), kualitas 16 Mbps, frame rate 144 FPS, pengubah suara, dan tombol melayang tak terlihat (Pro).",
-      "kelebihan": [
-        "Mudah dipakai",
-        "Kualitas video tinggi",
-        "Tanpa watermark",
-        "Tanpa batas waktu"
-      ],
-      "fitur": [
-        {
-          "judul": "🎬 Rekam Layar",
-          "poin": [
-            "Mulai, berhenti, jeda, lanjut lewat tombol melayang",
-            "Suara dari mic dan suara internal (Android 10+)",
-            "Facecam: wajah tampil di jendela kecil",
-            "Rekam jadi GIF",
-            "Coret-coret di layar saat merekam",
-            "Goyang HP untuk berhenti rekam",
-            "Kirim hasil ke komputer lewat WiFi",
-            "Resolusi HD, Full HD, 2K, sampai 4K (UHD)",
-            "Frame rate 24, 30, 60 fps, bahkan sampai 144 fps",
-            "Tombol melayang tak terlihat (Pro): muncul untuk kontrol tapi tersembunyi di hasil video",
-            "Tombol ajaib: jeda, lanjut, atau hentikan rekaman tanpa meninggalkan tanda di video",
-            "Perekaman satu aplikasi, atau seluruh layar",
-            "Pilihan berhenti lewat notifikasi atau kunci layar",
-            "Pengubah suara (voice changer) untuk mengubah suara mic saat merekam"
-          ]
-        },
-        {
-          "judul": "🎙️ Pengubah Suara",
-          "poin": [
-            "Ubah suara mic langsung saat merekam, pilih lewat menu Pengaturan > Pengubah suara",
-            "Pilihan \"Asli\" untuk suara normal tanpa efek",
-            "Seru untuk konten gameplay, komedi, atau dubbing"
-          ]
-        },
-        {
-          "judul": "✂️ Editor Video",
-          "poin": [
-            "Potong video dan hapus bagian tengah",
-            "Gabung beberapa video",
-            "Tambah musik latar dan subtitle",
-            "Ambil frame, crop, dan putar video",
-            "Kompres video untuk hemat memori"
-          ]
-        },
-        {
-          "judul": "📡 Live Streaming",
-          "poin": [
-            "Siaran layar HP ke YouTube atau Facebook",
-            "Lengkap dengan suara",
-            "Pilihan resolusi siaran",
-            "Bisa tampilkan wajah saat live"
-          ]
-        },
-        {
-          "judul": "📸 Screenshot & Edit Gambar",
-          "poin": [
-            "Screenshot dengan satu ketukan",
-            "Gabung beberapa gambar jadi satu",
-            "Crop dan blur bagian tertentu",
-            "Tambah teks, emoji, atau coretan"
-          ]
-        }
-      ],
-      "kegunaan": [
-        "Rekam gameplay",
-        "Simpan video call keluarga, teman, atau rekan kerja",
-        "Rekam video yang tidak bisa didownload",
-        "Bikin video tutorial",
-        "Siaran langsung dari layar HP"
-      ],
-      "catatan": [
-        "Fitur Pro sudah terbuka.",
-        "Hasil rekaman bisa berbeda tergantung perangkat dan versi Android.",
-        "Kalau rekaman berhenti sendiri, matikan penghemat baterai untuk aplikasi ini."
-      ],
-      "sumber": "Informasi fitur berdasarkan halaman Google Play AZ Screen Recorder."
-    },
-    {
-      "id": "beautyplus",
-      "nama": "BeautyPlus",
-      "kategori": "foto",
-      "logo": "beautypluslogo.jpg",
-      "gambar": "beautyplus.jpg",
-      "versi": "7.50.0",
-      "ukuran": "323 MB",
-      "tagline": "Edit foto dan selfie dengan filter, efek kreatif, serta teknologi AI.",
-      "deskripsi": "BeautyPlus adalah aplikasi kamera selfie dan editor foto berbasis AI yang dikembangkan oleh PIXOCIAL TECHNOLOGY (SINGAPORE) PTE. LTD. Aplikasi ini menyediakan berbagai alat untuk mengambil foto, mempercantik hasil selfie, mengedit gambar, membuat avatar AI, mengubah latar belakang, serta menambahkan filter dan efek kreatif. BeautyPlus juga dilengkapi editor video untuk memberikan efek dan musik pada video. Aplikasi ini dapat digunakan untuk kebutuhan fotografi sehari-hari, pembuatan konten media sosial, dan pengolahan gambar secara praktis.",
-      "link": "https://sfl.gl/8v0m8w",
-      "tombol": "Download APK",
-      "stats": [
-        {
-          "n": "4,5 ★",
-          "l": "Rating Google Play"
-        },
-        {
-          "n": "500 jt+",
-          "l": "Download"
-        },
-        {
-          "n": "4,81 jt",
-          "l": "Ulasan"
-        }
-      ],
-      "fitur": [
-        {
-          "judul": "📸 Kamera Selfie & Percantik Foto",
-          "poin": [
-            "Mengambil foto selfie menggunakan kamera BeautyPlus",
-            "AI Auto-Beautification untuk membantu menyempurnakan tampilan foto secara otomatis",
-            "HD Retouch untuk mengolah tampilan foto",
-            "Menghilangkan noda dan lingkaran hitam pada foto",
-            "Pengaturan warna rambut dan efek riasan wajah",
-            "Fitur pemutih gigi dan berbagai pilihan makeup"
-          ]
-        },
-        {
-          "judul": "🎨 Editor Foto",
-          "poin": [
-            "Menambahkan filter dan efek visual pada foto",
-            "Mengatur kecerahan, kontras, dan warna gambar",
-            "Menambahkan teks menggunakan berbagai pilihan font",
-            "Menambahkan stiker atau membuat stiker sendiri",
-            "Memotong dan menyesuaikan komposisi foto",
-            "Menggunakan berbagai efek kamera untuk menghasilkan tampilan foto yang berbeda"
-          ]
-        },
-        {
-          "judul": "🤖 Fitur AI",
-          "poin": [
-            "Membuat avatar menggunakan teknologi AI",
-            "Mengubah foto menjadi tampilan kartun atau anime",
-            "Menghapus objek atau orang yang tidak diinginkan dari foto",
-            "Meningkatkan kualitas gambar menggunakan Photo Enhancer",
-            "Mempertajam foto yang buram",
-            "Memulihkan tampilan foto lama yang sudah memudar"
-          ]
-        },
-        {
-          "judul": "🖼️ Pengeditan Latar Belakang",
-          "poin": [
-            "Menghapus latar belakang foto",
-            "Mengganti latar belakang dengan gambar lain",
-            "Membuat latar belakang menjadi blur",
-            "Menghasilkan gambar dengan latar belakang transparan"
-          ]
-        },
-        {
-          "judul": "🎞️ Editor Video",
-          "poin": [
-            "Menambahkan musik ke dalam video",
-            "Menggunakan filter untuk mempercantik tampilan video",
-            "Mengolah tampilan wajah pada video",
-            "Memotong dan menyesuaikan durasi video"
-          ]
-        },
-        {
-          "judul": "💄 Makeup & Efek Kreatif",
-          "poin": [
-            "Mencoba berbagai tampilan makeup digital",
-            "Menggunakan filter anime dan efek khusus",
-            "Menambahkan berbagai pilihan stiker dan template",
-            "Menggunakan kamera film dengan efek bergaya fotografi analog"
-          ]
-        }
-      ],
-      "kelebihan": [
-        "Menggabungkan kamera selfie dan editor foto dalam satu aplikasi",
-        "Menyediakan lebih dari 50 alat pengeditan",
-        "Memiliki berbagai fitur pengeditan berbasis AI",
-        "Menyediakan filter, stiker, dan efek kreatif yang beragam",
-        "Mendukung pengeditan foto dan video",
-        "Memiliki fitur penghapus serta pengganti latar belakang",
-        "Dapat digunakan untuk membuat konten media sosial"
-      ],
-      "kegunaan": [
-        "Mengedit foto selfie dan foto pribadi",
-        "Membuat foto dengan filter dan efek kreatif",
-        "Mengubah foto menjadi karakter kartun atau anime",
-        "Membuat avatar menggunakan AI",
-        "Menghapus atau mengganti latar belakang foto",
-        "Meningkatkan kualitas foto yang buram",
-        "Membuat desain foto dengan teks dan stiker",
-        "Mengedit video dengan musik dan filter",
-        "Menyiapkan foto dan video untuk dibagikan ke media sosial"
-      ],
-      "catatan": [
-        "Aplikasi dikembangkan oleh PIXOCIAL TECHNOLOGY (SINGAPORE) PTE. LTD.",
-        "Versi 7.50.0 tercatat dalam riwayat pembaruan Google Play pada November 2026.",
-        "Rating 4,5 bintang dan sekitar 4,81 juta ulasan berdasarkan informasi Google Play yang ditemukan saat pemeriksaan.",
-        "Google Play mencantumkan lebih dari 500 juta unduhan.",
-        "Aplikasi dapat diunduh secara gratis, tetapi memiliki iklan dan pembelian dalam aplikasi.",
-        "BeautyPlus Premium menyediakan pengalaman tanpa iklan serta akses ke lebih dari 50 fitur premium dan lebih dari 1.000 filter eksklusif, makeup, template, serta stiker.",
-        "Tidak semua fitur tersedia secara gratis. Ketersediaan fitur dapat berbeda berdasarkan versi dan status langganan.",
-        "Ukuran APK 323 MB mengikuti informasi yang diberikan dan belum diverifikasi secara independen.",
-        "Kompatibilitas, kebutuhan penyimpanan, dan performa dapat berbeda tergantung perangkat.",
-        "Informasi fitur dan statistik dapat berubah mengikuti pembaruan aplikasi.",
-        "Tautan Play Store: https://play.google.com/store/apps/details?id=com.commsource.beautyplus",
-        "Situs resmi: https://www.beautyplus.com/"
-      ],
-      "sumber": "Informasi berdasarkan halaman Google Play BeautyPlus, situs resmi BeautyPlus, dan riwayat versi aplikasi. https://play.google.com/store/apps/details?id=com.commsource.beautyplus"
     }
   ]
 }
