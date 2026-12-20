@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#080615">
-<title>Tambah Aplikasi | ANKRAIXMOTION</title>
+<title>Tambah Aplikasi | ANXERO</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:radial-gradient(circle at top left,#18265a,#080615 55%);color:#f4f4ff;min-height:100vh;padding:20px 14px 50px}
@@ -33,13 +33,15 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 .item button{width:auto;margin:0;padding:9px 12px;font-size:11px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .source{font-size:11.5px;color:#8edcff;margin-top:8px;line-height:1.6;white-space:pre-wrap}
-.mode{background:#3a2a07;border:1px solid #ffd56a80;color:#ffe29a;border-radius:12px;padding:12px;font-size:13px;margin-bottom:15px;line-height:1.5}
+.mode{background:#3a2a07;border:1px solid #ffd56a80;color:#ffe29a;border-radius:12px;padding:12px;font-size:13px;margin-bottom:15px;line-height:1.5;white-space:pre-wrap}
 .filebtn{display:block;text-align:center;padding:13px;border-radius:12px;background:#ffffff15;border:1px dashed #ffffff55;font-size:13.5px;font-weight:700;cursor:pointer;margin-top:8px;color:#fff}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .th{position:relative;width:72px}
 .th img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid #ffffff40;display:block}
 .th span{display:block;font-size:10px;text-align:center;color:#aaa8c5;margin-top:3px}
 .th button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;padding:0;margin:0;border-radius:50%;font-size:11px;background:#8a2231}
+.alamat{background:#0a2a14;border:1px solid #25d36680;color:#9af0b8;border-radius:12px;padding:12px;font-size:13px;margin-top:12px;line-height:1.6;overflow-wrap:anywhere}
+#slugInfo{white-space:pre-wrap}
 @media(max-width:380px){.row{grid-template-columns:1fr}}
 </style>
 </head>
@@ -58,6 +60,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 
 <label>Nama aplikasi</label>
 <input id="nama" placeholder="Contoh: BeautyPlus">
+
+<label>Alamat halaman (URL)</label>
+<input id="slug" placeholder="otomatis dari nama" autocapitalize="off" autocomplete="off" spellcheck="false">
+<small id="slugInfo">Alamat dibuat otomatis dari nama aplikasi.</small>
 
 <div class="row">
 <div><label>Versi aplikasi</label><input id="versi" placeholder="Contoh: 7.50.0"></div>
@@ -138,7 +144,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 
 <section class="card" id="keluaran" hidden>
 <h2>✅ JSON Aplikasi</h2>
-<p class="help">Salin hasil ini, lalu tempel untuk <b>menimpa seluruh isi apps.json</b> di GitHub, kemudian Commit.</p>
+<div id="alamat" class="alamat" hidden></div>
+<p class="help">Salin hasil ini, lalu tempel untuk <b>menimpa seluruh isi apps.json</b> di GitHub, kemudian Commit. Alamat halaman aktif setelah deploy selesai (sekitar 1 menit).</p>
 <div class="preview"><pre id="json"></pre></div>
 <button id="salin" type="button">📋 Salin JSON</button>
 </section>
@@ -155,13 +162,14 @@ const $ = id => document.getElementById(id);
 const val = id => $(id).value.trim();
 
 let D = { link: {}, tutorial: {}, kategori: [], apps: [] };
-let kodeAdmin = "", jsonTerakhir = "", editId = null, antrean = [];
+let kodeAdmin = "", jsonTerakhir = "", editId = null, antrean = [], slugManual = false;
 
-const ORD = ["id","nama","kategori","logo","versi","ukuran","android","tagline","deskripsi","link","tombol","playstore","unggulan","stats","mod","gambarJudul","gambar","gambarAlt","gambarCap","kelebihan","fitur","tips","kegunaan","catatan","sumber"];
+const RESERVED = ["api","app","apps","tambah","images","index","admin","sitemap","robots","logo","favicon","tutorial","kategori","jelajahi","static","assets","vercel","404"];
+const ORD = ["id","slug","slugLama","nama","kategori","logo","versi","ukuran","android","tagline","deskripsi","link","tombol","playstore","unggulan","stats","mod","gambarJudul","gambar","gambarAlt","gambarCap","kelebihan","fitur","tips","kegunaan","catatan","sumber"];
 
 function status(t) { $("status").textContent = t; }
 function ustatus(t) { $("ustatus").textContent = t; }
-function slug(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+function slugId(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 function baris(t) { return String(t || "").split("\n").map(x => x.trim()).filter(Boolean); }
 const adaHttp = u => /^https?:\/\//i.test(String(u || ""));
 function linkPlayStore(link) {
@@ -171,6 +179,76 @@ function linkPlayStore(link) {
 function ambilKode() {
   if (!kodeAdmin) kodeAdmin = prompt("Masukkan kode admin:") || "";
   return kodeAdmin;
+}
+
+/* ===== Aturan alamat (sama dengan index.html dan api/page.js) ===== */
+function buatSlug(nama) {
+  const kata = String(nama || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean);
+  return kata.map(k => (k === k.toLowerCase() ? k.charAt(0).toUpperCase() + k.slice(1) : k)).join("-").slice(0, 60).replace(/-+$/, "");
+}
+function slugValid(s) {
+  return typeof s === "string" && s.length <= 80 && /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(s) ? s : "";
+}
+function hitungSlug(apps) {
+  const pakai = new Set(RESERVED);
+  const slugDari = new Map(), peta = new Map(), lama = new Map(), tanpa = [];
+  apps.forEach(a => {
+    const s = slugValid(a.slug);
+    if (s && !pakai.has(s.toLowerCase())) { slugDari.set(a, s); pakai.add(s.toLowerCase()); peta.set(s.toLowerCase(), a); }
+    else tanpa.push(a);
+  });
+  apps.forEach(a => (Array.isArray(a.slugLama) ? a.slugLama : []).forEach(o => { const s = slugValid(o); if (s) pakai.add(s.toLowerCase()); }));
+  tanpa.forEach(a => {
+    let dasar = buatSlug(a.nama);
+    if (!dasar) { const k = String(a.id || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 12); dasar = k ? "App-" + k : "App"; }
+    let c = dasar, n = 2;
+    while (pakai.has(c.toLowerCase())) c = dasar + "-" + n++;
+    pakai.add(c.toLowerCase()); slugDari.set(a, c); peta.set(c.toLowerCase(), a);
+  });
+  apps.forEach(a => (Array.isArray(a.slugLama) ? a.slugLama : []).forEach(o => {
+    const s = slugValid(o);
+    if (s && !peta.has(s.toLowerCase())) lama.set(s.toLowerCase(), a);
+  }));
+  return { slugDari, peta, lama };
+}
+function efektifSlug(id) {
+  const h = hitungSlug(D.apps), a = D.apps.find(x => x.id === id);
+  return a ? h.slugDari.get(a) : "";
+}
+function slugTerpakai(kecualiId) {
+  const pakai = new Set(RESERVED);
+  const { slugDari } = hitungSlug(D.apps);
+  D.apps.forEach(a => {
+    if (a.id === kecualiId) return;
+    pakai.add(String(slugDari.get(a)).toLowerCase());
+    (Array.isArray(a.slugLama) ? a.slugLama : []).forEach(o => { if (slugValid(o)) pakai.add(o.toLowerCase()); });
+  });
+  return pakai;
+}
+function slugUnik(dasar, kecualiId) {
+  if (!dasar) return "";
+  const pakai = slugTerpakai(kecualiId);
+  let c = dasar, n = 2;
+  while (pakai.has(c.toLowerCase())) c = dasar + "-" + n++;
+  return c;
+}
+function lengkapiSlug() {
+  const { slugDari } = hitungSlug(D.apps);
+  D.apps.forEach(a => { a.slug = slugDari.get(a); });
+}
+function isiSlugOtomatis() {
+  $("slug").value = slugUnik(buatSlug(val("nama")), editId);
+  tampilSlugInfo();
+}
+function tampilSlugInfo() {
+  const s = val("slug"), info = $("slugInfo");
+  if (!s) { info.textContent = "Alamat dibuat otomatis dari nama aplikasi."; return; }
+  if (!slugValid(s)) { info.textContent = "⚠️ Hanya boleh huruf, angka, dan tanda hubung (-). Contoh: Netflix atau AZ-Screen-Recorder"; return; }
+  let t = "Alamat halaman: " + location.origin + "/" + s;
+  if (slugTerpakai(editId).has(s.toLowerCase())) t += "\n⚠️ Alamat ini sudah dipakai aplikasi lain. Saat disimpan akan menjadi: " + slugUnik(s, editId);
+  const lama = editId ? efektifSlug(editId) : "";
+  if (lama && lama.toLowerCase() !== s.toLowerCase()) t += "\nAlamat lama /" + lama + " akan otomatis diarahkan ke alamat baru.";
+  info.textContent = t;
 }
 
 /* ===== Data ===== */
@@ -184,7 +262,7 @@ function kategoriOptions() {
 }
 async function loadData() {
   try {
-    const r = await fetch("apps.json?v=" + Date.now(), { cache: "no-store" });
+    const r = await fetch("/apps.json?v=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error("Tidak bisa memuat apps.json.");
     D = await r.json();
     if (!Array.isArray(D.apps) || !Array.isArray(D.kategori)) throw new Error("Struktur apps.json tidak sesuai.");
@@ -198,13 +276,14 @@ async function loadData() {
 function tampilDaftar() {
   const box = $("daftar"); box.textContent = "";
   if (!D.apps.length) { box.textContent = "Belum ada aplikasi."; return; }
+  const { slugDari } = hitungSlug(D.apps);
   D.apps.forEach(a => {
     const item = document.createElement("div"); item.className = "item";
     const kiri = document.createElement("div");
     const nama = document.createElement("b"); nama.textContent = a.nama;
     const info = document.createElement("div");
-    info.style.cssText = "font-size:11px;color:#aaa8c5;margin-top:2px";
-    info.textContent = a.versi ? "v" + a.versi : "";
+    info.style.cssText = "font-size:11px;color:#aaa8c5;margin-top:2px;overflow-wrap:anywhere";
+    info.textContent = "/" + slugDari.get(a) + (a.versi ? "  •  v" + a.versi : "");
     kiri.append(nama, info);
 
     const kanan = document.createElement("div");
@@ -269,12 +348,14 @@ function ambilFoto() {
 function isiForm(a) {
   editId = a.id;
   $("nama").value = a.nama || "";
+  const sekarang = efektifSlug(a.id);
+  $("slug").value = sekarang;
+  slugManual = !!sekarang && sekarang !== buatSlug(a.nama);
   $("versi").value = a.versi || "";
   $("ukuran").value = a.ukuran || "";
   $("android").value = a.android || "";
   const link = a.link || "";
-  const playAda = a.playstore || (linkPlayStore(link) ? link : "");
-  $("playstore").value = playAda;
+  $("playstore").value = a.playstore || (linkPlayStore(link) ? link : "");
   $("link").value = linkPlayStore(link) ? "" : link;
   $("logo").value = a.logo || "";
   if ([...$("kategori").options].some(o => o.value === a.kategori)) $("kategori").value = a.kategori;
@@ -290,17 +371,19 @@ function isiForm(a) {
   const m = $("mode");
   m.hidden = false;
   m.textContent = "Sedang mengedit: " + a.nama + (linkPlayStore(link) ? "\nLink Download belum diisi. Isi dengan link download-mu." : "");
+  tampilSlugInfo();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function kosongkanForm() {
-  editId = null;
-  ["nama","versi","ukuran","android","link","playstore","logo","tagline","deskripsi","unggulan","fitur","kelebihan","kegunaan","catatan","foto"].forEach(id => $(id).value = "");
+  editId = null; slugManual = false;
+  ["nama","slug","versi","ukuran","android","link","playstore","logo","tagline","deskripsi","unggulan","fitur","kelebihan","kegunaan","catatan","foto"].forEach(id => $(id).value = "");
   antrean.forEach(f => URL.revokeObjectURL(f.url)); antrean = []; gambarKecil();
-  $("mode").hidden = true; $("sumber").textContent = ""; status(""); ustatus("");
+  $("mode").hidden = true; $("sumber").textContent = ""; status(""); ustatus(""); tampilSlugInfo();
 }
 
 /* ===== Simpan ===== */
 function tampilJSON() {
+  lengkapiSlug();
   jsonTerakhir = JSON.stringify(D, null, 2);
   $("json").textContent = jsonTerakhir;
   $("keluaran").hidden = false;
@@ -315,14 +398,40 @@ function simpanAplikasi() {
     if (!logo) throw new Error("Isi logo, atau pilih logo dari HP lalu tekan Upload.");
     if (antrean.length) throw new Error("Masih ada gambar yang belum diupload. Tekan \"Upload ke website\" dulu.");
 
-    const id = editId || slug(nama);
-    if (!id) throw new Error("Nama aplikasi tidak valid.");
+    /* Tentukan id aplikasi. Aplikasi baru dengan nama yang sudah ada TIDAK boleh menimpa yang lama. */
+    let id = editId;
+    if (!id) {
+      id = slugId(nama);
+      if (!id) throw new Error("Nama aplikasi tidak valid.");
+      if (D.apps.some(a => a.id === id)) {
+        if (!confirm("Sudah ada aplikasi dengan nama yang sama.\n\nOK = tambahkan sebagai aplikasi BARU (alamatnya otomatis dibedakan, contoh Nama-2)\nBatal = jangan simpan (pakai tombol Edit untuk mengubah yang lama)")) return;
+        let n = 2; while (D.apps.some(a => a.id === id + "-" + n)) n++;
+        id = id + "-" + n;
+      }
+    }
     const index = D.apps.findIndex(a => a.id === id);
     const lama = index >= 0 ? D.apps[index] : {};
+    const alamatLama = index >= 0 ? efektifSlug(id) : "";
+
+    /* Alamat halaman */
+    let slugFinal = val("slug") || buatSlug(nama);
+    if (!slugFinal) throw new Error("Nama ini tidak bisa dijadikan alamat otomatis. Isi kolom Alamat halaman secara manual, contoh: Nama-Aplikasi");
+    if (!slugValid(slugFinal)) throw new Error("Alamat halaman hanya boleh berisi huruf, angka, dan tanda hubung (-). Contoh: Netflix atau AZ-Screen-Recorder");
+    let pesanSlug = "";
+    if (slugTerpakai(id).has(slugFinal.toLowerCase())) {
+      const baru = slugUnik(slugFinal, id);
+      pesanSlug = "Alamat " + slugFinal + " sudah dipakai, jadi aplikasi ini memakai alamat " + baru + ".";
+      slugFinal = baru;
+    }
+    let daftarLama = (Array.isArray(lama.slugLama) ? lama.slugLama : []).filter(slugValid);
+    if (alamatLama && alamatLama.toLowerCase() !== slugFinal.toLowerCase() && !daftarLama.some(x => x.toLowerCase() === alamatLama.toLowerCase())) daftarLama.push(alamatLama);
+    daftarLama = daftarLama.filter(x => x.toLowerCase() !== slugFinal.toLowerCase());
+
     const a = Object.assign({}, lama);
     const put = (k, v) => { if (Array.isArray(v) ? v.length : v) a[k] = v; else delete a[k]; };
 
-    a.id = id; a.nama = nama; a.kategori = val("kategori");
+    a.id = id; a.slug = slugFinal; put("slugLama", daftarLama);
+    a.nama = nama; a.kategori = val("kategori");
     put("logo", logo); put("versi", versi); put("ukuran", ukuran); put("android", val("android"));
     put("tagline", val("tagline")); put("deskripsi", val("deskripsi"));
     a.link = link;
@@ -348,7 +457,13 @@ function simpanAplikasi() {
 
     if (index >= 0) D.apps[index] = o; else D.apps.unshift(o);
     editId = id;
-    tampilJSON(); tampilDaftar();
+    tampilJSON(); tampilDaftar(); tampilSlugInfo();
+
+    const box = $("alamat");
+    box.hidden = false;
+    box.textContent = "Alamat halaman: " + location.origin + "/" + slugFinal +
+      (pesanSlug ? "\n" + pesanSlug : "") +
+      (daftarLama.length ? "\nAlamat lama yang otomatis dialihkan: " + daftarLama.map(x => "/" + x).join(", ") : "");
     $("keluaran").scrollIntoView({ behavior: "smooth" });
   } catch (e) { alert(e.message); }
 }
@@ -435,7 +550,7 @@ function keBase64(blob) {
   });
 }
 async function buatItem(tipe, blob, ext) {
-  const dasar = (slug(val("nama")) || "app").slice(0, 40);
+  const dasar = (slugId(val("nama")) || "app").slice(0, 40);
   return {
     tipe,
     nama: `${dasar}-${tipe === "logo" ? "logo" : "ss"}-${Math.random().toString(36).slice(2, 6)}.${ext}`,
@@ -516,6 +631,11 @@ async function uploadAntrean() {
   finally { $("upload").disabled = false; }
 }
 
+$("nama").addEventListener("input", () => { if (!slugManual) isiSlugOtomatis(); });
+$("slug").addEventListener("input", () => {
+  slugManual = !!val("slug");
+  if (!slugManual) isiSlugOtomatis(); else tampilSlugInfo();
+});
 $("buat").addEventListener("click", buatAI);
 $("simpan").addEventListener("click", simpanAplikasi);
 $("kosong").addEventListener("click", kosongkanForm);
