@@ -10,9 +10,9 @@
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://anxero.my.id/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ANKRAIXMOTION">
-<meta property="og:title" content="Katalog Aplikasi | ANKRAIXMOTION">
-<meta property="og:description" content="Katalog aplikasi ANKRAIXMOTION: versi, fitur MOD, kegunaan, dan tutorial download.">
+<meta property="og:site_name" content="ANXERO">
+<meta property="og:title" content="Katalog Aplikasi | ANXERO">
+<meta property="og:description" content="Katalog aplikasi ANXERO: versi, fitur MOD, kegunaan, dan tutorial download.">
 <meta property="og:url" content="https://anxero.my.id/">
 <meta property="og:image" content="https://anxero.my.id/logo.png">
 <meta name="twitter:card" content="summary">
@@ -168,14 +168,14 @@ details.fd ul{padding:0 14px 14px}
 
 <header class="bar glass">
   <button id="menu" class="ib" aria-label="Buka menu" data-ic="menu"></button>
-  <a class="brand" href="/">ANKRAIXMOTION</a>
+  <a class="brand" href="/">ANXERO</a>
   <a class="ib" href="/#/jelajahi" aria-label="Jelajahi" data-ic="compass"></a>
-  <a class="ib" id="dlbtn" target="_blank" rel="noopener noreferrer" aria-label="Download di saluran" data-ic="dl"></a>
+  <a class="ib" id="dlbtn" target="_blank" rel="noopener noreferrer" aria-label="Download APK" data-ic="dl"></a>
 </header>
 
 <main class="wrap">
   <div id="view"></div>
-  <footer>Dibuat oleh <b>TT: ANKRAIXMOTION</b></footer>
+  <footer>Dibuat oleh <b>ANXERO</b></footer>
 </main>
 
 <div id="fdl" class="fdl"></div>
@@ -196,7 +196,7 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const ID18 = "dewasa";
 const RESERVED = ["api","app","apps","tambah","images","index","admin","sitemap","robots","logo","favicon","tutorial","kategori","jelajahi","static","assets","vercel","404"];
-const SEO_AWAL = { judul: "Katalog Aplikasi | ANKRAIXMOTION", desk: "Katalog aplikasi ANKRAIXMOTION: versi, fitur MOD, kegunaan, dan tutorial download." };
+const SEO_AWAL = { judul: "Katalog Aplikasi | ANXERO", desk: "Katalog aplikasi ANXERO: versi, fitur MOD, kegunaan, dan tutorial download." };
 let LINK = {}, KATEGORI = [], APPS = [], TUT = {}, PERINGATAN = [], JUM_KAT = 0;
 let PETA = new Map(), LAMA = new Map();
 let kat = "semua", q = "", simpan = { k: "", y: 0 }, navCount = 0, obsDl = null, hrefTerakhir = "";
@@ -340,7 +340,7 @@ function tombolLuar(label, url, cls) {
 }
 function cta(a) {
   const khusus = a && a.link;
-  return tombolLuar(khusus ? (a.tombol || "⬇ Download") : "⬇ Download di Saluran", khusus ? a.link : (LINK.download || "#"), "cta");
+  return tombolLuar(khusus ? (a.tombol || "⬇ Download") : "⬇ Download APK", khusus ? a.link : (LINK.download || "#"), "cta");
 }
 function crumb(...bagian) {
   const c = el("div", "crumb");
@@ -420,7 +420,7 @@ function viewHome() {
 }
 
 function viewKategori() {
-  seo("Kategori | ANKRAIXMOTION", "Jelajahi aplikasi berdasarkan kategori.", "/logo.png", false);
+  seo("Kategori | ANXERO", "Jelajahi aplikasi berdasarkan kategori.", "/logo.png", false);
   const v = V();
   v.appendChild(crumb("KATEGORI"));
   const g = el("div", "kgrid");
@@ -459,7 +459,7 @@ function renderGrid() {
     : "Belum ada aplikasi di kategori ini. Segera hadir! ⏳"));
 }
 function viewJelajahi() {
-  seo("Jelajahi Aplikasi | ANKRAIXMOTION", "Cari dan jelajahi semua aplikasi di katalog ANKRAIXMOTION.", "/logo.png", false);
+  seo("Jelajahi Aplikasi | ANXERO", "Cari dan jelajahi semua aplikasi di katalog ANXERO.", "/logo.png", false);
   const v = V();
   v.appendChild(crumb("JELAJAHI"));
   const sb = el("div", "sbox");
@@ -530,7 +530,7 @@ function dapatGaleri(a) {
 }
 function infoDownload(a) {
   if (adaHttp(a.link)) return { url: a.link, label: "⬇ " + String(a.tombol || "Download").replace(/^⬇\s*/, "") };
-  return { url: LINK.download || "#", label: "⬇ Download di Saluran" };
+  return { url: LINK.download || "#", label: "⬇ Download APK" };
 }
 function bag(label, judul) {
   const s = el("section", "dsec");
@@ -556,7 +556,7 @@ function pantauDownload(a, b, dl) {
 }
 
 function detail(a) {
-  seo(a.nama + " - Download & Info Aplikasi | ANKRAIXMOTION", ringkas(a), aset(a.logo) || "/logo.png", a.kategori === ID18);
+  seo(a.nama + " - Download & Info Aplikasi | ANXERO", ringkas(a), aset(a.logo) || "/logo.png", a.kategori === ID18);
   const d = V();
   const dl = infoDownload(a), ung = dapatUnggulan(a), galeri = dapatGaleri(a);
 
@@ -689,7 +689,7 @@ function detail(a) {
 }
 
 function viewTidakAda() {
-  seo("Halaman tidak ditemukan | ANKRAIXMOTION", "Halaman yang kamu cari tidak ditemukan.", "", true);
+  seo("Halaman tidak ditemukan | ANXERO", "Halaman yang kamu cari tidak ditemukan.", "", true);
   const v = V();
   const c = el("section", "dh card");
   c.append(el("h1", "grad", "Halaman tidak ditemukan"),
@@ -700,14 +700,14 @@ function viewTidakAda() {
   v.appendChild(c);
 }
 function viewGerbangApp() {
-  seo("Konten 18+ | ANKRAIXMOTION", "Konten khusus pengguna 18 tahun ke atas.", "", true);
+  seo("Konten 18+ | ANXERO", "Konten khusus pengguna 18 tahun ke atas.", "", true);
   const v = V();
   v.appendChild(el("p", "empty", "Konten ini khusus pengguna 18 tahun ke atas."));
   gerbang();
 }
 
 function viewTutorial() {
-  seo("Tutorial Download | ANKRAIXMOTION", "Cara download dan memasang aplikasi, serta solusi masalah umum saat instalasi.", "/logo.png", false);
+  seo("Tutorial Download | ANXERO", "Cara download dan memasang aplikasi, serta solusi masalah umum saat instalasi.", "/logo.png", false);
   const v = V();
   v.appendChild(crumb("TUTORIAL"));
   const hero = el("section", "dh card");
@@ -737,7 +737,7 @@ function viewTutorial() {
 function bangunDrawer() {
   const d = $("drawer"); d.textContent = "";
   const hd = el("div", "dhd");
-  hd.appendChild(el("span", "brand", "ANKRAIXMOTION"));
+  hd.appendChild(el("span", "brand", "ANXERO"));
   const x = el("button", "ib"); x.type = "button"; x.setAttribute("aria-label", "Tutup menu");
   x.insertAdjacentHTML("afterbegin", svg("x")); x.addEventListener("click", tutupDrawer);
   hd.appendChild(x);
