@@ -1,10 +1,14 @@
 import { timingSafeEqual } from "node:crypto";
 
-export const config = { maxDuration: 30 };
+export const config = { maxDuration: 60 };
 
-const NAMA_AMAN = /^[a-z0-9][a-z0-9-]{0,90}\.(jpg|jpeg|png|webp)$/;
-const MAKS_FILE = 3 * 1024 * 1024;   /* 3 MB per gambar (sudah dikecilkan di browser) */
-const MAKS_JUMLAH = 12;
+/*
+  Isi Otomatis dengan AI (dipanggil dari tambah.html -> POST /api/generate)
+  Variabel Vercel:
+    AI_ADMIN_CODE   kode admin (wajib)
+    GEMINI_API_KEY  kunci Google AI Studio (opsional; tanpa ini hanya deskripsi Play Store yang terisi)
+    GEMINI_MODEL    opsional, bawaan gemini-2.5-flash
+*/
 
 function samaAman(a, b) {
   const x = Buffer.from(String(a || ""));
@@ -12,116 +16,138 @@ function samaAman(a, b) {
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
-function jenisGambar(buf) {
-  if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "jpg";
-  if (buf.length > 8 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "png";
-  if (buf.length > 12 && buf.subarray(0, 4).toString("ascii") === "RIFF" && buf.subarray(8, 12).toString("ascii") === "WEBP") return "webp";
-  return null;
+const dekode = (s) => String(s || "")
+  .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+  .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
+
+function metaIsi(html, prop) {
+  const re = new RegExp('<meta[^>]+(?:property|name)="' + prop + '"[^>]+content="([^"]*)"', "i");
+  const m = html.match(re);
+  return m ? dekode(m[1]).trim() : "";
 }
 
-function pesanGitHub(e) {
-  if (e.status === 401 || e.status === 403) return "GitHub menolak token. Periksa izin Contents: Read and write dan masa berlaku token.";
-  if (e.status === 404) return "Repository atau branch tidak ditemukan. Periksa GITHUB_REPO (contoh: uanhoerulanam/web) dan akses token.";
-  if (e.status === 409 || e.status === 422) return "Perubahan bentrok di GitHub. Coba upload lagi.";
-  if (e.name === "TimeoutError") return "GitHub terlalu lama merespons. Coba lagi.";
-  return "Upload ke GitHub gagal: " + e.message;
+function bacaPlayStore(html) {
+  let ld = {};
+  const m = html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
+  if (m) { try { ld = JSON.parse(m[1]); } catch { /* abaikan */ } }
+  const judul = metaIsi(html, "og:title").replace(/\s*-\s*Apps on Google Play$/i, "").replace(/\s*-\s*Aplikasi di Google Play$/i, "");
+  return {
+    nama: String(ld.name || judul || "").trim(),
+    pengembang: String((ld.author && ld.author.name) || "").trim(),
+    kategoriPlay: String(ld.applicationCategory || "").trim(),
+    deskripsi: String(ld.description || metaIsi(html, "og:description") || metaIsi(html, "description") || "").trim()
+  };
 }
+
+const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+const bersih = (a, n) => (Array.isArray(a) ? a : []).map((x) => String(x || "").trim()).filter(Boolean).slice(0, n);
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
-  const gagal = (kode, pesan, tambahan) => res.status(kode).json({ error: pesan, ...(tambahan || {}) });
+  const gagal = (kode, pesan) => res.status(kode).json({ error: pesan });
 
   if (req.method !== "POST") return gagal(405, "Metode tidak diizinkan.");
 
-  const token = process.env.GITHUB_TOKEN;
-  const repo = process.env.GITHUB_REPO;
   const adminCode = process.env.AI_ADMIN_CODE;
-  const branch = process.env.GITHUB_BRANCH || "main";
-
-  if (!token || !repo || !adminCode || !/^[\w.-]+\/[\w.-]+$/.test(repo)) {
-    return gagal(500, "Upload gambar belum diatur di Vercel (GITHUB_TOKEN dan GITHUB_REPO).", { kode: "belum-diatur" });
-  }
-
+  if (!adminCode) return gagal(500, "AI_ADMIN_CODE belum diatur di Vercel.");
   if (!samaAman(req.headers["x-admin-code"], adminCode)) {
     await new Promise((r) => setTimeout(r, 800));
     return gagal(401, "Kode admin salah.");
   }
 
-  const body = req.body || {};
-  const daftar = Array.isArray(body.files) ? body.files : [];
-  if (!daftar.length || daftar.length > MAKS_JUMLAH) return gagal(400, "Jumlah gambar harus 1 sampai " + MAKS_JUMLAH + ".");
+  const b = req.body || {};
+  const nama = String(b.nama || "").trim().slice(0, 120);
+  const versi = String(b.versi || "").trim().slice(0, 40);
+  const ukuran = String(b.ukuran || "").trim().slice(0, 40);
+  const kategori = (Array.isArray(b.kategori) ? b.kategori : []).filter((k) => k && /^[a-z0-9-]{1,30}$/.test(k.id));
+  if (!nama || !versi || !ukuran) return gagal(400, "Nama, versi, dan ukuran wajib diisi.");
 
-  const files = [];
-  const dipakai = new Set();
-  for (const f of daftar) {
-    const name = String((f && f.name) || "");
-    if (!NAMA_AMAN.test(name)) return gagal(400, "Nama file tidak valid: " + name.slice(0, 60));
-    if (dipakai.has(name)) return gagal(400, "Nama file ganda: " + name);
-    dipakai.add(name);
-
-    const data = String((f && f.data) || "").replace(/^data:[^,]*,/, "");
-    const buf = Buffer.from(data, "base64");
-    if (!buf.length || buf.length > MAKS_FILE) return gagal(400, "Ukuran gambar tidak valid (maksimal 3 MB): " + name);
-
-    const ext = name.split(".").pop() === "jpeg" ? "jpg" : name.split(".").pop();
-    if (jenisGambar(buf) !== ext) return gagal(400, "Isi file bukan gambar yang sesuai: " + name);
-    files.push({ name, buf });
+  let packageId = "";
+  try {
+    const u = new URL(String(b.link || ""));
+    if (u.hostname !== "play.google.com" || u.pathname !== "/store/apps/details") throw new Error("x");
+    packageId = u.searchParams.get("id") || "";
+    if (!/^[A-Za-z0-9._]{3,150}$/.test(packageId)) throw new Error("x");
+  } catch {
+    return gagal(400, "Link Google Play Store tidak valid.");
   }
 
-  const pesan = String(body.pesan || "Upload gambar dari halaman admin").replace(/[\r\n]+/g, " ").slice(0, 100);
-
-  async function gh(path, opsi = {}) {
-    const r = await fetch("https://api.github.com/repos/" + repo + path, {
-      method: opsi.method || "GET",
-      headers: {
-        "Authorization": "Bearer " + token,
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "ankraixmotion-admin",
-        "Content-Type": "application/json"
-      },
-      body: opsi.body ? JSON.stringify(opsi.body) : undefined,
-      signal: AbortSignal.timeout(20000)
+  /* 1. Baca halaman Google Play Store */
+  let play;
+  try {
+    const r = await fetch("https://play.google.com/store/apps/details?id=" + encodeURIComponent(packageId) + "&hl=id&gl=ID", {
+      headers: { "User-Agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36", "Accept-Language": "id-ID,id;q=0.9" },
+      signal: AbortSignal.timeout(15000)
     });
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok) {
-      const e = new Error(data.message || "HTTP " + r.status);
-      e.status = r.status;
-      throw e;
-    }
-    return data;
+    if (r.status === 404) return gagal(404, "Aplikasi tidak ditemukan di Google Play Store. Periksa link-nya.");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    play = bacaPlayStore(await r.text());
+  } catch (e) {
+    return gagal(502, "Gagal membaca Google Play Store: " + (e && e.message ? e.message : "coba lagi."));
   }
+  if (!play.nama && !play.deskripsi) return gagal(502, "Data aplikasi tidak terbaca dari Google Play Store.");
+
+  const verifikasi = {
+    nama: play.nama, pengembang: play.pengembang, packageId,
+    namaCocok: !play.nama || norm(play.nama).includes(norm(nama)) || norm(nama).includes(norm(play.nama))
+  };
+
+  const hasil = {
+    kategori: "", tagline: "", deskripsi: play.deskripsi.slice(0, 600),
+    fitur: [], kelebihan: [], kegunaan: [], catatan: []
+  };
+  const kirim = (aiTersedia) => res.status(200).json({ result: hasil, sumber: "Google Play Store", verifikasi, aiTersedia });
+
+  /* 2. Rangkum dengan AI (jika kunci tersedia) */
+  const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+  if (!key) {
+    hasil.catatan = ["Analisis AI belum aktif: GEMINI_API_KEY belum diatur di Vercel."];
+    return kirim(false);
+  }
+
+  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const prompt =
+    "Kamu menulis ringkasan aplikasi untuk katalog dalam Bahasa Indonesia yang netral dan sopan.\n" +
+    "ATURAN: gunakan HANYA data dari Google Play Store di bawah. Dilarang mengarang fitur, jangan menyebut fitur MOD/premium/crack. " +
+    "Jika informasi kurang, tulis lebih sedikit atau kosongkan.\n\n" +
+    "Nama: " + nama + "\nVersi: " + versi + "\nUkuran: " + ukuran + "\n" +
+    "Nama di Play Store: " + play.nama + "\nPengembang: " + play.pengembang + "\nKategori Play Store: " + play.kategoriPlay + "\n" +
+    "Deskripsi Play Store:\n" + play.deskripsi.slice(0, 4000) + "\n\n" +
+    "Pilihan id kategori katalog: " + kategori.map((k) => k.id + " (" + k.label + ")").join(", ") + "\n\n" +
+    'Balas HANYA JSON: {"kategori":"<salah satu id>","tagline":"satu kalimat","deskripsi":"2-3 kalimat",' +
+    '"fitur":[{"judul":"...","poin":["..."]}],"kelebihan":["..."],"kegunaan":["..."],"catatan":["..."]}';
 
   try {
-    /* Jangan menimpa gambar yang sudah ada */
-    let ada = new Set();
-    try {
-      const isi = await gh("/contents/images?ref=" + encodeURIComponent(branch));
-      if (Array.isArray(isi)) ada = new Set(isi.map((x) => x.name));
-    } catch (e) {
-      if (e.status !== 404) throw e;
-    }
-    const bentrok = files.find((f) => ada.has(f.name));
-    if (bentrok) return gagal(409, "Nama file sudah ada di folder images: " + bentrok.name + ". Pilih ulang gambarnya.");
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json", temperature: 0.3 }
+      }),
+      signal: AbortSignal.timeout(45000)
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((data.error && data.error.message) || "HTTP " + r.status);
+    const teks = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+      ? data.candidates[0].content.parts.map((p) => p.text || "").join("") : "";
+    const j = JSON.parse(teks.replace(/^```(?:json)?|```$/g, "").trim());
 
-    /* Satu commit untuk semua gambar */
-    const ref = await gh("/git/ref/heads/" + branch);
-    const commitSha = ref.object.sha;
-    const commit = await gh("/git/commits/" + commitSha);
-
-    const tree = [];
-    for (const f of files) {
-      const blob = await gh("/git/blobs", { method: "POST", body: { content: f.buf.toString("base64"), encoding: "base64" } });
-      tree.push({ path: "images/" + f.name, mode: "100644", type: "blob", sha: blob.sha });
-    }
-
-    const pohon = await gh("/git/trees", { method: "POST", body: { base_tree: commit.tree.sha, tree } });
-    const baru = await gh("/git/commits", { method: "POST", body: { message: pesan, tree: pohon.sha, parents: [commitSha] } });
-    await gh("/git/refs/heads/" + branch, { method: "PATCH", body: { sha: baru.sha } });
-
-    return res.status(200).json({ ok: true, files: files.map((f) => ({ path: "images/" + f.name })), commit: baru.sha });
+    hasil.kategori = kategori.some((k) => k.id === j.kategori) ? j.kategori : "";
+    hasil.tagline = String(j.tagline || "").slice(0, 160);
+    hasil.deskripsi = String(j.deskripsi || hasil.deskripsi).slice(0, 600);
+    hasil.fitur = (Array.isArray(j.fitur) ? j.fitur : []).slice(0, 6).map((f) => ({
+      judul: String((f && f.judul) || "").trim().slice(0, 80),
+      poin: bersih(f && f.poin, 6)
+    })).filter((f) => f.judul);
+    hasil.kelebihan = bersih(j.kelebihan, 6);
+    hasil.kegunaan = bersih(j.kegunaan, 6);
+    hasil.catatan = bersih(j.catatan, 4);
+    return kirim(true);
   } catch (e) {
-    console.error("Upload gagal:", e.status, e.message);
-    return gagal(e.status === 404 ? 502 : e.status || 500, pesanGitHub(e));
+    console.error("AI gagal:", e && e.message);
+    hasil.catatan = ["Analisis AI gagal: " + (e && e.message ? String(e.message).slice(0, 160) : "tidak diketahui") + ". Deskripsi diambil langsung dari Play Store."];
+    return kirim(false);
   }
 }
