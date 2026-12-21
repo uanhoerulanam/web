@@ -43,6 +43,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 .alamat{background:#0a2a14;border:1px solid #25d36680;color:#9af0b8;border-radius:12px;padding:12px;font-size:13px;margin-top:12px;line-height:1.6;overflow-wrap:anywhere}
 #slugInfo{white-space:pre-wrap}
 @media(max-width:380px){.row{grid-template-columns:1fr}}
+.checks{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.chk{display:flex;align-items:center;gap:8px;padding:11px 13px;border:1px solid #ffffff30;border-radius:11px;background:#100d25;font-size:13px;font-weight:700;cursor:pointer;margin:0;color:#f4f4ff}
+.chk input{width:18px;height:18px;padding:0;accent-color:#3478ff}
+details.more{margin-bottom:15px}
+details.more>summary{cursor:pointer;padding:14px;border-radius:14px;background:#ffffff0f;border:1px solid #ffffff22;font-weight:800;font-size:14px}
+details.more[open]>summary{margin-bottom:15px}
 </style>
 </head>
 <body>
@@ -56,35 +62,42 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 <div id="mode" class="mode" hidden></div>
 
 <section class="card">
-<h2>📱 Informasi Aplikasi</h2>
+<h2>📱 Data Aplikasi</h2>
+<p class="help">Isi data di bawah lalu tekan tombol Buat. Logo, screenshot, detail fitur, dan kegunaan diisi otomatis dari Google Play Store oleh AI.</p>
 
 <label>Nama aplikasi</label>
-<input id="nama" placeholder="Contoh: BeautyPlus">
-
-<label>Alamat halaman (URL)</label>
-<input id="slug" placeholder="otomatis dari nama" autocapitalize="off" autocomplete="off" spellcheck="false">
-<small id="slugInfo">Alamat dibuat otomatis dari nama aplikasi.</small>
+<input id="nama" placeholder="Contoh: Netflix">
 
 <div class="row">
-<div><label>Versi aplikasi</label><input id="versi" placeholder="Contoh: 7.50.0"></div>
-<div><label>Ukuran APK</label><input id="ukuran" placeholder="Contoh: 323 MB"></div>
+<div><label>Versi aplikasi</label><input id="versi" placeholder="Contoh: 9.96.1"></div>
+<div><label>Ukuran APK (MB)</label><input id="ukuran" inputmode="decimal" placeholder="Contoh: 50.15"></div>
 </div>
-
-<label>Versi Android (boleh kosong)</label>
-<input id="android" placeholder="Contoh: Android 8.0+">
 
 <label>Link Download</label>
 <input id="link" type="url" placeholder="https://...">
-<small>Tombol Download di halaman aplikasi akan membawa pengunjung ke link ini (link saluran, short link, atau file APK).</small>
 
-<label>Link Google Play Store (boleh kosong)</label>
+<label>Build (centang yang tersedia)</label>
+<div class="checks">
+<label class="chk"><input type="checkbox" class="build" value="arm64-v8a" checked> arm64-v8a</label>
+<label class="chk"><input type="checkbox" class="build" value="armeabi-v7a" checked> armeabi-v7a</label>
+</div>
+<small>arm64-v8a untuk HP 64-bit, armeabi-v7a untuk HP 32-bit.</small>
+
+<label>Link Google Play Store</label>
 <input id="playstore" type="url" placeholder="https://play.google.com/store/apps/details?id=...">
-<small>Hanya dipakai AI untuk membaca informasi resmi aplikasi. Tidak dipakai untuk tombol Download.</small>
+<small>AI memakai link ini untuk mengambil logo, screenshot, dan menganalisis fitur serta kegunaan aplikasi.</small>
+
+<label>Pesan dari admin (boleh kosong)</label>
+<textarea id="pesanAdmin" placeholder="Contoh: Sudah dicoba di Android 13. Kalau gagal diinstal, baca menu Tutorial."></textarea>
+
+<label>Kode admin</label>
+<input id="kode" type="password" autocomplete="off" placeholder="Kode admin">
+
 </section>
 
 <section class="card">
-<h2>🖼️ Logo dan Foto</h2>
-<p class="help">Pilih gambar dari HP, lalu tekan Upload. Gambar dikecilkan otomatis dan masuk ke folder images/ di GitHub, jadi kamu tidak perlu membuka GitHub.</p>
+<h2>🖼️ Logo dan Screenshot</h2>
+<p class="help">Supaya pengunjung tahu isi aplikasinya. Boleh dikosongkan: logo dan screenshot otomatis diambil dari Google Play Store. Kalau kamu pilih gambar sendiri dari HP, gambar itu dipakai dan ikut terupload otomatis saat kamu menekan tombol Buat.</p>
 
 <label>Logo aplikasi</label>
 <input id="logo" placeholder="images/nama-logo.jpg">
@@ -98,6 +111,24 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 <button id="upload" type="button" hidden>⬆ Upload ke website</button>
 <div id="ustatus" class="status"></div>
 <small>Setelah upload, gambar baru tampil di website sekitar 1 menit (menunggu Vercel selesai deploy). Kalau upload otomatis belum diatur, kamu tetap bisa mengunggah manual ke GitHub lalu menulis alamatnya di kolom di atas, satu alamat per baris.</small>
+</section>
+
+<section class="card">
+<button id="otomatis" type="button">⚡ Buat Otomatis dan Hasilkan JSON</button>
+<div id="ostatus" class="status"></div>
+<button id="kosong" type="button" class="secondary">Kosongkan formulir</button>
+</section>
+
+<details class="more">
+<summary>🛠️ Pengaturan lanjutan dan edit manual (opsional)</summary>
+
+<section class="card">
+<h2>⚙️ Alamat dan Android</h2>
+<label>Alamat halaman (URL)</label>
+<input id="slug" placeholder="otomatis dari nama" autocapitalize="off" autocomplete="off" spellcheck="false">
+<small id="slugInfo">Alamat dibuat otomatis dari nama aplikasi.</small>
+<label>Versi Android minimum (boleh kosong)</label>
+<input id="android" placeholder="Contoh: Android 8.0+">
 </section>
 
 <section class="card">
@@ -135,12 +166,16 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 <label>Kegunaan</label>
 <textarea id="kegunaan" placeholder="Satu kegunaan per baris"></textarea>
 
+<label>Tips penggunaan</label>
+<textarea id="tips" placeholder="Satu tips per baris"></textarea>
+
 <label>Catatan</label>
 <textarea id="catatan" placeholder="Satu catatan per baris"></textarea>
 
 <button id="simpan" type="button">💾 Simpan dan Buat JSON</button>
-<button id="kosong" type="button" class="secondary">Kosongkan formulir</button>
 </section>
+
+</details>
 
 <section class="card" id="keluaran" hidden>
 <h2>✅ JSON Aplikasi</h2>
@@ -162,12 +197,14 @@ const $ = id => document.getElementById(id);
 const val = id => $(id).value.trim();
 
 let D = { link: {}, tutorial: {}, kategori: [], apps: [] };
-let kodeAdmin = "", jsonTerakhir = "", editId = null, antrean = [], slugManual = false;
+let kodeAdmin = "", jsonTerakhir = "", editId = null, antrean = [], slugManual = false, ratingBaru = "";
 
 const RESERVED = ["api","app","apps","tambah","images","index","admin","sitemap","robots","logo","favicon","tutorial","kategori","jelajahi","static","assets","vercel","404"];
-const ORD = ["id","slug","slugLama","nama","kategori","logo","versi","ukuran","android","tagline","deskripsi","link","tombol","playstore","unggulan","stats","mod","gambarJudul","gambar","gambarAlt","gambarCap","kelebihan","fitur","tips","kegunaan","catatan","sumber"];
+const ORD = ["id","slug","slugLama","nama","kategori","logo","versi","ukuran","android","build","rating","tagline","deskripsi","link","tombol","playstore","unggulan","stats","mod","gambarJudul","gambar","gambarAlt","gambarCap","kelebihan","fitur","tips","kegunaan","catatan","pesanAdmin","diperbarui","sumber"];
 
-function status(t) { $("status").textContent = t; }
+function status(t) { $("status").textContent = t; $("ostatus").textContent = t; }
+const ambilBuild = () => [...document.querySelectorAll(".build:checked")].map(x => x.value);
+function setBuild(arr) { const s = new Set(Array.isArray(arr) ? arr : []); document.querySelectorAll(".build").forEach(x => { x.checked = Array.isArray(arr) ? s.has(x.value) : true; }); }
 function ustatus(t) { $("ustatus").textContent = t; }
 function slugId(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 function baris(t) { return String(t || "").split("\n").map(x => x.trim()).filter(Boolean); }
@@ -177,7 +214,7 @@ function linkPlayStore(link) {
   catch { return false; }
 }
 function ambilKode() {
-  if (!kodeAdmin) kodeAdmin = prompt("Masukkan kode admin:") || "";
+  if (!kodeAdmin) kodeAdmin = val("kode") || prompt("Masukkan kode admin:") || "";
   return kodeAdmin;
 }
 
@@ -366,6 +403,10 @@ function isiForm(a) {
   $("kelebihan").value = (a.kelebihan || []).join("\n");
   $("kegunaan").value = (a.kegunaan || []).join("\n");
   $("catatan").value = (a.catatan || []).join("\n");
+  $("pesanAdmin").value = a.pesanAdmin || "";
+  $("tips").value = (a.tips || []).join("\n");
+  setBuild(a.build || []);
+  ratingBaru = a.rating || "";
   $("foto").value = galeriKeTeks(a.gambar);
   antrean.forEach(f => URL.revokeObjectURL(f.url)); antrean = []; gambarKecil();
   const m = $("mode");
@@ -376,8 +417,9 @@ function isiForm(a) {
 }
 function kosongkanForm() {
   editId = null; slugManual = false;
-  ["nama","slug","versi","ukuran","android","link","playstore","logo","tagline","deskripsi","unggulan","fitur","kelebihan","kegunaan","catatan","foto"].forEach(id => $(id).value = "");
+  ["nama","slug","versi","ukuran","android","link","playstore","logo","tagline","deskripsi","unggulan","fitur","kelebihan","kegunaan","catatan","foto","pesanAdmin","tips"].forEach(id => $(id).value = "");
   antrean.forEach(f => URL.revokeObjectURL(f.url)); antrean = []; gambarKecil();
+  setBuild(null); ratingBaru = ""; $("ostatus").textContent = "";
   $("mode").hidden = true; $("sumber").textContent = ""; status(""); ustatus(""); tampilSlugInfo();
 }
 
@@ -395,7 +437,7 @@ function simpanAplikasi() {
     if (!link) throw new Error("Isi Link Download. Tombol Download di halaman aplikasi akan mengarah ke sana.");
     if (!adaHttp(link)) throw new Error("Link Download harus diawali http:// atau https://.");
     if (playstore && !linkPlayStore(playstore)) throw new Error("Link Play Store tidak valid. Contoh: https://play.google.com/store/apps/details?id=nama.paket");
-    if (!logo) throw new Error("Isi logo, atau pilih logo dari HP lalu tekan Upload.");
+    if (!logo) throw new Error("Logo belum ada. Isi Link Google Play Store supaya logo terisi otomatis, atau pilih logo dari HP di Pengaturan lanjutan.");
     if (antrean.length) throw new Error("Masih ada gambar yang belum diupload. Tekan \"Upload ke website\" dulu.");
 
     /* Tentukan id aplikasi. Aplikasi baru dengan nama yang sudah ada TIDAK boleh menimpa yang lama. */
@@ -442,6 +484,11 @@ function simpanAplikasi() {
     put("kelebihan", baris(val("kelebihan")));
     put("kegunaan", baris(val("kegunaan")));
     put("catatan", baris(val("catatan")));
+    put("tips", baris(val("tips")));
+    put("build", ambilBuild());
+    put("pesanAdmin", val("pesanAdmin"));
+    if (ratingBaru) a.rating = ratingBaru;
+    a.diperbarui = new Date().toISOString();
 
     const foto = ambilFoto();
     if (foto.length) {
@@ -465,7 +512,8 @@ function simpanAplikasi() {
       (pesanSlug ? "\n" + pesanSlug : "") +
       (daftarLama.length ? "\nAlamat lama yang otomatis dialihkan: " + daftarLama.map(x => "/" + x).join(", ") : "");
     $("keluaran").scrollIntoView({ behavior: "smooth" });
-  } catch (e) { alert(e.message); }
+    return true;
+  } catch (e) { alert(e.message); return false; }
 }
 async function salinJSON() {
   if (!jsonTerakhir) return;
@@ -509,6 +557,10 @@ async function buatAI() {
     $("kelebihan").value = (h.kelebihan || []).join("\n");
     $("kegunaan").value = (h.kegunaan || []).join("\n");
     $("catatan").value = (h.catatan || []).join("\n");
+    $("tips").value = (h.tips || []).join("\n");
+    if (h.logo && (!val("logo") || adaHttp(val("logo")))) $("logo").value = h.logo;
+    if (Array.isArray(h.gambar) && h.gambar.length && (!val("foto") || adaHttp(val("foto").split("\n")[0]))) $("foto").value = h.gambar.join("\n");
+    ratingBaru = h.rating || "";
 
     const v = data.verifikasi || {};
     const baris2 = ["Sumber: " + (data.sumber || "Google Play Store")];
@@ -516,10 +568,30 @@ async function buatAI() {
     if (v.namaCocok === false) baris2.push("⚠️ Nama yang kamu isi berbeda dengan nama di Play Store. Pastikan link-nya benar.");
     if (data.aiTersedia === false) baris2.push("⚠️ Analisis AI belum tersedia. Hanya deskripsi dari Play Store yang terisi. Alasannya ada di kolom Catatan.");
     $("sumber").textContent = baris2.join("\n");
-    status("Selesai. Periksa dan ubah hasilnya di bagian \"Isi Halaman Aplikasi\", lalu isi fitur unggulan sendiri.");
-    $("kategori").scrollIntoView({ behavior: "smooth" });
-  } catch (e) { status("Gagal: " + e.message); }
+    status("Data Play Store dan analisis AI selesai.");
+    return true;
+  } catch (e) { status("Gagal: " + e.message); return false; }
   finally { $("buat").disabled = false; }
+}
+
+async function otomatis() {
+  const nama = val("nama"), versi = val("versi"), ukuran = val("ukuran"), link = val("link"), ps = val("playstore");
+  if (!nama || !versi || !ukuran) { status("Isi nama, versi, dan ukuran (MB) dulu."); return; }
+  if (!link) { status("Isi Link Download dulu."); return; }
+  if (!ps && !val("logo") && !antrean.some(x => x.tipe === "logo")) { status("Isi Link Google Play Store supaya logo, screenshot, dan detail terisi otomatis."); return; }
+  $("otomatis").disabled = true;
+  try {
+    if (antrean.length) {
+      status("Mengunggah logo dan screenshot pilihanmu...");
+      if (!(await uploadAntrean())) { status("Upload gambar gagal. Lihat pesan di bagian Logo dan Screenshot."); return; }
+    }
+    if (ps && !(await buatAI())) return;
+    status("Menyusun JSON...");
+    if (simpanAplikasi()) {
+      const k = $("kategori").selectedOptions[0];
+      status("✅ Selesai. Kategori: " + (k ? k.textContent.trim() : "-") + " (ubah di Pengaturan lanjutan jika kurang tepat).\nSalin JSON di bagian bawah, tempel untuk menimpa apps.json di GitHub, lalu Commit.");
+    }
+  } finally { $("otomatis").disabled = false; }
 }
 
 /* ===== Upload gambar ===== */
@@ -595,7 +667,7 @@ $("fFoto").addEventListener("change", async e => {
 async function uploadAntrean() {
   if (!antrean.length) return;
   const kode = ambilKode();
-  if (!kode) { ustatus("Kode admin belum dimasukkan."); return; }
+  if (!kode) { ustatus("Kode admin belum dimasukkan."); return false; }
   $("upload").disabled = true;
   try {
     const batch = []; let cur = [], ukur = 0;
@@ -627,7 +699,8 @@ async function uploadAntrean() {
     }
     antrean = []; gambarKecil();
     ustatus("✅ Upload selesai. Alamat gambar sudah terisi di kolom Logo dan Foto. Gambar tampil di website sekitar 1 menit lagi.");
-  } catch (e) { ustatus("Gagal: " + e.message); }
+    return true;
+  } catch (e) { ustatus("Gagal: " + e.message); return false; }
   finally { $("upload").disabled = false; }
 }
 
@@ -641,6 +714,8 @@ $("simpan").addEventListener("click", simpanAplikasi);
 $("kosong").addEventListener("click", kosongkanForm);
 $("salin").addEventListener("click", salinJSON);
 $("upload").addEventListener("click", uploadAntrean);
+$("otomatis").addEventListener("click", otomatis);
+$("kode").addEventListener("input", () => { kodeAdmin = ""; });
 
 loadData();
 </script>
