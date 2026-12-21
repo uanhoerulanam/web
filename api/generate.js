@@ -4,9 +4,11 @@ export const config = { maxDuration: 60 };
 
 /*
   Isi Otomatis dengan AI (dipanggil dari tambah.html -> POST /api/generate)
+  Yang diambil dari Google Play Store: logo, screenshot, rating, deskripsi resmi.
+  Yang ditulis AI dari deskripsi itu: kategori, tagline, deskripsi, fitur lengkap, kelebihan, kegunaan, tips, catatan.
   Variabel Vercel:
     AI_ADMIN_CODE   kode admin (wajib)
-    GEMINI_API_KEY  kunci Google AI Studio (opsional; tanpa ini hanya deskripsi Play Store yang terisi)
+    GEMINI_API_KEY  kunci Google AI Studio (opsional; tanpa ini hanya logo, screenshot, dan deskripsi Play Store yang terisi)
     GEMINI_MODEL    opsional, bawaan gemini-3.5-flash-lite
 */
 
@@ -27,16 +29,40 @@ function metaIsi(html, prop) {
   return m ? dekode(m[1]).trim() : "";
 }
 
+/* Hanya gambar dari server gambar Google; ukuran diatur lewat akhiran =wNNN */
+function bersihGambar(u, w) {
+  try {
+    const x = new URL(String(u || "").trim().replace(/^\/\//, "https://"));
+    if (x.protocol !== "https:" || !/(^|\.)googleusercontent\.com$/.test(x.hostname)) return "";
+    return x.origin + x.pathname.replace(/=[^/]*$/, "") + "=w" + w;
+  } catch { return ""; }
+}
+const dasarGambar = (u) => String(u || "").replace(/=w\d+$/, "");
+const daftarGambar = (v) => (Array.isArray(v) ? v : v ? [v] : [])
+  .map((x) => (typeof x === "string" ? x : (x && (x.url || x.contentUrl)) || ""));
+
 function bacaPlayStore(html) {
   let ld = {};
   const m = html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
   if (m) { try { ld = JSON.parse(m[1]); } catch { /* abaikan */ } }
   const judul = metaIsi(html, "og:title").replace(/\s*-\s*Apps on Google Play$/i, "").replace(/\s*-\s*Aplikasi di Google Play$/i, "");
+
+  const logo = bersihGambar(daftarGambar(ld.image)[0] || metaIsi(html, "og:image"), 512);
+  let shots = [...new Set(daftarGambar(ld.screenshot).map((u) => bersihGambar(u, 720)).filter(Boolean))];
+  if (!shots.length) {
+    const ketemu = html.match(/https:\/\/play-lh\.googleusercontent\.com\/[\w-]+=w526-h296[^"'\s)\\]*/g) || [];
+    shots = [...new Set(ketemu.map((u) => bersihGambar(u, 720)).filter(Boolean))];
+  }
+  shots = shots.filter((u) => dasarGambar(u) !== dasarGambar(logo)).slice(0, 8);
+
+  const rv = Number(ld.aggregateRating && ld.aggregateRating.ratingValue);
   return {
     nama: String(ld.name || judul || "").trim(),
     pengembang: String((ld.author && ld.author.name) || "").trim(),
     kategoriPlay: String(ld.applicationCategory || "").trim(),
-    deskripsi: String(ld.description || metaIsi(html, "og:description") || metaIsi(html, "description") || "").trim()
+    deskripsi: String(ld.description || metaIsi(html, "og:description") || metaIsi(html, "description") || "").trim(),
+    logo, gambar: shots,
+    rating: rv > 0 ? rv.toFixed(1) : ""
   };
 }
 
@@ -102,8 +128,9 @@ async function proses(req, res) {
   };
 
   const hasil = {
-    kategori: "", tagline: "", deskripsi: play.deskripsi.slice(0, 600),
-    fitur: [], kelebihan: [], kegunaan: [], catatan: []
+    kategori: "", tagline: "", deskripsi: play.deskripsi.slice(0, 800),
+    logo: play.logo, gambar: play.gambar, rating: play.rating,
+    fitur: [], kelebihan: [], kegunaan: [], tips: [], catatan: []
   };
   const kirim = (aiTersedia) => res.status(200).json({ result: hasil, sumber: "Google Play Store", verifikasi, aiTersedia });
 
@@ -116,15 +143,26 @@ async function proses(req, res) {
 
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const prompt =
-    "Kamu menulis ringkasan aplikasi untuk katalog dalam Bahasa Indonesia yang netral dan sopan.\n" +
-    "ATURAN: gunakan HANYA data dari Google Play Store di bawah. Dilarang mengarang fitur, jangan menyebut fitur MOD/premium/crack. " +
-    "Jika informasi kurang, tulis lebih sedikit atau kosongkan.\n\n" +
+    "Kamu menulis halaman katalog aplikasi dalam Bahasa Indonesia yang ramah, jelas, dan selengkap mungkin, tetapi tetap AKURAT.\n" +
+    "ATURAN KETAT:\n" +
+    "- Gunakan HANYA informasi yang ada di deskripsi Google Play Store di bawah. Dilarang mengarang fitur, angka, harga, atau klaim.\n" +
+    "- Jangan menyebut MOD, premium gratis, crack, tanpa iklan, atau fitur yang terbuka. Itu bukan data dari Play Store.\n" +
+    "- Jangan memakai emoji. Tulis kalimat pendek satu baris per poin.\n" +
+    "- Jika informasi kurang, tulis lebih sedikit daripada mengarang.\n\n" +
     "Nama: " + nama + "\nVersi: " + versi + "\nUkuran: " + ukuran + "\n" +
     "Nama di Play Store: " + play.nama + "\nPengembang: " + play.pengembang + "\nKategori Play Store: " + play.kategoriPlay + "\n" +
-    "Deskripsi Play Store:\n" + play.deskripsi.slice(0, 4000) + "\n\n" +
+    "Deskripsi Play Store:\n" + play.deskripsi.slice(0, 5000) + "\n\n" +
     "Pilihan id kategori katalog: " + kategori.map((k) => k.id + " (" + k.label + ")").join(", ") + "\n\n" +
-    'Balas HANYA JSON: {"kategori":"<salah satu id>","tagline":"satu kalimat","deskripsi":"2-3 kalimat",' +
-    '"fitur":[{"judul":"...","poin":["..."]}],"kelebihan":["..."],"kegunaan":["..."],"catatan":["..."]}';
+    "Isi JSON dengan ketentuan:\n" +
+    "- kategori: salah satu id di atas yang paling cocok.\n" +
+    "- tagline: satu kalimat kegunaan utama.\n" +
+    "- deskripsi: 3 sampai 4 kalimat tentang apa aplikasi ini dan untuk siapa.\n" +
+    "- fitur: 3 sampai 7 kelompok fitur. Tiap kelompok punya judul ringkas dan 3 sampai 8 poin yang spesifik (apa yang bisa dilakukan).\n" +
+    "- kelebihan: 4 sampai 6 poin.\n" +
+    "- kegunaan: 4 sampai 6 situasi nyata kapan aplikasi ini dipakai.\n" +
+    "- tips: 3 sampai 5 tips memakai aplikasi, hanya dari fitur yang disebut di deskripsi. Kosongkan jika tidak ada dasarnya.\n" +
+    "- catatan: 2 sampai 4 catatan jujur (misalnya hasil bisa berbeda tiap perangkat atau butuh internet, hanya jika deskripsi mendukung).\n\n" +
+    'Balas HANYA JSON: {"kategori":"","tagline":"","deskripsi":"","fitur":[{"judul":"","poin":[""]}],"kelebihan":[""],"kegunaan":[""],"tips":[""],"catatan":[""]}';
 
   try {
     const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
@@ -132,9 +170,9 @@ async function proses(req, res) {
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: 0.3 }
+        generationConfig: { responseMimeType: "application/json", temperature: 0.3, maxOutputTokens: 4096 }
       }),
-      signal: AbortSignal.timeout(35000)
+      signal: AbortSignal.timeout(45000)
     });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error((data.error && data.error.message) || "HTTP " + r.status);
@@ -144,14 +182,15 @@ async function proses(req, res) {
 
     hasil.kategori = kategori.some((k) => k.id === j.kategori) ? j.kategori : "";
     hasil.tagline = String(j.tagline || "").slice(0, 160);
-    hasil.deskripsi = String(j.deskripsi || hasil.deskripsi).slice(0, 600);
-    hasil.fitur = (Array.isArray(j.fitur) ? j.fitur : []).slice(0, 6).map((f) => ({
+    hasil.deskripsi = String(j.deskripsi || hasil.deskripsi).slice(0, 800);
+    hasil.fitur = (Array.isArray(j.fitur) ? j.fitur : []).slice(0, 8).map((f) => ({
       judul: String((f && f.judul) || "").trim().slice(0, 80),
-      poin: bersih(f && f.poin, 6)
+      poin: bersih(f && f.poin, 10)
     })).filter((f) => f.judul);
-    hasil.kelebihan = bersih(j.kelebihan, 6);
-    hasil.kegunaan = bersih(j.kegunaan, 6);
-    hasil.catatan = bersih(j.catatan, 4);
+    hasil.kelebihan = bersih(j.kelebihan, 8);
+    hasil.kegunaan = bersih(j.kegunaan, 8);
+    hasil.tips = bersih(j.tips, 6);
+    hasil.catatan = bersih(j.catatan, 5);
     return kirim(true);
   } catch (e) {
     console.error("AI gagal:", e && e.message);
