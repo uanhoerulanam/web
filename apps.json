@@ -155,6 +155,96 @@
   ],
   "apps": [
     {
+      "id": "az-screen-recorder",
+      "slug": "AZ-Screen-Recorder",
+      "nama": "AZ Screen Recorder",
+      "kategori": "rekam",
+      "logo": "images/az-screen-recorder-logo-bqvv.png",
+      "versi": "6.9.17",
+      "ukuran": "75.01",
+      "build": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "tagline": "Aplikasi perekam layar Android untuk merekam video layar lengkap dengan audio, facecam, tangkapan layar, dan editor bawaan.",
+      "deskripsi": "AZ Screen Recorder adalah aplikasi perekam layar untuk perangkat Android yang memudahkan Anda merekam aktivitas layar dalam kualitas video jernih tanpa memerlukan akses root. Aplikasi ini mendukung perekaman audio internal dan mikrofon, kamera wajah (facecam), pengambilan tangkapan layar, alat gambar di layar, kontrol melalui tombol melayang, serta editor bawaan untuk merapikan hasil rekaman dan tangkapan layar.",
+      "link": "https://sfl.gl/pP56",
+      "tombol": "Download APK",
+      "playstore": "https://play.google.com/store/apps/details?id=com.hecorat.screenrecorder.free",
+      "gambarJudul": "Tampilan Aplikasi",
+      "gambar": [
+        "images/az-screen-recorder-ss-bnno.jpg",
+        "images/az-screen-recorder-ss-odhs.jpg"
+      ],
+      "unggulan": [
+        "Perekaman layar tanpa perlu akses root",
+        "Mendukung perekaman audio internal dan mikrofon",
+        "Fitur Facecam untuk menampilkan kamera depan saat merekam",
+        "Kontrol cepat melalui tombol melayang dan bilah notifikasi",
+        "Tangkapan layar (screenshot) serta editor video dan gambar bawaan"
+      ],
+      "kelebihan": [
+        "Tidak membutuhkan akses root untuk merekam layar",
+        "Kontrol mudah dijangkau lewat tombol melayang atau bilah notifikasi",
+        "Mendukung opsi audio internal maupun mikrofon sesuai kebutuhan",
+        "Dilengkapi fitur Facecam dan kuas layar untuk kebutuhan tutorial atau reaksi",
+        "Tersedia editor bawaan untuk merapikan hasil rekaman",
+        "Mendukung arsitektur arm64-v8a dan armeabi-v7a"
+      ],
+      "fitur": [
+        {
+          "judul": "Perekam Layar",
+          "poin": [
+            "Merekam aktivitas layar tanpa memerlukan akses root",
+            "Pengaturan kualitas video seperti resolusi, bitrate, dan frame rate (FPS)",
+            "Mendukung jeda (pause) dan lanjutkan (resume) selama perekaman",
+            "Dilengkapi hitung mundur (countdown) sebelum perekaman dimulai"
+          ]
+        },
+        {
+          "judul": "Perekaman Audio & Facecam",
+          "poin": [
+            "Merekam suara internal perangkat (pada perangkat yang mendukung) maupun suara dari mikrofon",
+            "Menampilkan jendela kamera depan (facecam) saat merekam layar"
+          ]
+        },
+        {
+          "judul": "Kontrol & Alat Menggambar",
+          "poin": [
+            "Tombol kontrol melayang dan akses cepat melalui bilah notifikasi",
+            "Alat kuas (brush) untuk menggambar atau menandai layar saat merekam"
+          ]
+        },
+        {
+          "judul": "Tangkapan Layar & Editor Bawaan",
+          "poin": [
+            "Mengambil tangkapan layar (screenshot) dengan cepat",
+            "Editor bawaan untuk memotong dan merapikan video hasil rekaman",
+            "Alat dasar untuk mengedit tangkapan layar"
+          ]
+        }
+      ],
+      "kegunaan": [
+        "Merekam gameplay atau aktivitas di dalam game",
+        "Membuat video tutorial penggunaan aplikasi dengan suara dan coretan di layar",
+        "Merekam presentasi, panduan, atau tampilan layar perangkat",
+        "Membuat konten reaksi menggunakan kamera depan (facecam)",
+        "Mengambil dan mengedit tangkapan layar dengan cepat"
+      ],
+      "tips": [
+        "Sesuaikan resolusi, FPS, dan bitrate dengan kemampuan HP agar rekaman tetap mulus dan ukuran file tidak terlalu besar",
+        "Pastikan ruang penyimpanan mencukupi sebelum merekam video berdurasi panjang",
+        "Aktifkan hitung mundur (countdown) agar ada waktu menyiapkan layar sebelum perekaman dimulai",
+        "Gunakan perekaman audio internal saat hanya ingin menangkap suara aplikasi atau game tanpa suara sekitar (pada perangkat yang mendukung)"
+      ],
+      "catatan": [
+        "Perekaman audio internal bergantung pada dukungan sistem Android perangkat dan pembatasan aplikasi yang sedang direkam.",
+        "Beberapa aplikasi yang dilindungi dapat menampilkan layar hitam saat direkam.",
+        "Ketersediaan fitur tertentu dapat berbeda antarversi dan perangkat."
+      ],
+      "diperbarui": "2026-12-21T17:03:11+07:00"
+    },
+    {
       "id": "beautyplus",
       "slug": "Beautyplus",
       "nama": "beautyplus",
@@ -268,8 +358,7 @@
       ],
       "catatan": [
         "mending pakai movie box Netflix ini kadang ada yang subtitle indo ada yang enggak"
-      ],
-      "diperbarui": "2026-12-21T16:15:00+07:00"
+      ]
     },
     {
       "id": "moviebox",
@@ -327,8 +416,7 @@
       ],
       "catatan": [
         "APK BUAT NONTON VIDEO TERLENGKAP SEMUA ADA HENT😹I PUN ADA. ADA DUB/SUB INDONYA DI SEMUA TONTONAN"
-      ],
-      "diperbarui": "2026-12-21T16:15:00+07:00"
+      ]
     }
   ]
 }
