@@ -198,11 +198,7 @@
       "id": "moviebox",
       "slug": "movieBox",
       "nama": "movieBox",
-      "kategori": [
-        "nonton",
-        "film",
-        "anime"
-      ],
+      "kategori": "nonton",
       "logo": "images/moviebox-logo-qkhk.jpg",
       "versi": "4.0.04.1127.05",
       "ukuran": "65.94",
