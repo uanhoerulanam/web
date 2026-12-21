@@ -1,5 +1,6 @@
-/* ANXERO - Galeri aplikasi: gambar tampil utuh (tidak terpotong) dan bisa diketuk untuk dibuka + di-zoom.
-   File ini berdiri sendiri. Tidak mengubah kode lain di index.html. */
+/* ANXERO - tambahan untuk index.html (berdiri sendiri, tidak mengubah kode lain):
+   1) Galeri aplikasi: gambar tampil utuh (tidak terpotong) dan bisa diketuk untuk dibuka + di-zoom.
+   2) Menu samping: nama tautan komunitas + tautan Donate Admin dan Buy Akun Premium (WhatsApp admin). */
 (function () {
   if (window.__anxeroGaleri) return;
   window.__anxeroGaleri = 1;
@@ -242,4 +243,20 @@
   /* tombol Back / pindah halaman: tutup tampilan gambar */
   window.addEventListener("popstate", close);
   window.addEventListener("hashchange", close);
+  /* ---------- Menu samping: nama tautan komunitas + tautan admin ---------- */
+  (function () {
+    var NOMOR = "6285136446443"; /* WhatsApp admin: 0851-3644-6443 */
+    var nama = { waLink: "Saluran WhatsApp", tgLink: "Saluran Telegram", ytLink: "Akun YouTube", ttLink: "Akun TikTok" };
+    Object.keys(nama).forEach(function (id) {
+      var a = document.getElementById(id);
+      if (a) a.textContent = nama[id];
+    });
+    var tt = document.getElementById("ttLink");
+    if (!tt || document.getElementById("adminDonate")) return;
+    function wa(teks) { return "https://wa.me/" + NOMOR + "?text=" + encodeURIComponent(teks); }
+    tt.insertAdjacentHTML("afterend",
+      '<p class="menu-label">Admin</p>' +
+      '<a class="menu-link" id="adminDonate" href="' + wa("Halo admin, saya ingin donasi untuk ANXERO. Bagaimana caranya?") + '" target="_blank" rel="noopener">Donate Admin</a>' +
+      '<a class="menu-link" id="adminPremium" href="' + wa("Halo admin, saya mau beli akun premium.") + '" target="_blank" rel="noopener">Buy Akun Premium</a>');
+  })();
 })();
