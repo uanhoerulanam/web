@@ -155,11 +155,72 @@
   ],
   "apps": [
     {
+      "id": "beautyplus",
+      "slug": "Beautyplus",
+      "nama": "beautyplus",
+      "kategori": "foto",
+      "logo": "images/beautyplus-logo-5dlf.jpg",
+      "versi": "7.50.0",
+      "ukuran": "450.21",
+      "build": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "rating": "4.7",
+      "tagline": "BeautyPlus camera membuat selfie kamu lebih indah dengan beragam pilihan filter.",
+      "deskripsi": "BeautyPlus-Editor Foto Selfie adalah aplikasi fotografi yang dikembangkan oleh PIXOCIAL TECHNOLOGY (SINGAPORE) PTE. LTD. Aplikasi ini dirancang untuk membantu pengguna membuat foto selfie menjadi lebih indah. Dengan ukuran 450.21 dan berada di versi 7.50.0, aplikasi ini siap digunakan untuk kebutuhan penyuntingan foto.",
+      "link": "https://sfl.gl/8v0m8w",
+      "tombol": "Download APK",
+      "playstore": "https://play.google.com/store/apps/details?id=com.commsource.beautyplus",
+      "gambarJudul": "Tampilan Aplikasi",
+      "gambar": [
+        "images/beautyplus-ss-o70t.jpg",
+        "images/beautyplus-ss-i5h1.jpg",
+        "images/beautyplus-ss-bo3y.jpg",
+        "images/beautyplus-ss-cd6l.jpg",
+        "images/beautyplus-ss-d2jq.jpg"
+      ],
+      "kelebihan": [
+        "Membuat selfie lebih indah",
+        "Menyediakan beragam pilihan filter",
+        "Dikembangkan oleh PIXOCIAL TECHNOLOGY (SINGAPORE) PTE. LTD.",
+        "Masuk dalam kategori fotografi di Play Store"
+      ],
+      "fitur": [
+        {
+          "judul": "Kamera Selfie",
+          "poin": [
+            "Membuat selfie kamu lebih indah"
+          ]
+        },
+        {
+          "judul": "Pilihan Filter",
+          "poin": [
+            "Menggunakan beragam pilihan filter untuk foto"
+          ]
+        }
+      ],
+      "kegunaan": [
+        "Saat ingin membuat foto selfie menjadi lebih indah",
+        "Ketika ingin menggunakan berbagai pilihan filter pada foto",
+        "Saat mengambil foto menggunakan kamera ponsel",
+        "Ketika ingin menyunting foto selfie"
+      ],
+      "catatan": [
+        "Informasi fitur terbatas pada apa yang disediakan oleh pengembang di deskripsi."
+      ],
+      "pesanAdmin": "BISA HD IN VIDEO TAPI PROSES AI ULTRA HD LAMA BANGET",
+      "diperbarui": "2026-12-21T09:00:18.818Z"
+    },
+    {
       "id": "netflix",
       "slug": "Netflix",
       "nama": "Netflix",
       "kategori": "nonton",
-      "kategoriTambahan": ["anime", "film"],
+      "kategoriTambahan": [
+        "anime",
+        "film"
+      ],
       "logo": "images/netflix-logo-qs1s.jpg",
       "versi": "9.96.1",
       "ukuran": "50.15",
@@ -200,7 +261,10 @@
       "slug": "movieBox",
       "nama": "movieBox",
       "kategori": "nonton",
-      "kategoriTambahan": ["anime", "film"],
+      "kategoriTambahan": [
+        "anime",
+        "film"
+      ],
       "logo": "images/moviebox-logo-qkhk.jpg",
       "versi": "4.0.04.1127.05",
       "ukuran": "65.94",
