@@ -43,6 +43,46 @@ body{background:#080d16!important}
 .tutorial-panel,.tutorial-panel .button,.hero .hero-actions .button{background-image:none!important}
 .tutorial-panel{background:#111a27!important;border:1px solid #29394d!important}
 .tutorial-panel .button-primary,.hero .hero-actions .button-primary{background:#2878ed!important}
+
+/* ===== ANXERO animasi (scroll, klik, hover) ===== */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+#view.vin{animation:fadeIn .3s ease}
+.rv{opacity:0;translate:0 22px;transition:opacity .55s ease var(--d,0ms),translate .55s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.rv.in{opacity:1;translate:0 0}
+.app-card.rv,.category-card.rv{transition:opacity .55s ease var(--d,0ms),translate .55s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .18s,border-color .18s,box-shadow .18s,filter .18s}
+.hero h1{animation:fadeUp .7s .05s both}
+.hero p{animation:fadeUp .7s .15s both}
+.hero .hero-actions{animation:fadeUp .7s .25s both}
+.hero .stats{animation:fadeUp .7s .35s both}
+.stat{animation:pop .5s both}
+.stat:nth-child(1){animation-delay:.45s}.stat:nth-child(2){animation-delay:.55s}.stat:nth-child(3){animation-delay:.65s}
+.detail-logo{animation:pop .5s both}
+.app-logo,.category-icon{transition:transform .25s}
+.app-card:hover .app-logo{transform:scale(1.07) rotate(-3deg)}
+.category-card:hover .category-icon{transform:scale(1.1) rotate(-6deg)}
+.gallery img{transition:transform .35s}
+.gallery img:hover{transform:scale(1.03)}
+.button:active,.app-card:active,.category-card:active,.chip:active,.icon-btn:active{transform:scale(.96)!important}
+.chip.active{animation:pop .3s}
+.nav-link.active svg{animation:pop .35s}
+.rip{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:#ffffff33;transform:scale(0);animation:ripple .6s ease-out forwards;pointer-events:none}
+.scroll-bar{position:fixed;top:0;left:0;right:0;height:3px;background:#42c8ee;transform-origin:0 50%;transform:scaleX(0);z-index:50;pointer-events:none}
+.topbar{transition:box-shadow .25s}
+.top-inner{transition:height .25s}
+.topbar.scrolled{box-shadow:0 8px 24px #0006}
+.topbar.scrolled .top-inner{height:56px}
+.to-top{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:14px;border:1px solid #34465d;background:#172438;color:#eaf4ff;display:grid;place-items:center;z-index:24;opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:.25s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.drawer-backdrop{animation:fadeIn .25s}
+.drawer.open a.menu-link{animation:slideIn .4s both}
+.drawer.open a:nth-of-type(1){animation-delay:.08s}.drawer.open a:nth-of-type(2){animation-delay:.12s}.drawer.open a:nth-of-type(3){animation-delay:.16s}.drawer.open a:nth-of-type(4){animation-delay:.2s}.drawer.open a:nth-of-type(5){animation-delay:.24s}.drawer.open a:nth-of-type(6){animation-delay:.28s}.drawer.open a:nth-of-type(7){animation-delay:.32s}.drawer.open a:nth-of-type(8){animation-delay:.36s}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}}
 </style></head>
 <body>
 <header class="topbar"><div class="top-inner"><button class="icon-btn" id="menuButton" aria-label="Buka menu"></button><a class="brand" href="/">AN<span>X</span>ERO</a><a class="icon-btn" href="/#/jelajahi" id="searchButton" aria-label="Cari"></a><a class="icon-btn" href="https://ankraixmotionlink.vercel.app" target="_blank" rel="noopener" aria-label="Pusat unduhan"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg></a></div></header>
@@ -91,4 +131,25 @@ function closeDrawer(){$('#drawer').classList.remove('open');$('#drawer').setAtt
 function route(){let path=decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');let hash=location.hash||'#/';document.querySelectorAll('[data-nav]').forEach(n=>n.classList.remove('active'));let nav='home';if(!path||path==='index.html'){if(hash.startsWith('#/kategori')){renderCategories();nav='kategori'}else if(hash.startsWith('#/tutorial')){renderTutorial();nav='tutorial'}else if(hash.startsWith('#/jelajahi')){renderExplore(hash.split('/')[2]||'semua');nav='jelajahi'}else renderHome()}else{let a=apps().find(x=>String(x.slug||x.id).toLowerCase()===path.toLowerCase()||String(x.id).toLowerCase()===path.toLowerCase());if(a){renderDetail(a);nav='jelajahi'}else notFound()}let active=document.querySelector(`[data-nav="${nav}"]`);if(active)active.classList.add('active');window.scrollTo(0,0);closeDrawer()}
 document.addEventListener('click',e=>{let a=e.target.closest('a[href]');if(!a||a.target==='_blank'||e.defaultPrevented)return;let u=new URL(a.href,location.href);if(u.origin!==location.origin)return;if(!(/^\/(?:index\.html)?$/.test(u.pathname)||/^\/[A-Za-z0-9_-]+\/?$/.test(u.pathname)))return;e.preventDefault();history.pushState(null,'',u.pathname+u.search+u.hash);route()});window.addEventListener('popstate',route);window.addEventListener('hashchange',route);$('#menuButton').addEventListener('click',openDrawer);$('#closeMenu').addEventListener('click',closeDrawer);$('#backdrop').addEventListener('click',closeDrawer);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 async function start(){try{let r=await fetch('/apps.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('apps.json tidak dapat dimuat ('+r.status+').');DATA=await r.json();if(!Array.isArray(DATA.apps)||!Array.isArray(DATA.kategori))throw Error('Format apps.json tidak sesuai.');let l=DATA.link||{};[['waLink',l.wa],['tgLink',l.tg],['ytLink',l.youtube],['ttLink',l.tiktok]].forEach(([id,url])=>{let el=document.getElementById(id);if(url)el.href=url;else el.hidden=true});route()}catch(e){$('#view').innerHTML=`<div class="error"><b>Katalog belum bisa dimuat</b><br>${safe(e.message)}<br>Pastikan apps.json berada di folder utama bersama index.html.</div>`}}start();
+
+/* ===== ANXERO animasi (scroll, klik, hover) ===== */
+(function(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const view=document.getElementById('view'),tb=document.querySelector('.topbar');
+const bar=document.createElement('div');bar.className='scroll-bar';document.body.appendChild(bar);
+const up=document.createElement('button');up.className='to-top';up.setAttribute('aria-label','Kembali ke atas');up.innerHTML='<svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg>';document.body.appendChild(up);
+up.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+let tick=false;
+function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const h=document.documentElement.scrollHeight-innerHeight,y=scrollY;bar.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';tb.classList.toggle('scrolled',y>8);up.classList.toggle('show',y>500)})}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const SEL='.section-head,.app-card,.category-card,.detail-head,.download-area,.content-section,.feature,.problem,.tutorial-step,.store-card,.note-card,.breadcrumb';
+const canReveal=!reduce&&'IntersectionObserver'in window;
+const io=canReveal?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'}):null;
+function prep(){if(!canReveal)return;view.querySelectorAll(SEL).forEach(el=>{if(el.classList.contains('rv'))return;const sib=[...el.parentElement.children].filter(c=>c.matches(SEL));el.style.setProperty('--d',(Math.max(sib.indexOf(el),0)%4)*60+'ms');el.classList.add('rv');io.observe(el)})}
+function counters(){if(reduce)return;view.querySelectorAll('.stat b').forEach(b=>{if(b.dataset.c)return;const txt=b.textContent.trim();if(!/^\d+$/.test(txt)||!+txt)return;b.dataset.c=1;const n=+txt,t0=performance.now();b.firstChild.nodeValue='0';(function f(t){const p=Math.min((t-t0)/900,1);b.firstChild.nodeValue=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}
+new MutationObserver(()=>requestAnimationFrame(()=>{prep();counters()})).observe(view,{childList:true,subtree:true});
+if(!reduce)new MutationObserver(()=>{view.classList.remove('vin');void view.offsetWidth;view.classList.add('vin')}).observe(view,{childList:true});
+document.addEventListener('pointerdown',e=>{if(reduce)return;const t=e.target.closest('.button,.app-card,.category-card,.chip,.nav-link,.menu-link,.icon-btn');if(!t)return;t.classList.add('rip');const r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,el=document.createElement('span');el.className='ripple';el.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';t.appendChild(el);setTimeout(()=>el.remove(),650)},{passive:true});
+prep();counters();
+})();
 </script></body></html>
