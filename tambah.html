@@ -122,7 +122,7 @@ let D = { link: {}, tutorial: {}, kategori: [], apps: [] };
 let dataSiap = false, kodeAdmin = "", jsonTerakhir = "", antrean = [], kategoriDipilih = [], baruId = null;
 
 const RESERVED = ["api","app","apps","tambah","images","index","admin","sitemap","robots","logo","favicon","tutorial","kategori","jelajahi","static","assets","vercel","404"];
-const ORD = ["id","slug","slugLama","nama","kategori","kategoriLain","logo","versi","ukuran","android","build","rating","tagline","deskripsi","link","tombol","playstore","unggulan","stats","mod","gambarJudul","gambar","gambarAlt","gambarCap","kelebihan","fitur","tips","kegunaan","catatan","pesanAdmin","diperbarui","sumber"];
+const ORD = ["id","slug","slugLama","nama","kategori","kategoriTambahan","logo","versi","ukuran","android","build","rating","tagline","deskripsi","link","tombol","playstore","unggulan","stats","mod","gambarJudul","gambar","gambarAlt","gambarCap","kelebihan","fitur","tips","kegunaan","catatan","pesanAdmin","diperbarui","sumber"];
 const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 
 function status(t) { $("status").textContent = t; }
@@ -277,7 +277,7 @@ function susunAplikasi(f, waktu) {
     gambar: antrean.filter(x => x.tipe === "foto").map(x => x.path),
     diperbarui: waktu.iso
   };
-  if (f.kategori.length > 1) a.kategoriLain = f.kategori.slice(1);
+  if (f.kategori.length > 1) a.kategoriTambahan = f.kategori.slice(1);
   const o = {};
   ORD.forEach(k => { if (k in a) o[k] = a[k]; });
   return o;
@@ -319,7 +319,7 @@ function perintahGemini(id) {
     "1. Buka link Google Play Store pada field \"playstore\" aplikasi baru itu, lalu pahami fungsi dan kegunaan aplikasinya.",
     "2. Lengkapi aplikasi baru itu dalam bahasa Indonesia: tagline, deskripsi, unggulan (fitur unggulan), fitur (fitur dan kegunaan), kelebihan, kegunaan, tips, dan catatan. Pakai nama field dan format persis seperti aplikasi lama di file ini.",
     "3. Tulis hanya fitur yang benar-benar tersedia dan terbukti dari sumber aplikasi (halaman Play Store). Jangan mengarang. Kalau tidak ada buktinya, jangan ditulis.",
-    "4. Jangan ubah field yang sudah terisi pada aplikasi baru: id, slug, nama, kategori, kategoriLain, logo, versi, ukuran, build, link, tombol, playstore, gambarJudul, gambar, diperbarui.",
+    "4. Jangan ubah field yang sudah terisi pada aplikasi baru: id, slug, nama, kategori, kategoriTambahan, logo, versi, ukuran, build, link, tombol, playstore, gambarJudul, gambar, diperbarui.",
     "5. Jangan mengubah, menghapus, atau mengurutkan ulang aplikasi lama. Semua data lama harus tetap ada apa adanya.",
     "6. Balas dengan kode apps.json LENGKAP (semua aplikasi lama + aplikasi baru yang sudah dilengkapi) dalam satu blok kode JSON yang valid. Jangan hanya potongan data satu aplikasi.",
     "",
