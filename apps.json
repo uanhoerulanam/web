@@ -193,6 +193,60 @@
       "catatan": [
         "mending pakai movie box Netflix ini kadang ada yang subtitle indo ada yang enggak"
       ]
+    },
+    {
+      "id": "moviebox",
+      "slug": "movieBox",
+      "nama": "movieBox",
+      "kategori": "nonton",
+      "logo": "images/moviebox-logo-qkhk.jpg",
+      "versi": "4.0.04.1127.05",
+      "ukuran": "65.94",
+      "build": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "tagline": "Aplikasi menonton video lengkap dengan dukungan dubbing dan subtitle bahasa Indonesia.",
+      "deskripsi": "movieBox adalah aplikasi untuk menonton berbagai konten video secara lengkap langsung dari perangkat Anda. Tersedia beragam pilihan tontonan dengan dukungan dubbing dan subtitle bahasa Indonesia sehingga lebih praktis dan mudah dinikmati.",
+      "link": "https://sfl.gl/hjPFej",
+      "tombol": "Download APK",
+      "playstore": "https://movie-box.co?utm_source=mb_app_inner_btmtip",
+      "gambarJudul": "Tampilan Aplikasi",
+      "gambar": [
+        "images/moviebox-ss-9n3n.jpg",
+        "images/moviebox-ss-tibq.jpg",
+        "images/moviebox-ss-0atf.jpg",
+        "images/moviebox-ss-alqk.jpg",
+        "images/moviebox-ss-hmgf.jpg"
+      ],
+      "kelebihan": [
+        "Pilihan tontonan video yang lengkap",
+        "Mendukung dubbing dan subtitle bahasa Indonesia",
+        "Tersedia untuk perangkat 64-bit dan 32-bit"
+      ],
+      "fitur": [
+        {
+          "judul": "Koleksi Tontonan Lengkap",
+          "poin": [
+            "Menyediakan beragam pilihan video",
+            "Dilengkapi opsi dubbing dan subtitle bahasa Indonesia"
+          ]
+        },
+        {
+          "judul": "Dukungan Arsitektur Perangkat",
+          "poin": [
+            "Mendukung arm64-v8a untuk HP 64-bit",
+            "Mendukung armeabi-v7a untuk HP 32-bit"
+          ]
+        }
+      ],
+      "kegunaan": [
+        "Menonton berbagai konten video",
+        "Menikmati tontonan dengan dubbing atau subtitle bahasa Indonesia"
+      ],
+      "catatan": [
+        "APK BUAT NONTON VIDEO TERLENGKAP SEMUA ADA HENT😹I PUN ADA. ADA DUB/SUB INDONYA DI SEMUA TONTONAN"
+      ]
     }
   ]
 }
