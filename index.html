@@ -10,6 +10,34 @@
 @media(max-width:800px){.app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.top-inner{height:60px;padding:0 14px}.container{width:calc(100% - 28px);padding-top:17px}.hero{border-radius:20px}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.app-card{padding:10px;gap:9px}.app-logo{width:47px;height:47px}.app-meta b{font-size:12px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.category-card{padding:11px;gap:9px}.category-icon{width:37px;height:37px}.detail-head{grid-template-columns:76px 1fr;gap:13px;padding:16px}.detail-logo{width:76px;height:76px;border-radius:17px}.detail-title h1{font-size:24px}.download-area{align-items:flex-start;flex-direction:column}.download-area .button{width:100%}.store-card{align-items:flex-start;flex-wrap:wrap}.store-card .button{width:100%}.feature-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery img{max-height:300px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ANXERO V3 — clean flat design: solid colors, no gradients or emoji decoration */
+:root{--bg:#080d16;--panel:#111a27;--panel2:#152235;--line:#29394d;--text:#f5f8fc;--muted:#a8b5c5;--blue:#2677ee;--cyan:#42c8ee;--shadow:0 14px 34px #0005}
+body{background:#080d16!important}
+.hero,.button-primary,.chip.active,.app-card,.app-fallback,.category-card,.category-icon,.detail-head,.download-area,.panel,.store-card,.note-card,.tutorial-panel,.tutorial-step,.nav-link.active,.clean-list li:before{background-image:none!important}
+.hero{background:#111f32!important;border-color:#29496d}
+.hero:after{display:none!important}
+.button-primary{background:#2878ed!important;box-shadow:none!important}
+.button-secondary{background:#172438!important;border-color:#34465d!important}
+.chip.active{background:#1b4d88!important;border-color:#347fd2!important}
+.app-card,.category-card,.panel{background:#111a27!important;border-color:#29394d!important}
+.app-fallback{background:#1d3e67!important}
+.category-icon{background:#193657!important;border-color:#315b85!important;color:#a9d5ff!important}
+.detail-head{background:#111f30!important;border-color:#30465f!important}
+.download-area{background:#10243a!important;border-color:#2e5278!important}
+.store-card{background:#122b2b!important;border-color:#35605b!important}
+.note-card{background:#28251b!important;border-color:#65552e!important}
+.tutorial-panel{background:#111f32!important;border-color:#304b6c!important}
+.tutorial-step{background:#152235!important;border-color:#2d4059!important}
+.nav-link.active{background:#183454!important}
+.clean-list li:before{background:#48b8ef!important}
+.stat{background:#101d2d!important;border-color:#30465f!important}
+.icon-btn,.searchbox,.fact,.feature,.problem{background:#111a27!important}
+.brand{color:#f3f7ff!important}.brand span{color:#55c7f0!important}
+.eyebrow{color:#65b9f0!important}
+.button:hover,.app-card:hover,.category-card:hover{filter:brightness(1.12);transform:translateY(-1px)}
+@media(max-width:600px){.app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style></head>
 <body>
 <header class="topbar"><div class="top-inner"><button class="icon-btn" id="menuButton" aria-label="Buka menu"></button><a class="brand" href="/">AN<span>X</span>ERO</a><a class="icon-btn" href="/#/jelajahi" id="searchButton" aria-label="Cari"></a><a class="icon-btn" href="https://ankraixmotionlink.vercel.app" target="_blank" rel="noopener" aria-label="Pusat unduhan"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg></a></div></header>
