@@ -188,4 +188,4 @@ if(!reduce)new MutationObserver(()=>{view.classList.remove('vin');void view.offs
 document.addEventListener('pointerdown',e=>{if(reduce)return;const t=e.target.closest('.button,.app-card,.category-card,.chip,.nav-link,.menu-link,.icon-btn');if(!t)return;t.classList.add('rip');const r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,el=document.createElement('span');el.className='ripple';el.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';t.appendChild(el);setTimeout(()=>el.remove(),650)},{passive:true});
 prep();counters();
 })();
-</script></body></html>
+</script><script src="/galeri.js"></script></body></html>
