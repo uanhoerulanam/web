@@ -158,7 +158,10 @@
       "id": "beautyplus",
       "slug": "Beautyplus",
       "nama": "beautyplus",
-      "kategori": "foto",
+      "kategori": "hd",
+      "kategoriTambahan": [
+        "foto"
+      ],
       "logo": "images/beautyplus-logo-5dlf.jpg",
       "versi": "7.50.0",
       "ukuran": "450.21",
@@ -167,8 +170,8 @@
         "armeabi-v7a"
       ],
       "rating": "4.7",
-      "tagline": "BeautyPlus camera membuat selfie kamu lebih indah dengan beragam pilihan filter.",
-      "deskripsi": "BeautyPlus-Editor Foto Selfie adalah aplikasi fotografi yang dikembangkan oleh PIXOCIAL TECHNOLOGY (SINGAPORE) PTE. LTD. Aplikasi ini dirancang untuk membantu pengguna membuat foto selfie menjadi lebih indah. Dengan ukuran 450.21 dan berada di versi 7.50.0, aplikasi ini siap digunakan untuk kebutuhan penyuntingan foto.",
+      "tagline": "HD-in foto dan video tanpa batas dengan hasil super HD dan jernih, plus kamera selfie dan beragam filter.",
+      "deskripsi": "BeautyPlus-Editor Foto Selfie adalah aplikasi fotografi yang dikembangkan oleh PIXOCIAL TECHNOLOGY (SINGAPORE) PTE. LTD. Selain membantu memperindah foto selfie dengan beragam pilihan filter, aplikasi ini bisa digunakan untuk meng-HD-kan foto dan video tanpa batas dengan hasil super HD dan jernih. Dengan ukuran 450.21 dan versi 7.50.0, aplikasi ini siap digunakan untuk kebutuhan penyuntingan serta peningkatan kualitas foto dan video.",
       "link": "https://sfl.gl/8v0m8w",
       "tombol": "Download APK",
       "playstore": "https://play.google.com/store/apps/details?id=com.commsource.beautyplus",
@@ -181,12 +184,21 @@
         "images/beautyplus-ss-d2jq.jpg"
       ],
       "kelebihan": [
+        "Bisa HD-in foto dan video tanpa batas",
+        "Hasil super HD dan jernih",
         "Membuat selfie lebih indah",
         "Menyediakan beragam pilihan filter",
         "Dikembangkan oleh PIXOCIAL TECHNOLOGY (SINGAPORE) PTE. LTD.",
         "Masuk dalam kategori fotografi di Play Store"
       ],
       "fitur": [
+        {
+          "judul": "HD Foto & Video Tanpa Batas",
+          "poin": [
+            "Meningkatkan kualitas foto dan video tanpa batas",
+            "Menghasilkan tampilan super HD dan jernih"
+          ]
+        },
         {
           "judul": "Kamera Selfie",
           "poin": [
@@ -201,13 +213,15 @@
         }
       ],
       "kegunaan": [
+        "Saat ingin meng-HD-kan foto dan video tanpa batas",
+        "Ketika menginginkan hasil foto dan video yang super HD dan jernih",
         "Saat ingin membuat foto selfie menjadi lebih indah",
         "Ketika ingin menggunakan berbagai pilihan filter pada foto",
         "Saat mengambil foto menggunakan kamera ponsel",
         "Ketika ingin menyunting foto selfie"
       ],
       "catatan": [
-        "Informasi fitur terbatas pada apa yang disediakan oleh pengembang di deskripsi."
+        "Bisa HD-in foto dan video tanpa batas dengan hasil super HD dan jernih (proses AI Ultra HD membutuhkan waktu lebih lama)."
       ],
       "pesanAdmin": "BISA HD IN VIDEO TAPI PROSES AI ULTRA HD LAMA BANGET",
       "diperbarui": "2026-12-21T09:00:18.818Z"
