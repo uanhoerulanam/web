@@ -27,25 +27,52 @@
     ],
     "masalah": [
       {
-        "judul": "Muncul peringatan keamanan Google Play Protect",
-        "gambar": "playprotect.jpg",
+        "judul": "Muncul peringatan Google Play Protect (instalasi diblokir)",
         "isi": [
-          "Google Play Protect membantu memeriksa aplikasi yang berpotensi berbahaya.",
-          "Jangan abaikan peringatan jika keamanan atau sumber APK belum dapat dipastikan.",
-          "Periksa nama pengembang dan unduh aplikasi dari sumber resmi jika memungkinkan."
+          "Ini hal yang wajar untuk aplikasi mod. Aplikasinya tidak berasal dari Play Store, jadi Google Play Protect menampilkan peringatan.",
+          "Di pop-up peringatan, tekan Detail lainnya (More details).",
+          "Scroll ke bawah sampai muncul tulisan Tetap instal (Install anyway), lalu tekan.",
+          "Jika diminta PIN, pola, atau sidik jari, masukkan lalu lanjutkan proses instal sampai selesai."
+        ],
+        "gambar": "playprotect.jpg"
+      },
+      {
+        "judul": "Tombol Tetap instal tidak muncul / Play Protect terus memblokir",
+        "isi": [
+          "Matikan Play Protect sementara. Buka Google Play Store.",
+          "Tekan foto profil di pojok kanan atas, lalu pilih Play Protect.",
+          "Tekan ikon roda gigi (Pengaturan) di pojok kanan atas.",
+          "Matikan Pindai aplikasi dengan Play Protect, lalu konfirmasi dengan Nonaktifkan.",
+          "Kembali ke file APK dan instal ulang.",
+          "Setelah aplikasi terpasang, aktifkan kembali Play Protect lewat langkah yang sama agar HP tetap terlindungi.",
+          "Jika muncul pesan Instal aplikasi tidak dikenal, tekan Pengaturan lalu aktifkan Izinkan dari sumber ini untuk browser atau file manager yang kamu pakai.",
+          "Di HP Xiaomi, Oppo, Vivo, atau Realme, kadang ada pemindai keamanan bawaan tambahan. Matikan juga di menu Keamanan HP jika instalasi masih diblokir."
         ]
       },
       {
         "judul": "Gagal mengurai paket / APK tidak bisa dibuka",
         "isi": [
-          "Hapus file APK yang gagal itu, lalu unduh ulang dari sumber resmi.",
-          "Pastikan file selesai diunduh dan tidak rusak.",
-          "Pastikan ruang penyimpanan HP cukup dan versi Android sesuai dengan aplikasinya."
+          "Hapus file APK yang gagal tadi.",
+          "Unduh ulang. Kegagalan ini sering terjadi karena unduhan terputus atau file rusak, dan biasanya berhasil di unduhan kedua.",
+          "Pastikan unduhan sampai 100% dan ukuran file sama dengan yang tertera di halaman aplikasi.",
+          "Gunakan koneksi internet yang stabil saat mengunduh.",
+          "Pastikan versi Android HP kamu sesuai dengan yang tertulis di halaman aplikasi.",
+          "Jika file berformat .xapk, .apks, atau .zip, jangan diinstal langsung. Ekstrak dulu atau pasang lewat aplikasi installer yang mendukung format tersebut."
         ],
         "tombol": {
           "label": "⬇ Download 1DM di Play Store",
           "url": "https://play.google.com/store/apps/details?id=idm.internet.download.manager"
         }
+      },
+      {
+        "judul": "Aplikasi tidak terinstal (App not installed)",
+        "isi": [
+          "Cek memori HP. Kosongkan ruang penyimpanan, sebaiknya minimal dua kali ukuran APK, lalu coba lagi.",
+          "Jika memori sudah cukup, cek jenis bit APK dan pastikan cocok dengan HP kamu. Versi arm64-v8a untuk HP 64-bit (hampir semua HP terbaru), armeabi-v7a untuk HP 32-bit, dan x86 untuk perangkat tertentu atau emulator.",
+          "Cara cek HP kamu 32-bit atau 64-bit: buka Pengaturan > Tentang ponsel, atau pakai aplikasi seperti CPU-Z atau DevCheck lalu lihat bagian arsitektur atau ABI.",
+          "Jika sebelumnya sudah ada versi aplikasi yang sama (misalnya versi Play Store), hapus dulu lalu instal versi mod. Tanda tangan aplikasinya berbeda sehingga tidak bisa ditimpa.",
+          "Restart HP, lalu coba instal lagi."
+        ]
       }
     ]
   },
