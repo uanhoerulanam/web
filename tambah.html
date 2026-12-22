@@ -18,6 +18,8 @@ h2{font-size:16px;margin-bottom:6px}
 label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px;color:#d8d9f4}
 input{width:100%;padding:13px;border-radius:11px;border:1px solid #ffffff30;background:#100d25;color:white;font:14px Arial;outline:none}
 input:focus{border-color:#7b8dff}
+textarea#pesan{width:100%;min-height:90px;resize:vertical;padding:13px;border-radius:11px;border:1px solid #ffffff30;background:#100d25;color:white;font:14px Arial;outline:none}
+textarea#pesan:focus{border-color:#7b8dff}
 input::placeholder{color:#85819f}
 small,.help{display:block;color:#aaa8c5;font-size:11.5px;line-height:1.5;margin-top:6px}
 button{width:100%;padding:14px;border:0;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;color:white;background:linear-gradient(100deg,#3478ff,#a83cff);margin-top:12px}
@@ -76,6 +78,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 <label>Kategori aplikasi (boleh lebih dari satu)</label>
 <div id="kategori" class="checks"></div>
 <small id="kategoriInfo"></small>
+
+<label>Pesan dari admin (boleh dikosongkan)</label>
+<textarea id="pesan" placeholder="Contoh: Pakai versi ini kalau versi lama error."></textarea>
+<small>Tampil di halaman aplikasi. Kalau kosong, bagian pesan tidak muncul.</small>
 
 <label>Kode admin</label>
 <input id="kode" type="password" autocomplete="off" placeholder="Kode admin">
@@ -262,7 +268,7 @@ function validasi() {
     let n = 2; while (D.apps.some(a => a.id === id + "-" + n && a.id !== baruId)) n++;
     id = id + "-" + n;
   }
-  return { id, nama, link, versi, ukuran, playstore, build, kategori: kategoriDipilih.slice() };
+  return { id, nama, link, versi, ukuran, playstore, build, kategori: kategoriDipilih.slice(), pesanAdmin: val("pesan") };
 }
 
 function susunAplikasi(f, waktu) {
@@ -278,6 +284,7 @@ function susunAplikasi(f, waktu) {
     diperbarui: waktu.iso
   };
   if (f.kategori.length > 1) a.kategoriTambahan = f.kategori.slice(1);
+  if (f.pesanAdmin) a.pesanAdmin = f.pesanAdmin;
   const o = {};
   ORD.forEach(k => { if (k in a) o[k] = a[k]; });
   return o;
@@ -319,7 +326,7 @@ function perintahGemini(id) {
     "1. Buka link Google Play Store pada field \"playstore\" aplikasi baru itu, lalu pahami fungsi dan kegunaan aplikasinya.",
     "2. Lengkapi aplikasi baru itu dalam bahasa Indonesia: tagline, deskripsi, unggulan (fitur unggulan), fitur (fitur dan kegunaan), kelebihan, kegunaan, tips, dan catatan. Pakai nama field dan format persis seperti aplikasi lama di file ini.",
     "3. Tulis hanya fitur yang benar-benar tersedia dan terbukti dari sumber aplikasi (halaman Play Store). Jangan mengarang. Kalau tidak ada buktinya, jangan ditulis.",
-    "4. Jangan ubah field yang sudah terisi pada aplikasi baru: id, slug, nama, kategori, kategoriTambahan, logo, versi, ukuran, build, link, tombol, playstore, gambarJudul, gambar, diperbarui.",
+    "4. Jangan ubah field yang sudah terisi pada aplikasi baru: id, slug, nama, kategori, kategoriTambahan, logo, versi, ukuran, build, link, tombol, playstore, gambarJudul, gambar, diperbarui, pesanAdmin. Kalau aplikasi baru tidak punya pesanAdmin, jangan menambahkannya.",
     "5. Jangan mengubah, menghapus, atau mengurutkan ulang aplikasi lama. Semua data lama harus tetap ada apa adanya.",
     "6. Balas dengan kode apps.json LENGKAP (semua aplikasi lama + aplikasi baru yang sudah dilengkapi) dalam satu blok kode JSON yang valid. Jangan hanya potongan data satu aplikasi.",
     "",
@@ -448,7 +455,7 @@ async function uploadBelum(namaApp) {
 
 /* ===== Kosongkan ===== */
 function kosongkanForm() {
-  ["nama","link","versi","ukuran","playstore"].forEach(id => $(id).value = "");
+  ["nama","link","versi","ukuran","playstore","pesan"].forEach(id => $(id).value = "");
   document.querySelectorAll(".build, .kat").forEach(x => { x.checked = false; });
   kategoriDipilih = []; infoKategori();
   antrean.forEach(f => URL.revokeObjectURL(f.url)); antrean = []; gambarKecil();
