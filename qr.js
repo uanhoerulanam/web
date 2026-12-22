@@ -224,7 +224,14 @@
   window.__anxeroQR = 1;
 
   var css =
-    ".qr-open{margin-top:14px}" +
+    ".qr-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}" +
+    ".qr-badge{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 15px 0 8px;border-radius:12px;border:1px solid #1f5c4d;background:#0f2a26;color:#8ff0cf;font-size:13px;font-weight:800;animation:qrIn .5s .25s cubic-bezier(.2,.8,.2,1) backwards}" +
+    ".qr-tick{position:relative;width:26px;height:26px;border-radius:50%;background:#31d6a2;display:grid;place-items:center;flex:none;animation:qrRing 2.4s 1s infinite}" +
+    ".qr-tick svg{width:16px;height:16px;fill:none;stroke:#06251d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}" +
+    ".qr-tick path{stroke-dasharray:24;stroke-dashoffset:0;animation:qrDraw .55s .6s ease-out backwards}" +
+    "@keyframes qrIn{from{opacity:0;transform:translateX(-10px) scale(.9)}to{opacity:1;transform:none}}" +
+    "@keyframes qrDraw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}" +
+    "@keyframes qrRing{0%{box-shadow:0 0 0 0 #31d6a290}70%,100%{box-shadow:0 0 0 9px #31d6a200}}" +
     ".qr-open svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}" +
     ".qr-box{width:min(100%,420px)}" +
     ".qr-title{font-size:17px;font-weight:800;padding:4px 44px 14px 4px}" +
@@ -366,15 +373,45 @@
     requestAnimationFrame(function () { m.classList.add("show"); });
   }
 
-  /* tombol dipasang di setiap halaman aplikasi (di dalam kartu judul, tidak mengubah tata letak lain) */
+  /* tombol + badge dipasang di setiap halaman aplikasi (di dalam kartu judul, tidak mengubah tata letak lain) */
+  var DEFAULT_BADGE = "Premium Terbuka";
+  var dataP = null;
+  function loadData() {
+    if (!dataP) dataP = fetch("/apps.json?v=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return dataP;
+  }
+  /* teks badge: bisa diubah per aplikasi lewat apps.json -> "badge": "Pro Terbuka"; "badge": false untuk menyembunyikan */
+  function badgeText(data) {
+    if (!data || !Array.isArray(data.apps)) return DEFAULT_BADGE;
+    var path = decodeURIComponent(location.pathname).replace(/^\/|\/$/g, "").toLowerCase();
+    var a = data.apps.filter(function (x) {
+      return String(x.slug || x.id).toLowerCase() === path || String(x.id).toLowerCase() === path;
+    })[0];
+    if (!a) return DEFAULT_BADGE;
+    if (a.badge === false || a.badge === "") return "";
+    return typeof a.badge === "string" && a.badge.trim() ? a.badge.trim() : DEFAULT_BADGE;
+  }
   function mount() {
     var box = document.querySelector(".detail-head .detail-title");
-    if (!box || box.querySelector(".qr-open")) return;
+    if (!box || box.querySelector(".qr-row")) return;
+    var row = document.createElement("div");
+    row.className = "qr-row";
     var b = document.createElement("button");
     b.type = "button";
     b.className = "button button-secondary qr-open";
     b.innerHTML = ICON_QR + " Bagikan Aplikasi (QR)";
-    box.appendChild(b);
+    row.appendChild(b);
+    box.appendChild(row);
+    loadData().then(function (data) {
+      if (!row.isConnected || row.querySelector(".qr-badge")) return;
+      var t = badgeText(data);
+      if (!t) return;
+      var el = document.createElement("span");
+      el.className = "qr-badge";
+      el.innerHTML = '<span class="qr-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>' + esc(t) + "</span>";
+      row.appendChild(el);
+    });
   }
   var view = document.getElementById("view");
   if (view) new MutationObserver(mount).observe(view, { childList: true, subtree: true });
