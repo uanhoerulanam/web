@@ -115,12 +115,7 @@ body{background:#080d16!important}
 .topbar .brand{flex:none}.musik-btn{white-space:nowrap;flex:none;margin:0 auto;height:42px;padding:0 16px;border-radius:13px;border:1px solid var(--line);background:#111d30;color:#eaf3ff;font-weight:800;font-size:13px}
 .mp{position:fixed;z-index:50;left:10px;right:10px;top:72px;max-width:430px;margin:auto;max-height:calc(100vh - 180px);display:flex;flex-direction:column;gap:9px;padding:12px;border-radius:20px;background:#0e1929f7;border:1px solid #30465f;box-shadow:0 14px 40px #000a}
 .mp[hidden]{display:none}.mp-row{display:flex;gap:7px}.mp-row>*{flex:1}.mp button,.mp input{border-radius:11px;border:1px solid #34465d;background:#14233a;color:#eaf4ff;padding:9px;font-size:13px;min-width:0}
-.mp-video{aspect-ratio:16/9;min-height:200px;flex:none;border-radius:12px;overflow:hidden;background:#000}.mp-video iframe{width:100%;height:100%;border:0;display:block}
-.mp-list{overflow:auto;min-height:0}.mp .mp-item{display:flex;gap:9px;align-items:center;width:100%;text-align:left;margin-bottom:6px}.mp-item img{width:52px;height:39px;object-fit:cover;border-radius:6px}.mp-item small{display:block;color:#9fb1c8}.mp .mp-item.on{border-color:#4bbbe9}
-.mp.mini{left:auto;right:8px;top:auto;bottom:92px;width:200px;padding:0;gap:0;border:0;background:none;box-shadow:0 8px 24px #000a}.mp.mini>:not(.mp-video){display:none}.mp.mini .mp-video{width:200px;height:200px}
-@media(max-width:480px){.top-inner{gap:6px;padding:0 10px}.topbar .icon-btn{width:34px;height:34px}.topbar .brand{font-size:15px;letter-spacing:.08em}.musik-bar.aktif .musik-btn{width:28px;height:34px}}
-@media(max-width:340px){.top-inner{gap:3px;padding:0 6px}.topbar .icon-btn{width:30px}.topbar .brand{font-size:13px;letter-spacing:.04em}.musik-bar.aktif .musik-btn{width:25px}}
-.musik-bar{margin:0 auto;display:flex;gap:3px;flex:none}.musik-bar .musik-btn{margin:0}.musik-bar.aktif .musik-btn{width:30px;padding:0;font-size:12px}.musik-bar:not(.aktif) [data-t]:not([data-t=buka]){display:none}
+.mp-list{overflow:auto;min-height:0}.mp .mp-item{display:block;width:100%;text-align:left;margin-bottom:6px}.mp-item small{display:block;color:#9fb1c8}.mp .mp-item.on{border-color:#4bbbe9}
 </style>
 </head>
 <body>
@@ -275,47 +270,30 @@ pas();
 })();
 </script>
 <script>
-/* ===== Pemutar musik (YouTube) ===== */
+/* ===== Pemutar MP3 (daftar lagu di musik.json) ===== */
 (function(){
-const brand=document.querySelector('.topbar .brand');
 const bar=document.createElement('div');bar.className='musik-bar';
-bar.innerHTML='<button type="button" class="musik-btn" data-t="prev" aria-label="Lagu sebelumnya">⏮</button><button type="button" class="musik-btn" data-t="play" aria-label="Putar atau jeda">⏯</button><button type="button" class="musik-btn" data-t="next" aria-label="Lagu berikutnya">⏭</button><button type="button" class="musik-btn" data-t="buka" aria-label="Cari lagu">♫ Musik</button>';
-brand.after(bar);const tombol=bar.lastChild;
+bar.innerHTML='<button type="button" class="musik-btn" data-t="prev" aria-label="Lagu sebelumnya">⏮</button><button type="button" class="musik-btn" data-t="play" aria-label="Putar atau jeda">▶</button><button type="button" class="musik-btn" data-t="next" aria-label="Lagu berikutnya">⏭</button><button type="button" class="musik-btn" data-t="buka" aria-label="Daftar lagu">♫ Musik</button>';
+document.querySelector('.topbar .brand').after(bar);
+const tombol=bar.lastChild,play=bar.querySelector('[data-t=play]');
 const m=document.createElement('div');m.className='mp';m.hidden=true;
-m.innerHTML='<form class="mp-row mp-cari"><input type="search" placeholder="Cari lagu, contoh: Hindia" style="flex:3"><button>Cari</button></form><div class="mp-video" hidden><div id="ytmp"></div></div><div class="mp-row"><button type="button" data-m="prev">⏮</button><button type="button" data-m="play">⏯</button><button type="button" data-m="next">⏭</button><button type="button" data-m="mini">Kecilkan</button><button type="button" data-m="tutup">Tutup</button></div><div class="mp-info" style="font-size:12px;color:#a9bdd5">Cari lagu, lalu ketuk untuk memutar.</div><div class="mp-list"></div>';
+m.innerHTML='<div class="mp-row"><input type="search" placeholder="Cari lagu" style="flex:3"><button type="button">Tutup</button></div><div class="mp-info" style="font-size:12px;color:#a9bdd5">Memuat daftar lagu...</div><div class="mp-list"></div>';
 document.body.appendChild(m);
-const $m=s=>m.querySelector(s),list=$m('.mp-list'),info=$m('.mp-info');
-let lagu=[],i=-1,pl=null,siap=false,api=null;
-function muatApi(){return api||(api=new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{api=null;no()};document.head.appendChild(sc)}))}
-async function putar(n){
-if(!lagu.length)return;i=(n+lagu.length)%lagu.length;
-list.querySelectorAll('.mp-item').forEach((b,k)=>b.classList.toggle('on',k===i));
-$m('.mp-video').hidden=false;bar.classList.add('aktif');tombol.textContent='♫';kecil(true);
-try{await muatApi()}catch(e){info.textContent='Pemutar YouTube gagal dimuat.';return}
-if(!pl)pl=new YT.Player('ytmp',{videoId:lagu[i].id,playerVars:{autoplay:1,playsinline:1},events:{onReady:e=>{siap=true;e.target.loadVideoById(lagu[i].id)},onStateChange:e=>{if(e.data===0)putar(i+1)},onError:()=>{info.textContent='Lagu ini tidak bisa diputar, pilih yang lain.'}}});
-else if(siap)pl.loadVideoById(lagu[i].id);
-}
-const teks=t=>{const a=document.createElement('textarea');a.innerHTML=t;return a.value};
-$m('form').addEventListener('submit',async e=>{
-e.preventDefault();const q=$m('input').value.trim();if(!q)return;info.textContent='Mencari...';
-try{const r=await fetch('/api/music?q='+encodeURIComponent(q.toLowerCase()));const d=await r.json();
-if(!r.ok)throw Error(d.error);
-lagu=d.items;i=-1;list.textContent='';
-lagu.forEach((l,k)=>{const b=document.createElement('button');b.type='button';b.className='mp-item';
-const g=document.createElement('img');g.src=l.gambar;g.alt='';
-const t=document.createElement('span'),a=document.createElement('small');t.textContent=teks(l.judul);a.textContent=teks(l.artis);t.appendChild(a);
-b.append(g,t);b.onclick=()=>putar(k);list.appendChild(b)});
-info.textContent=lagu.length?'Ketuk lagu untuk memutar.':'Lagu tidak ditemukan.';
-}catch(err){info.textContent=err.message||'Pencarian gagal.'}});
-const jeda=()=>{if(siap)pl.pauseVideo()};
-const main=()=>{if(siap){pl.getPlayerState()===1?jeda():pl.playVideo()}else putar(0)};
-function kecil(k){m.classList.toggle('mini',k)}
+const cari=m.querySelector('input'),info=m.querySelector('.mp-info'),list=m.querySelector('.mp-list');
+const audio=new Audio();let lagu=[],i=-1;
+function gambar(){list.textContent='';const q=cari.value.toLowerCase().trim();
+lagu.forEach((l,k)=>{if(q&&!(l.judul+' '+(l.artis||'')).toLowerCase().includes(q))return;
+const b=document.createElement('button');b.type='button';b.className='mp-item'+(k===i?' on':'');b.textContent=l.judul;
+const a=document.createElement('small');a.textContent=l.artis||'';b.appendChild(a);b.onclick=()=>{putar(k);m.hidden=true};list.appendChild(b)});
+info.textContent=list.children.length?'Ketuk lagu untuk memutar.':'Lagu tidak ditemukan.'}
+function putar(n){if(!lagu.length)return;i=(n+lagu.length)%lagu.length;audio.src='/'+encodeURI(lagu[i].file);
+audio.play().catch(()=>{});bar.classList.add('aktif');tombol.textContent='♫';gambar()}
+audio.onplay=()=>play.textContent='❚❚';audio.onpause=()=>play.textContent='▶';audio.onended=()=>putar(i+1);
+audio.onerror=()=>{m.hidden=false;info.textContent='File lagu tidak ditemukan: '+(lagu[i]?.file||'')};
+fetch('/musik.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{lagu=d;gambar()}).catch(()=>info.textContent='Daftar lagu gagal dimuat.');
+cari.oninput=gambar;m.querySelector('.mp-row button').onclick=()=>m.hidden=true;
 bar.addEventListener('click',e=>{const t=e.target.dataset.t;
-if(t==='prev')putar(i-1);else if(t==='next')putar(i+1);else if(t==='play')main();
-else if(t==='buka'){muatApi().catch(()=>{});if(m.hidden){m.hidden=false;kecil(false)}else if(m.classList.contains('mini'))kecil(false);else if(i>=0)kecil(true);else m.hidden=true}});
-m.addEventListener('click',e=>{const a=e.target.closest('[data-m]')?.dataset.m;
-if(a==='prev')putar(i-1);else if(a==='next')putar(i+1);else if(a==='play')main();else if(a==='mini')kecil(true);
-else if(a==='tutup'){jeda();m.hidden=true;bar.classList.remove('aktif');tombol.textContent='♫ Musik'}});
+if(t==='prev')putar(i-1);else if(t==='next')putar(i+1);else if(t==='play'){if(i<0)putar(0);else audio.paused?audio.play():audio.pause()}else if(t==='buka')m.hidden=!m.hidden});
 })();
 </script>
 </body></html>
