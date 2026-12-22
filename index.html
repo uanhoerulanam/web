@@ -116,6 +116,9 @@ body{background:#080d16!important}
 .mp{position:fixed;z-index:50;left:10px;right:10px;top:72px;max-width:430px;margin:auto;max-height:calc(100vh - 180px);display:flex;flex-direction:column;gap:9px;padding:12px;border-radius:20px;background:#0e1929f7;border:1px solid #30465f;box-shadow:0 14px 40px #000a}
 .mp[hidden]{display:none}.mp-row{display:flex;gap:7px}.mp-row>*{flex:1}.mp button,.mp input{border-radius:11px;border:1px solid #34465d;background:#14233a;color:#eaf4ff;padding:9px;font-size:13px;min-width:0}
 .mp-list{overflow:auto;min-height:0}.mp .mp-item{display:block;width:100%;text-align:left;margin-bottom:6px}.mp-item small{display:block;color:#9fb1c8}.mp .mp-item.on{border-color:#4bbbe9}
+.musik-bar{margin:0 auto;display:flex;align-items:center;gap:3px;flex:none}.musik-bar .musik-btn{margin:0}.musik-bar.aktif .musik-btn{width:30px;padding:0;font-size:12px}.musik-bar:not(.aktif) [data-t]:not([data-t=buka]){display:none}
+@media(max-width:480px){.top-inner{gap:6px;padding:0 10px}.topbar .icon-btn{width:34px;height:34px}.topbar .brand{font-size:15px;letter-spacing:.08em}.musik-bar .musik-btn{height:34px}.musik-bar.aktif .musik-btn{width:28px}}
+@media(max-width:340px){.top-inner{gap:3px;padding:0 6px}.topbar .icon-btn{width:30px}.topbar .brand{font-size:13px;letter-spacing:.04em}.musik-bar.aktif .musik-btn{width:25px}}
 </style>
 </head>
 <body>
