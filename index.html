@@ -270,30 +270,37 @@ pas();
 })();
 </script>
 <script>
-/* ===== Pemutar MP3 (daftar lagu di musik.json) ===== */
+/* ===== Pemutar lagu: cari lewat iTunes, cuplikan 30 detik ===== */
 (function(){
 const bar=document.createElement('div');bar.className='musik-bar';
-bar.innerHTML='<button type="button" class="musik-btn" data-t="prev" aria-label="Lagu sebelumnya">⏮</button><button type="button" class="musik-btn" data-t="play" aria-label="Putar atau jeda">▶</button><button type="button" class="musik-btn" data-t="next" aria-label="Lagu berikutnya">⏭</button><button type="button" class="musik-btn" data-t="buka" aria-label="Daftar lagu">♫ Musik</button>';
+bar.innerHTML='<button type="button" class="musik-btn" data-t="prev" aria-label="Lagu sebelumnya">⏮</button><button type="button" class="musik-btn" data-t="play" aria-label="Putar atau jeda">▶</button><button type="button" class="musik-btn" data-t="next" aria-label="Lagu berikutnya">⏭</button><button type="button" class="musik-btn" data-t="buka" aria-label="Cari lagu">♫ Musik</button>';
 document.querySelector('.topbar .brand').after(bar);
 const tombol=bar.lastChild,play=bar.querySelector('[data-t=play]');
 const m=document.createElement('div');m.className='mp';m.hidden=true;
-m.innerHTML='<div class="mp-row"><input type="search" placeholder="Cari lagu" style="flex:3"><button type="button">Tutup</button></div><div class="mp-info" style="font-size:12px;color:#a9bdd5">Memuat daftar lagu...</div><div class="mp-list"></div>';
+m.innerHTML='<form class="mp-row"><input type="search" placeholder="Cari lagu, contoh: Hindia" style="flex:3"><button>Cari</button><button type="button" data-tutup>Tutup</button></form><div class="mp-info" style="font-size:12px;color:#a9bdd5">Cari lagu, lalu ketuk untuk memutar cuplikannya (30 detik).</div><a class="mp-full" target="_blank" rel="noopener" style="font-size:12px;color:#8ec8ff" hidden>Dengar penuh di Apple Music ↗</a><div class="mp-list"></div>';
 document.body.appendChild(m);
-const cari=m.querySelector('input'),info=m.querySelector('.mp-info'),list=m.querySelector('.mp-list');
-const audio=new Audio();let lagu=[],i=-1;
-function gambar(){list.textContent='';const q=cari.value.toLowerCase().trim();
-lagu.forEach((l,k)=>{if(q&&!(l.judul+' '+(l.artis||'')).toLowerCase().includes(q))return;
-const b=document.createElement('button');b.type='button';b.className='mp-item'+(k===i?' on':'');b.textContent=l.judul;
-const a=document.createElement('small');a.textContent=l.artis||'';b.appendChild(a);b.onclick=()=>{putar(k);m.hidden=true};list.appendChild(b)});
-info.textContent=list.children.length?'Ketuk lagu untuk memutar.':'Lagu tidak ditemukan.'}
-function putar(n){if(!lagu.length)return;i=(n+lagu.length)%lagu.length;audio.src='/'+encodeURI(lagu[i].file);
-audio.play().catch(()=>{});bar.classList.add('aktif');tombol.textContent='♫';gambar()}
+const info=m.querySelector('.mp-info'),list=m.querySelector('.mp-list'),full=m.querySelector('.mp-full');
+const audio=new Audio();let lagu=[],i=-1,nomor=0;
+function putar(n){if(!lagu.length)return;i=(n+lagu.length)%lagu.length;const l=lagu[i];
+audio.src=l.previewUrl;audio.play().catch(()=>{});bar.classList.add('aktif');tombol.textContent='♫';
+full.href=l.trackViewUrl;full.hidden=false;
+list.querySelectorAll('.mp-item').forEach((b,k)=>b.classList.toggle('on',k===i))}
+function tampil(d){lagu=(d.results||[]).filter(x=>x.previewUrl);i=-1;list.textContent='';
+lagu.forEach((l,k)=>{const b=document.createElement('button');b.type='button';b.className='mp-item';b.textContent=l.trackName;
+const a=document.createElement('small');a.textContent=l.artistName;b.appendChild(a);b.onclick=()=>{putar(k);m.hidden=true};list.appendChild(b)});
+info.textContent=lagu.length?'Ketuk lagu untuk memutar cuplikan 30 detik.':'Lagu tidak ditemukan.'}
+m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();
+const q=m.querySelector('input').value.trim();if(!q)return;info.textContent='Mencari...';
+const cb='itunes'+(++nomor),sc=document.createElement('script');
+const beres=()=>{sc.remove();window[cb]=()=>{}};
+window[cb]=d=>{beres();if(cb==='itunes'+nomor)tampil(d)};
+sc.onerror=()=>{beres();info.textContent='Pencarian gagal, coba lagi.'};
+sc.src='https://itunes.apple.com/search?media=music&entity=song&country=id&limit=25&term='+encodeURIComponent(q)+'&callback='+cb;
+document.body.appendChild(sc)});
 audio.onplay=()=>play.textContent='❚❚';audio.onpause=()=>play.textContent='▶';audio.onended=()=>putar(i+1);
-audio.onerror=()=>{m.hidden=false;info.textContent='File lagu tidak ditemukan: '+(lagu[i]?.file||'')};
-fetch('/musik.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{lagu=d;gambar()}).catch(()=>info.textContent='Daftar lagu gagal dimuat.');
-cari.oninput=gambar;m.querySelector('.mp-row button').onclick=()=>m.hidden=true;
+m.querySelector('[data-tutup]').onclick=()=>m.hidden=true;
 bar.addEventListener('click',e=>{const t=e.target.dataset.t;
-if(t==='prev')putar(i-1);else if(t==='next')putar(i+1);else if(t==='play'){if(i<0)putar(0);else audio.paused?audio.play():audio.pause()}else if(t==='buka')m.hidden=!m.hidden});
+if(t==='prev')putar(i-1);else if(t==='next')putar(i+1);else if(t==='play'){if(i<0){if(lagu.length)putar(0);else m.hidden=false}else audio.paused?audio.play():audio.pause()}else if(t==='buka')m.hidden=!m.hidden});
 })();
 </script>
 </body></html>
