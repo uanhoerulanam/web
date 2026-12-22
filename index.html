@@ -134,7 +134,7 @@ function section(kicker,title,body){if(!body)return '';return `<section class="c
 function tglWIB(iso){const d=new Date(iso);if(isNaN(d))return '';const p=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d);const g=t=>(p.find(x=>x.type===t)||{}).value||'';return g('day')+' '+g('month')+' '+g('year')+' · '+g('hour')+'.'+g('minute')+' WIB'}
 function renderDetail(a){let name=a.nama||'Aplikasi';let logo=a.logo||a.icon||a.gambarLogo;let logoHtml=logo?`<img class="detail-logo" src="${safe(asset(logo))}" alt="Logo ${safe(name)}" onerror="this.onerror=null;this.outerHTML='<div class=&quot;detail-logo app-fallback&quot;>${safe(name.charAt(0).toUpperCase())}</div>'">`:`<div class="detail-logo app-fallback">${safe(name.charAt(0).toUpperCase())}</div>`;let facts=[['Versi',a.versi],['Ukuran',a.ukuran?String(a.ukuran).toLowerCase().includes('mb')?a.ukuran:a.ukuran+' MB':''],['Android',a.android],['Build',Array.isArray(a.build)?a.build.join(', '):a.build],['Rating',a.rating?String(a.rating).replace('.',',')+' ★':'']].filter(x=>x[1]);let out=`<div class="breadcrumb"><a href="/">Home</a> › <a href="/#/jelajahi">Jelajahi</a> › <b>${safe(name)}</b></div><section class="detail-head">${logoHtml}<div class="detail-title"><span class="category-label">${safe(catName(a.kategori))}</span><h1>${safe(name)}</h1><p>${safe(a.tagline||'Informasi aplikasi dan fitur')}</p><div class="facts">${facts.map(x=>`<div class="fact"><b>${safe(x[1])}</b><span>${x[0]}</span></div>`).join('')}</div>${a.diperbarui&&tglWIB(a.diperbarui)?`<div class="updated"><i></i>Diperbarui ${safe(tglWIB(a.diperbarui))}</div>`:''}</div></section>`;
 // Tombol APK dibuat sendiri, terpisah dari Google Play.
-if(a.link||DATA.link?.download)out+=`<section class="download-area"><a class="button button-primary" href="${safe(a.link||DATA.link.download)}" target="_blank" rel="noopener">${icon('download')} ${safe(a.tombol||'Download APK')}</a></section>`;
+if(a.link||DATA.link?.download)out+=`<section class="download-area"><a class="button button-primary" href="${safe(a.link||DATA.link.download)}" target="_blank" rel="noopener" data-gate>${icon('download')} ${safe(a.tombol||'Download APK')}</a></section>`;
 let tut=DATA.tutorial||{};let tutUrl=tut.video?.[0]?.url||TUTORIAL_FALLBACK;out+=`<section class="content-section"><div class="eyebrow">Panduan pengguna</div><h2>Tutorial download</h2><div class="tutorial-panel"><p>${safe(tut.pembuka||'Buka halaman tutorial untuk melihat panduan download aplikasi.')}</p><a class="button button-primary" href="${safe(tutUrl)}" target="_blank" rel="noopener">${icon('play')} ${safe(cleanLabel(tut.video?.[0]?.label)||'Buka Tutorial Download')}</a></div></section>`;
 if(a.pesanAdmin)out+=`<section class="content-section"><div class="eyebrow">Dari admin</div><h2>Pesan dari admin</h2><div class="panel admin-panel"><p>${safe(a.pesanAdmin)}</p></div></section>`;
 if(a.deskripsi)out+=section('Tentang aplikasi','Deskripsi',`<p>${safe(a.deskripsi)}</p>`);
@@ -153,6 +153,28 @@ function closeDrawer(){$('#drawer').classList.remove('open');$('#drawer').setAtt
 function route(){let path=decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');let hash=location.hash||'#/';document.querySelectorAll('[data-nav]').forEach(n=>n.classList.remove('active'));let nav='home';if(!path||path==='index.html'){if(hash.startsWith('#/kategori')){renderCategories();nav='kategori'}else if(hash.startsWith('#/tutorial')){renderTutorial();nav='tutorial'}else if(hash.startsWith('#/jelajahi')){renderExplore(hash.split('/')[2]||'semua');nav='jelajahi'}else renderHome()}else{let a=apps().find(x=>String(x.slug||x.id).toLowerCase()===path.toLowerCase()||String(x.id).toLowerCase()===path.toLowerCase());if(a){renderDetail(a);nav='jelajahi'}else notFound()}let active=document.querySelector(`[data-nav="${nav}"]`);if(active)active.classList.add('active');window.scrollTo(0,0);closeDrawer()}
 document.addEventListener('click',e=>{let a=e.target.closest('a[href]');if(!a||a.target==='_blank'||e.defaultPrevented)return;let u=new URL(a.href,location.href);if(u.origin!==location.origin)return;if(!(/^\/(?:index\.html)?$/.test(u.pathname)||/^\/[A-Za-z0-9_-]+\/?$/.test(u.pathname)))return;e.preventDefault();history.pushState(null,'',u.pathname+u.search+u.hash);route()});window.addEventListener('popstate',route);window.addEventListener('hashchange',route);$('#menuButton').addEventListener('click',openDrawer);$('#closeMenu').addEventListener('click',closeDrawer);$('#backdrop').addEventListener('click',closeDrawer);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 async function start(){try{let r=await fetch('/apps.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('apps.json tidak dapat dimuat ('+r.status+').');DATA=await r.json();if(!Array.isArray(DATA.apps)||!Array.isArray(DATA.kategori))throw Error('Format apps.json tidak sesuai.');let l=DATA.link||{};[['waLink',l.wa],['tgLink',l.tg],['ytLink',l.youtube],['ttLink',l.tiktok]].forEach(([id,url])=>{let el=document.getElementById(id);if(url)el.href=url;else el.hidden=true});route()}catch(e){$('#view').innerHTML=`<div class="error"><b>Katalog belum bisa dimuat</b><br>${safe(e.message)}<br>Pastikan apps.json berada di folder utama bersama index.html.</div>`}}start();
+
+/* ===== Wajib buka saluran sebelum download ===== */
+(function(){
+const KEY='anxero_gabung';let sudah=false;
+try{sudah=localStorage.getItem(KEY)==='1'}catch(e){}
+function buka(url){
+const wa=DATA.link?.wa;
+const m=document.createElement('div');m.className='modal';
+m.innerHTML=`<div class="modal-box" role="dialog" aria-modal="true" aria-label="Gabung saluran"><h3 style="margin:4px 48px 10px 4px">Gabung saluran dulu</h3><p style="margin:0 4px 6px;font-size:13px">1. Tekan Gabung Saluran, lalu ikuti saluran WhatsApp kami.<br>2. Kembali ke halaman ini, tombol download akan terbuka.</p><button type="button" class="modal-close" aria-label="Tutup" style="top:12px;right:12px">${icon('close')}</button><div class="modal-actions"><a class="button button-primary" data-join href="${safe(wa)}" target="_blank" rel="noopener">Gabung Saluran</a><button type="button" class="button button-secondary" data-go disabled style="opacity:.45">${icon('download')} Download APK</button></div></div>`;
+const go=m.querySelector('[data-go]');let diklik=false,pergi=false;
+const siap=()=>{sudah=true;try{localStorage.setItem(KEY,'1')}catch(e){}go.disabled=false;go.style.opacity=1};
+const cek=()=>{if(!diklik)return;if(document.hidden)pergi=true;else if(pergi)siap()};
+const tutup=()=>{document.removeEventListener('visibilitychange',cek);m.remove()};
+m.addEventListener('click',e=>{
+if(e.target.closest('[data-join]'))diklik=true;
+else if(e.target.closest('[data-go]')){window.open(url,'_blank','noopener');tutup()}
+else if(e.target===m||e.target.closest('.modal-close'))tutup()});
+document.addEventListener('visibilitychange',cek);
+document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('show'));
+}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-gate]');if(!a||sudah||!DATA.link?.wa)return;e.preventDefault();buka(a.href)});
+})();
 
 /* ===== Popup Channel (gambar + tautan) ===== */
 function openChannel(){
