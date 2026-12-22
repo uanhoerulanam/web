@@ -155,6 +155,86 @@
   ],
   "apps": [
     {
+      "id": "efiko",
+      "slug": "EFIKO",
+      "nama": "EFIKO",
+      "kategori": "editor",
+      "kategoriTambahan": [
+        "foto"
+      ],
+      "logo": "images/efiko-logo-rtkn.jpg",
+      "versi": "9.9.9",
+      "ukuran": "46.07",
+      "build": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "tagline": "Aplikasi editor foto dan video dengan koleksi filter estetis, nuansa retro, dan beragam efek visual.",
+      "deskripsi": "EFIKO adalah aplikasi editor foto dan video untuk Android yang berfokus pada filter estetis, nuansa film retro/vintage, dan efek visual artistik. Pengguna dapat menerapkan efek seperti kilau (sparkle/glitter), grain/debu film, light leak, hingga gaya glitch atau VHS pada foto maupun klip video untuk menghasilkan tampilan konten yang lebih menarik.",
+      "link": "https://sfl.gl/0m47TjkL",
+      "tombol": "Download APK",
+      "playstore": "https://play.google.com/store/apps/details?id=com.changpeng.instafilter",
+      "gambarJudul": "Tampilan Aplikasi",
+      "gambar": [
+        "images/efiko-ss-q287.jpg",
+        "images/efiko-ss-6pfk.jpg",
+        "images/efiko-ss-7oud.jpg"
+      ],
+      "unggulan": [
+        "Mendukung pengeditan untuk foto dan video",
+        "Pilihan filter estetis dan nuansa film retro/vintage",
+        "Beragam efek visual seperti kilau (sparkle/glitter), grain/debu, light leak, glitch, dan VHS",
+        "Praktis untuk membuat konten visual bergaya artistik"
+      ],
+      "kelebihan": [
+        "Dapat mengedit foto dan video dalam satu aplikasi",
+        "Berfokus pada gaya visual estetis, retro, dan film klasik",
+        "Ukuran APK cukup ringkas (46.07 MB)",
+        "Mendukung arsitektur arm64-v8a dan armeabi-v7a"
+      ],
+      "fitur": [
+        {
+          "judul": "Filter Estetis & Film Retro",
+          "poin": [
+            "Beragam filter bernuansa retro, vintage, dan warna estetis",
+            "Dapat diterapkan pada foto maupun video"
+          ]
+        },
+        {
+          "judul": "Efek Visual",
+          "poin": [
+            "Efek kilau (sparkle/glitter) untuk menonjolkan bagian bercahaya",
+            "Efek grain/debu film dan pantulan cahaya (light leak)",
+            "Efek bernuansa klasik seperti VHS dan glitch"
+          ]
+        },
+        {
+          "judul": "Pengeditan Foto & Video",
+          "poin": [
+            "Menerapkan filter dan efek visual langsung pada foto maupun klip video",
+            "Menyimpan hasil edit ke perangkat untuk kebutuhan konten"
+          ]
+        }
+      ],
+      "kegunaan": [
+        "Memberi nuansa estetis dan film retro pada foto",
+        "Menambahkan efek kilau, glitch, atau VHS pada klip video",
+        "Mengolah konten foto dan video agar siap diunggah ke media sosial",
+        "Menyunting foto dan video pendek secara praktis di perangkat Android"
+      ],
+      "tips": [
+        "Gunakan efek kilau (sparkle) secukupnya pada foto atau video yang memiliki titik cahaya agar hasilnya tetap rapi",
+        "Padukan filter retro dengan efek grain tipis untuk kesan foto film klasik",
+        "Sesuaikan pencahayaan dasar terlebih dahulu sebelum menerapkan filter agar warna terlihat lebih seimbang",
+        "Pastikan ruang penyimpanan mencukupi saat menyimpan hasil edit video"
+      ],
+      "catatan": [
+        "Ketersediaan sebagian filter, efek, atau fitur dapat berbeda antarversi dan perangkat.",
+        "Waktu proses penyimpanan video bergantung pada durasi klip, resolusi, dan spesifikasi perangkat."
+      ],
+      "diperbarui": "2026-12-22T18:12:33+07:00"
+    },
+    {
       "id": "az-screen-recorder",
       "slug": "AZ-Screen-Recorder",
       "nama": "AZ Screen Recorder",
