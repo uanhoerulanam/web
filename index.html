@@ -101,7 +101,17 @@ body{background:#080d16!important}
 .modal-close svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .modal-actions .button{flex:1 1 110px}
-</style></head>
+</style><style id="liquid-nav">
+.bottom-nav{background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}
+.nav-inner{position:relative;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;padding:5px;gap:0!important;border-radius:30px;border:1px solid #ffffff2e;background:linear-gradient(160deg,#ffffff1f,#ffffff08 45%,#8cc8ff14)!important;backdrop-filter:blur(14px) saturate(190%);-webkit-backdrop-filter:blur(14px) saturate(190%);box-shadow:0 10px 30px #0008,inset 0 1px 1px #ffffff55,inset 0 -1px 1px #ffffff1a}
+.nav-link{position:relative;z-index:1;-webkit-user-drag:none;border-radius:24px!important}
+.nav-link.active{background:none!important}
+.nav-link.on{color:#d8f1ff}
+.nav-blob{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);border-radius:24px;background:linear-gradient(165deg,#ffffff40,#5fb4ff26 55%,#ffffff1a);border:1px solid #ffffff40;box-shadow:inset 0 1px 2px #ffffff80,inset 0 -3px 8px #7cc8ff40,0 4px 14px #0005;transition:transform .45s cubic-bezier(.3,1.5,.5,1),scale .25s;pointer-events:none}
+.nav-blob.drag{transition:scale .25s;scale:1.08 1.14}
+@media(prefers-reduced-motion:reduce){.nav-blob{transition:none}}
+</style>
+</head>
 <body>
 <header class="topbar"><div class="top-inner"><button class="icon-btn" id="menuButton" aria-label="Buka menu"></button><a class="brand" href="/">AN<span>X</span>ERO</a><a class="icon-btn" href="/#/jelajahi" id="searchButton" aria-label="Cari"></a><a class="icon-btn" href="https://ankraixmotionlink.vercel.app" target="_blank" rel="noopener" aria-label="Pusat unduhan"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg></a></div></header>
 <main class="container"><div id="view"><p class="empty">Memuat katalog...</p></div><footer class="site-footer">ANXERO · Katalog Aplikasi</footer></main>
@@ -233,4 +243,24 @@ if(!reduce)new MutationObserver(()=>{view.classList.remove('vin');void view.offs
 document.addEventListener('pointerdown',e=>{if(reduce)return;const t=e.target.closest('.button,.app-card,.category-card,.chip,.nav-link,.menu-link,.icon-btn');if(!t)return;t.classList.add('rip');const r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,el=document.createElement('span');el.className='ripple';el.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';t.appendChild(el);setTimeout(()=>el.remove(),650)},{passive:true});
 prep();counters();
 })();
-</script><script src="/galeri.js"></script><script src="/qr.js"></script></body></html>
+</script><script src="/galeri.js"></script><script src="/qr.js"></script><script>
+/* ===== Menu bawah: liquid glass yang bisa digeser ===== */
+(function(){
+const box=document.querySelector('.nav-inner'),links=[...box.querySelectorAll('.nav-link')];
+const blob=document.createElement('span');blob.className='nav-blob';box.prepend(blob);
+links.forEach(a=>a.draggable=false);
+const lebar=()=>(box.clientWidth-10)/links.length;
+const nyala=i=>links.forEach((a,n)=>a.classList.toggle('on',n===i));
+function pas(){const i=links.findIndex(a=>a.classList.contains('active'));blob.hidden=i<0;blob.style.transform='translateX('+i*100+'%)';nyala(i)}
+let tekan=false,geser=false,awal=0,i=0,abaikan=false;
+const posisi=x=>{const w=lebar(),p=Math.max(0,Math.min(x-box.getBoundingClientRect().left-5-w/2,w*(links.length-1)));i=Math.round(p/w);return p};
+box.addEventListener('pointerdown',e=>{tekan=true;geser=false;abaikan=false;awal=e.clientX});
+box.addEventListener('pointermove',e=>{if(!tekan)return;if(!geser){if(Math.abs(e.clientX-awal)<8)return;geser=true;box.setPointerCapture(e.pointerId);blob.hidden=false;blob.classList.add('drag')}blob.style.transform='translateX('+posisi(e.clientX)+'px)';nyala(i)});
+const lepas=e=>{if(!tekan)return;tekan=false;if(!geser)return;blob.classList.remove('drag');if(e.type==='pointerup'){links[i].click();abaikan=true;setTimeout(()=>abaikan=false,50)}pas()};
+box.addEventListener('pointerup',lepas);box.addEventListener('pointercancel',lepas);
+box.addEventListener('click',e=>{if(abaikan&&e.isTrusted){e.preventDefault();e.stopPropagation()}},true);
+new MutationObserver(()=>{if(!geser||!tekan)pas()}).observe(box,{subtree:true,attributes:true,attributeFilter:['class']});
+pas();
+})();
+</script>
+</body></html>
