@@ -51,22 +51,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 </header>
 
 <section class="card">
-<h2>🛠️ Pilih tindakan</h2>
-<label>Mode</label>
-<select id="mode" style="width:100%;padding:13px;border-radius:11px;border:1px solid #ffffff30;background:#100d25;color:white;font:14px Arial">
-<option value="baru">Tambah APK Baru</option>
-<option value="update">Perbarui APK Lama</option>
-</select>
-<div id="pilihAplikasi" hidden>
-<label>Pilih aplikasi yang ingin diperbarui</label>
-<select id="appLama" style="width:100%;padding:13px;border-radius:11px;border:1px solid #ffffff30;background:#100d25;color:white;font:14px Arial"></select>
-<small>Data aplikasi yang dipilih akan dimuat otomatis. Deskripsi, fitur, kategori, dan data lainnya tetap dipertahankan.</small>
-</div>
-</section>
-
-<section class="card">
 <h2>📱 Data Aplikasi</h2>
-<p class="help" id="petunjukForm">Isi data aplikasi baru, tekan Buat JSON, lalu salin hasilnya untuk dikirim ke Gemini.</p>
+<p class="help">Isi semua kolom, tekan Buat JSON, lalu salin hasilnya untuk dikirim ke Gemini.</p>
 
 <label>Nama APK</label>
 <input id="nama" placeholder="Contoh: Netflix">
@@ -85,9 +71,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 <div><label>Ukuran APK (MB)</label><input id="ukuran" inputmode="decimal" placeholder="Contoh: 50.15"></div>
 </div>
 
-<label>Link Google Play Store</label>
-<input id="playstore" type="url" placeholder="https://play.google.com/store/apps/details?id=...">
-<small>Dipakai Gemini sebagai sumber analisis aplikasi.</small>
+<label>Link Google Play Store (opsional)</label>
+<input id="playstore" type="url" placeholder="Boleh dikosongkan">
+<small>Opsional. Boleh dikosongkan jika informasi aplikasi sudah tersedia.</small>
 
 <label>Kategori aplikasi (boleh lebih dari satu)</label>
 <div id="kategori" class="checks"></div>
@@ -99,12 +85,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 
 <label>Kode admin</label>
 <input id="kode" type="password" autocomplete="off" placeholder="Kode admin">
-<small>Diperlukan untuk mengunggah logo dan screenshot baru ke website. Saat memperbarui versi saja, tidak perlu mengunggah gambar.</small>
+<small>Diperlukan untuk mengunggah logo dan screenshot ke website.</small>
 </section>
 
 <section class="card">
 <h2>🖼️ Logo dan Screenshot</h2>
-<p class="help" id="petunjukGambar">Untuk APK baru, logo dan minimal satu screenshot wajib diisi.</p>
 
 <label>Logo aplikasi</label>
 <label class="filebtn">📷 Pilih logo dari HP<input type="file" id="fLogo" accept="image/*" hidden></label>
@@ -127,7 +112,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 
 <section class="card" id="keluaran" hidden>
 <h2>✅ JSON apps.json</h2>
-<p class="help" id="petunjukKeluaran">Berisi seluruh aplikasi lama ditambah aplikasi baru. Kirim ke Gemini, lalu tempel hasilnya ke apps.json di GitHub dan Commit.</p>
+<p class="help">Berisi seluruh aplikasi lama ditambah aplikasi baru di urutan paling atas. Kirim ke Gemini, lalu tempel hasil dari Gemini untuk menimpa seluruh isi apps.json di GitHub dan Commit.</p>
 <div class="preview"><pre id="json"></pre></div>
 <button id="salinGemini" type="button">📋 Salin Perintah + JSON untuk Gemini</button>
 <button id="salin" type="button" class="secondary">📋 Salin JSON saja</button>
@@ -140,7 +125,7 @@ const $ = id => document.getElementById(id);
 const val = id => $(id).value.trim();
 
 let D = { link: {}, tutorial: {}, kategori: [], apps: [] };
-let dataSiap = false, kodeAdmin = "", jsonTerakhir = "", antrean = [], kategoriDipilih = [], baruId = null, aplikasiEditId = null;
+let dataSiap = false, kodeAdmin = "", jsonTerakhir = "", antrean = [], kategoriDipilih = [], baruId = null;
 
 const RESERVED = ["api","app","apps","tambah","images","index","admin","sitemap","robots","logo","favicon","tutorial","kategori","jelajahi","static","assets","vercel","404"];
 const ORD = ["id","slug","slugLama","nama","kategori","kategoriTambahan","logo","versi","ukuran","android","build","rating","tagline","deskripsi","link","tombol","playstore","unggulan","stats","mod","gambarJudul","gambar","gambarAlt","gambarCap","kelebihan","fitur","tips","kegunaan","catatan","pesanAdmin","diperbarui","sumber"];
@@ -258,38 +243,6 @@ async function loadData() {
   }
 }
 
-function isiPilihanAplikasi() {
-  const pilih = $("appLama"); pilih.textContent = "";
-  D.apps.forEach(a => {
-    const o = document.createElement("option"); o.value = a.id;
-    o.textContent = a.nama + " · v" + (a.versi || "-"); pilih.appendChild(o);
-  });
-  if (D.apps.length) muatAplikasiEdit(D.apps[0].id);
-}
-function muatAplikasiEdit(id) {
-  const a = D.apps.find(x => x.id === id); if (!a) return;
-  aplikasiEditId = a.id;
-  $("nama").value = a.nama || ""; $("link").value = a.link || "";
-  $("versi").value = a.versi || ""; $("ukuran").value = a.ukuran || "";
-  $("playstore").value = a.playstore || ""; $("pesan").value = a.pesanAdmin || "";
-  document.querySelectorAll(".build").forEach(x => x.checked = Array.isArray(a.build) && a.build.includes(x.value));
-  kategoriDipilih = [a.kategori, ...(Array.isArray(a.kategoriTambahan) ? a.kategoriTambahan : [])].filter(Boolean);
-  document.querySelectorAll(".kat").forEach(x => x.checked = kategoriDipilih.includes(x.value));
-  infoKategori();
-  antrean.forEach(f => URL.revokeObjectURL(f.url)); antrean = []; gambarKecil(); ustatus("Gambar lama tetap digunakan. Pilih gambar baru hanya jika ingin menggantinya.");
-  status("Memuat data: " + a.nama + ". Ubah versi, ukuran, URL download, atau data lain yang diperlukan.");
-}
-function gantiMode() {
-  const update = $("mode").value === "update";
-  $("pilihAplikasi").hidden = !update;
-  $("petunjukForm").textContent = update ? "Ubah informasi versi aplikasi. Data deskripsi dan fitur yang sudah ada akan tetap dipertahankan." : "Isi data aplikasi baru, tekan Buat JSON, lalu salin hasilnya untuk dikirim ke Gemini.";
-  $("petunjukGambar").textContent = update ? "Opsional: pilih logo atau screenshot baru jika ingin mengganti gambar lama. Jika tidak dipilih, gambar lama tetap digunakan." : "Untuk APK baru, logo dan minimal satu screenshot wajib diisi.";
-  $("petunjukKeluaran").textContent = update ? "JSON lengkap dengan data aplikasi yang diperbarui. Salin JSON ini, ganti isi apps.json di GitHub, lalu Commit." : "Berisi seluruh aplikasi lama ditambah aplikasi baru. Kirim ke Gemini, lalu tempel hasilnya ke apps.json di GitHub dan Commit.";
-  $("salinGemini").hidden = update;
-  if (update && D.apps.length) muatAplikasiEdit($("appLama").value || D.apps[0].id);
-  if (!update) { aplikasiEditId = null; kosongkanForm(); }
-}
-
 /* ===== Validasi dan penyusunan JSON ===== */
 function validasi() {
   if (!dataSiap) throw new Error("apps.json belum berhasil dimuat. Muat ulang halaman ini.");
@@ -302,17 +255,19 @@ function validasi() {
   if (!build.length) throw new Error("Pilih minimal satu arsitektur APK.");
   if (!versi) throw new Error("Isi Versi APK.");
   if (!/^\d+(\.\d+)?$/.test(ukuran) || Number(ukuran) <= 0) throw new Error("Ukuran APK harus berupa angka dalam MB, contoh: 50.15");
-  if (!playstore) throw new Error("Isi Link Google Play Store.");
-  if (!linkPlayStore(playstore)) throw new Error("Link Play Store tidak valid. Contoh: https://play.google.com/store/apps/details?id=nama.paket");
+
+  // Link Google Play Store opsional. Jika diisi, formatnya tetap harus valid.
+  if (playstore && !linkPlayStore(playstore)) {
+    throw new Error("Link Play Store tidak valid. Contoh: https://play.google.com/store/apps/details?id=nama.paket");
+  }
+
   if (!kategoriDipilih.length) throw new Error("Pilih minimal satu kategori.");
-  const modeUpdate = $("mode").value === "update";
-  if (modeUpdate && !D.apps.some(a => a.id === aplikasiEditId)) throw new Error("Pilih aplikasi lama yang valid.");
-  if (!modeUpdate && !antrean.some(x => x.tipe === "logo")) throw new Error("Pilih logo aplikasi.");
-  if (!modeUpdate && !antrean.some(x => x.tipe === "foto")) throw new Error("Pilih minimal satu screenshot aplikasi.");
+  if (!antrean.some(x => x.tipe === "logo")) throw new Error("Pilih logo aplikasi.");
+  if (!antrean.some(x => x.tipe === "foto")) throw new Error("Pilih minimal satu screenshot aplikasi.");
 
   let id = slugId(nama);
   if (!id) throw new Error("Nama aplikasi tidak valid.");
-  if (!modeUpdate && D.apps.some(a => a.id === id && a.id !== baruId)) {
+  if (D.apps.some(a => a.id === id && a.id !== baruId)) {
     if (!confirm("Sudah ada aplikasi dengan nama yang sama.\n\nOK = tambahkan sebagai aplikasi BARU (id dan alamatnya otomatis dibedakan, contoh Nama-2). Data lama TIDAK diubah.\nBatal = jangan buat JSON.")) return null;
     let n = 2; while (D.apps.some(a => a.id === id + "-" + n && a.id !== baruId)) n++;
     id = id + "-" + n;
@@ -332,29 +287,15 @@ function susunAplikasi(f, waktu) {
     gambar: antrean.filter(x => x.tipe === "foto").map(x => x.path),
     diperbarui: waktu.iso
   };
+
+  // Jangan tambahkan field playstore jika kolom dikosongkan.
+  if (!f.playstore) delete a.playstore;
+
   if (f.kategori.length > 1) a.kategoriTambahan = f.kategori.slice(1);
   if (f.pesanAdmin) a.pesanAdmin = f.pesanAdmin;
   const o = {};
   ORD.forEach(k => { if (k in a) o[k] = a[k]; });
   return o;
-}
-
-function perbaruiAplikasi(f, waktu) {
-  const idx = D.apps.findIndex(a => a.id === aplikasiEditId);
-  if (idx < 0) throw new Error("Aplikasi lama tidak ditemukan.");
-  const lama = D.apps[idx];
-  const logoBaru = antrean.find(x => x.tipe === "logo" && x.path);
-  const fotoBaru = antrean.filter(x => x.tipe === "foto" && x.path).map(x => x.path);
-  const hasil = { ...lama,
-    nama: f.nama, versi: f.versi, ukuran: f.ukuran, link: f.link,
-    build: f.build, playstore: f.playstore, diperbarui: waktu.iso
-  };
-  if (f.kategori.length) { hasil.kategori = f.kategori[0]; if (f.kategori.length > 1) hasil.kategoriTambahan = f.kategori.slice(1); else delete hasil.kategoriTambahan; }
-  if (f.pesanAdmin) hasil.pesanAdmin = f.pesanAdmin; else delete hasil.pesanAdmin;
-  if (logoBaru) hasil.logo = logoBaru.path;
-  if (fotoBaru.length) hasil.gambar = fotoBaru;
-  D.apps[idx] = hasil;
-  return hasil;
 }
 
 async function buatJSON() {
@@ -368,20 +309,15 @@ async function buatJSON() {
     }
     status("Menyusun JSON...");
     const waktu = waktuWIB();
-    const modeUpdate = $("mode").value === "update";
-    let hasil;
-    if (modeUpdate) {
-      hasil = perbaruiAplikasi(f, waktu);
-    } else {
-      hasil = susunAplikasi(f, waktu);
-      /* Hanya aplikasi baru pada sesi ini yang boleh diganti saat tombol ditekan ulang. */
-      if (baruId) D.apps = D.apps.filter(a => a.id !== baruId);
-      D.apps.unshift(hasil); baruId = hasil.id;
-    }
+    const baru = susunAplikasi(f, waktu);
+    /* Hanya aplikasi yang ditambahkan di sesi ini (baruId) yang boleh diganti saat tombol ditekan ulang. Aplikasi lama tidak pernah disentuh. */
+    if (baruId) D.apps = D.apps.filter(a => a.id !== baruId);
+    D.apps.unshift(baru);
+    baruId = baru.id;
     jsonTerakhir = JSON.stringify(D, null, 2);
     $("json").textContent = jsonTerakhir;
     $("keluaran").hidden = false;
-    status(modeUpdate ? "✅ Berhasil menyiapkan pembaruan " + hasil.nama + ".\nVersi: " + hasil.versi + " · " + hasil.ukuran + " MB\nAlamat halaman tetap: /" + hasil.slug + "\nSekarang salin JSON dan perbarui apps.json di GitHub." : "✅ Selesai. " + waktu.teks + "\nAlamat halaman: /" + hasil.slug + "\nTotal di JSON: " + D.apps.length + " aplikasi (lama: " + (D.apps.length - 1) + ", baru: 1). ");
+    status("✅ Selesai. " + waktu.teks + "\nAlamat halaman: /" + baru.slug + "\nTotal di JSON: " + D.apps.length + " aplikasi (lama: " + (D.apps.length - 1) + ", baru: 1).");
     $("keluaran").scrollIntoView({ behavior: "smooth" });
   } catch (e) { status("⚠️ " + e.message); }
   finally { tombol.disabled = false; }
@@ -537,8 +473,6 @@ function kosongkanForm() {
 }
 
 $("buat").addEventListener("click", buatJSON);
-$("mode").addEventListener("change", gantiMode);
-$("appLama").addEventListener("change", e => muatAplikasiEdit(e.target.value));
 $("kosong").addEventListener("click", kosongkanForm);
 $("salin").addEventListener("click", () => salin(jsonTerakhir, $("salin"), "📋 Salin JSON saja"));
 $("salinGemini").addEventListener("click", () => salin(jsonTerakhir && perintahGemini(baruId), $("salinGemini"), "📋 Salin Perintah + JSON untuk Gemini"));
@@ -546,7 +480,7 @@ $("kode").addEventListener("input", () => { kodeAdmin = ""; });
 
 tampilWaktu();
 setInterval(tampilWaktu, 15000);
-loadData().then(() => { isiPilihanAplikasi(); gantiMode(); });
+loadData();
 </script>
 </body>
 </html>
