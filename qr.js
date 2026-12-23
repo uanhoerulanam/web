@@ -427,6 +427,17 @@
     w.innerHTML = ICON_QR;
     top.appendChild(w);
   }
+  /* menu Chat Admin (WhatsApp) */
+  var donate = document.getElementById("adminDonate");
+  if (donate) {
+    var chat = document.createElement("a");
+    chat.className = "menu-link";
+    chat.href = "https://wa.me/6285136446443?text=" + encodeURIComponent("Halo admin ANXERO");
+    chat.target = "_blank";
+    chat.rel = "noopener";
+    chat.textContent = "Chat Admin (WhatsApp)";
+    donate.before(chat);
+  }
   var view = document.getElementById("view");
   if (view) new MutationObserver(mount).observe(view, { childList: true, subtree: true });
   mount();
