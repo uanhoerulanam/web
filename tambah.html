@@ -97,7 +97,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 
 <label>Kode admin</label>
 <input id="kode" type="password" autocomplete="off" placeholder="Kode admin">
-<small>Diperlukan untuk mengunggah logo dan screenshot ke website.</small>
+<small>Diperlukan untuk mengunggah logo dan screenshot serta menyimpan pembaruan.</small>
 </section>
 
 <section class="card">
@@ -111,7 +111,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 
 <div id="thumbs" class="thumbs"></div>
 <div id="ustatus" class="status"></div>
-<small>Gambar diunggah otomatis saat kamu menekan Buat JSON. Gambar baru tampil di website sekitar 1 menit setelah deploy selesai.</small>
+<small>Gambar diunggah otomatis saat kamu menekan Buat JSON. Gambar baru tampil di website setelah deployment selesai.</small>
 </section>
 
 <section class="card">
@@ -149,15 +149,15 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 <input id="updateLink" type="url" placeholder="https://...">
 
 <div id="updateWaktu" class="waktu" style="margin-top:15px"></div>
-<small>Tanggal diperbarui otomatis menggunakan waktu WIB saat JSON dibuat.</small>
+<small>Tanggal diperbarui otomatis menggunakan waktu WIB saat tombol simpan ditekan.</small>
 
-<button id="buatUpdate" type="button">⚡ Buat JSON Pembaruan</button>
+<button id="buatUpdate" type="button">⚡ Simpan Pembaruan</button>
 <div id="updateStatus" class="status"></div>
 </section>
 
 </div>
 
-<!-- HASIL JSON -->
+<!-- HASIL JSON TAMBAH APK -->
 <section class="card" id="keluaran" hidden>
 <h2>✅ JSON apps.json</h2>
 <p class="help" id="keteranganKeluaran">Berisi seluruh aplikasi lama ditambah aplikasi baru di urutan paling atas. Kirim ke Gemini, lalu tempel hasil dari Gemini untuk menimpa seluruh isi apps.json di GitHub dan Commit.</p>
@@ -290,7 +290,7 @@ function isiPilihanUpdate() {
     s.appendChild(o);
   });
 
-  if (D.apps.some(a => a.id === pilihanSebelumnya)) {
+  if (D.apps.some(a => String(a.id) === String(pilihanSebelumnya))) {
     s.value = pilihanSebelumnya;
     muatPilihanApp();
   }
@@ -422,10 +422,10 @@ async function buatJSON() {
   }
 }
 
-/* ===== Perbarui APK lama ===== */
+/* ===== Perbarui APK lama: simpan langsung ke GitHub ===== */
 function muatPilihanApp() {
   const id = $("pilihApp").value;
-  const app = D.apps.find(a => a.id === id);
+  const app = D.apps.find(a => String(a.id) === String(id));
   updateId = app ? app.id : null;
 
   $("updateNama").value = app ? app.nama || "" : "";
@@ -438,69 +438,112 @@ function muatPilihanApp() {
     : "";
 }
 
-function buatUpdateJSON() {
+async function buatUpdateJSON() {
   const tombol = $("buatUpdate");
   tombol.disabled = true;
+  tombol.textContent = "⏳ Menyimpan pembaruan...";
 
   try {
-    if (!dataSiap) throw new Error("apps.json belum berhasil dimuat.");
-    if (!updateId) throw new Error("Pilih aplikasi yang ingin diperbarui.");
+    if (!dataSiap) {
+      throw new Error("apps.json belum berhasil dimuat.");
+    }
 
-    const index = D.apps.findIndex(a => a.id === updateId);
-    if (index < 0) throw new Error("Aplikasi tidak ditemukan.");
+    if (!updateId) {
+      throw new Error("Pilih aplikasi yang ingin diperbarui.");
+    }
+
+    const appLama = D.apps.find(a => String(a.id) === String(updateId));
+
+    if (!appLama) {
+      throw new Error("Aplikasi tidak ditemukan.");
+    }
 
     const versi = val("updateVersi");
     const ukuran = val("updateUkuran").replace(",", ".");
     const link = val("updateLink");
 
     if (!versi) throw new Error("Isi versi APK.");
+
     if (!/^\d+(\.\d+)?$/.test(ukuran) || Number(ukuran) <= 0) {
       throw new Error("Ukuran APK harus berupa angka dalam MB, contoh: 50.15");
     }
+
     if (!link) throw new Error("Isi link download APK.");
+
     if (!adaHttp(link)) {
       throw new Error("Link download harus diawali http:// atau https://.");
     }
 
+    const kode = ambilKode();
+
+    if (!kode) {
+      throw new Error("Kode admin belum dimasukkan.");
+    }
+
+    $("updateStatus").textContent =
+      "Mengirim pembaruan ke GitHub...\nMohon tunggu dan jangan tutup halaman.";
+
+    const r = await fetch("/api/update", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-code": kode
+      },
+      body: JSON.stringify({
+        id: updateId,
+        versi,
+        ukuran,
+        link
+      })
+    });
+
+    const hasil = await r.json().catch(() => ({}));
+
+    if (!r.ok || !hasil.ok) {
+      if (r.status === 401 || r.status === 403) {
+        kodeAdmin = "";
+      }
+
+      throw new Error(hasil.error || "Gagal menyimpan pembaruan.");
+    }
+
     const waktu = waktuWIB();
-    const appLama = D.apps[index];
 
-    // Pertahankan seluruh data lama dan ubah hanya empat field ini.
-    D.apps[index] = {
-      ...appLama,
-      versi,
-      ukuran,
-      link,
-      diperbarui: waktu.iso
-    };
+    const index = D.apps.findIndex(
+      a => String(a.id) === String(updateId)
+    );
 
-    jsonTerakhir = JSON.stringify(D, null, 2);
-    $("json").textContent = jsonTerakhir;
-    $("keluaran").hidden = false;
-
-    $("keteranganKeluaran").textContent =
-      "JSON berisi seluruh data apps.json. Hanya versi, ukuran, link download, dan tanggal diperbarui aplikasi yang dipilih yang diubah. Salin JSON lalu ganti isi apps.json di GitHub dan Commit.";
-
-    $("salinGemini").hidden = true;
+    if (index !== -1) {
+      D.apps[index] = {
+        ...D.apps[index],
+        versi,
+        ukuran,
+        link,
+        diperbarui: waktu.iso
+      };
+    }
 
     $("updateWaktu").textContent = waktu.teks;
+
     $("updateStatus").textContent =
-      "✅ Pembaruan berhasil dibuat!\n" +
-      "Aplikasi: " + appLama.nama + "\n" +
-      "Versi: " + versi + "\n" +
+      "✅ PEMBARUAN BERHASIL DISIMPAN!\n\n" +
+      "Aplikasi: " + hasil.nama + "\n" +
+      "Versi baru: " + versi + "\n" +
       "Ukuran: " + ukuran + " MB\n" +
-      "Tanggal: " + waktu.teks +
-      "\n\nSalin JSON dan tempel ke apps.json di GitHub.";
+      "Link download: " + link + "\n\n" +
+      "apps.json berhasil diperbarui di GitHub.\n" +
+      "Commit: " + hasil.commit + "\n\n" +
+      "Website akan diperbarui setelah deployment Vercel selesai.";
 
-    $("keluaran").scrollIntoView({ behavior: "smooth" });
-
-    // Perbarui pilihan agar nilai terbaru tetap terlihat.
     isiPilihanUpdate();
+    $("pilihApp").value = updateId;
+    muatPilihanApp();
 
   } catch (e) {
     $("updateStatus").textContent = "⚠️ " + e.message;
   } finally {
     tombol.disabled = false;
+    tombol.textContent = "⚡ Simpan Pembaruan";
   }
 }
 
@@ -639,7 +682,7 @@ async function uploadBelum(namaApp) {
       batch[i].forEach((f, idx) => { f.path = hasil[idx].path; });
     }
     gambarKecil();
-    ustatus("✅ Upload selesai. Gambar tampil di website sekitar 1 menit setelah deploy.");
+    ustatus("✅ Upload selesai. Gambar tampil di website setelah deployment selesai.");
     return true;
   } catch (e) { ustatus("Gagal: " + e.message); return false; }
 }
