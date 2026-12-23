@@ -238,7 +238,7 @@
     ".qr-app{display:flex;align-items:center;gap:13px;padding:6px 4px 14px;min-width:0}" +
     ".qr-app img,.qr-app .qr-fb{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none;background:#1d3e67;border:1px solid #ffffff1a;display:grid;place-items:center;font-weight:900;font-size:22px;color:#d9ecff}" +
     ".qr-app b{display:block;font-size:15px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-    ".qr-app span{display:block;font-size:11px;color:#8bbaff;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".qr-app span{display:block;font-size:11px;color:#8bbaff;margin-top:3px;line-height:1.5}" +
     ".qr-app div{min-width:0}" +
     ".qr-frame{background:#fff;border-radius:18px;padding:14px;width:fit-content;margin:4px auto 0;max-width:100%}" +
     ".qr-frame canvas{display:block;width:min(64vw,250px);height:min(64vw,250px);image-rendering:pixelated}" +
@@ -277,13 +277,16 @@
   function info() {
     var h1 = document.querySelector(".detail-title h1");
     var logo = document.querySelector(".detail-head img.detail-logo");
-    var cat = document.querySelector(".detail-title .category-label");
-    var ver = "";
-    document.querySelectorAll(".detail-title .fact").forEach(function (f) {
-      var sp = f.querySelector("span"), b = f.querySelector("b");
-      if (sp && b && /versi/i.test(sp.textContent)) ver = b.textContent.trim();
+    var f = {};
+    document.querySelectorAll(".detail-title .fact").forEach(function (el) {
+      var sp = el.querySelector("span"), b = el.querySelector("b");
+      if (sp && b) f[sp.textContent.trim().toLowerCase()] = b.textContent.trim();
     });
-    var meta = (cat ? cat.textContent.trim() : "") + (ver ? " · v" + ver : "");
+    var meta = [
+      f.versi ? "v" + f.versi : "",
+      f.ukuran,
+      f.build ? f.build.replace(/, /g, " / ") : ""
+    ].filter(Boolean).join(" · ");
     return {
       name: h1 ? h1.textContent.trim() : document.title,
       logo: logo ? logo.getAttribute("src") : "",
