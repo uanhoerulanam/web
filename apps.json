@@ -155,6 +155,90 @@
   ],
   "apps": [
     {
+      "id": "autoresponder-untuk-wa",
+      "slug": "AutoResponder-Untuk-WA",
+      "nama": "AutoResponder untuk WA",
+      "kategori": "lainnya",
+      "kategoriTambahan": [
+        "tools"
+      ],
+      "logo": "images/autoresponder-untuk-wa-logo-ij4d.jpg",
+      "versi": "5.3.2",
+      "ukuran": "8.60",
+      "build": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "tagline": "Aplikasi balas otomatis untuk pesan WhatsApp dan WhatsApp Business berdasarkan aturan yang kamu atur sendiri.",
+      "deskripsi": "AutoResponder untuk WA adalah aplikasi otomatisasi untuk membalas pesan masuk di WhatsApp dan WhatsApp Business secara otomatis. Kamu dapat membuat aturan balasan khusus berdasarkan kata kunci, kemiripan pesan, atau pesan sambutan untuk chat baru, mengatur jeda waktu balasan, memfilter kontak maupun grup tertentu, serta menyimpan cadangan aturan agar lebih praktis digunakan.",
+      "link": "https://sfl.gl/U2yEgY4L",
+      "tombol": "Download APK",
+      "playstore": "https://play.google.com/store/apps/details?id=tkstudio.autoresponderforwa",
+      "gambarJudul": "Tampilan Aplikasi",
+      "gambar": [
+        "images/autoresponder-untuk-wa-ss-08l9.jpg",
+        "images/autoresponder-untuk-wa-ss-7dau.jpg"
+      ],
+      "unggulan": [
+        "Membalas pesan WhatsApp dan WhatsApp Business secara otomatis",
+        "Pengaturan aturan balasan fleksibel (cocok persis, kemiripan pesan, atau balas semua pesan)",
+        "Mendukung pesan sambutan untuk chat baru dan jeda waktu balasan",
+        "Filter target untuk kontak individu, grup, maupun daftar pengecualian",
+        "Dukungan pencadangan (backup) dan pemulihan aturan balasan"
+      ],
+      "kelebihan": [
+        "Membantu merespons pesan masuk secara otomatis tanpa perlu membalas satu per satu",
+        "Ukuran APK sangat ringkas (8.60 MB)",
+        "Mendukung WhatsApp dan WhatsApp Business",
+        "Aturan balasan bisa disesuaikan untuk kebutuhan pribadi maupun bisnis",
+        "Mendukung arsitektur arm64-v8a dan armeabi-v7a"
+      ],
+      "fitur": [
+        {
+          "judul": "Balasan Otomatis & Aturan Pesan",
+          "poin": [
+            "Membuat balasan khusus untuk pesan masuk di WhatsApp dan WhatsApp Business",
+            "Pilihan pencocokan pesan seperti cocok persis, kemiripan pesan, atau balas semua pesan",
+            "Pesan sambutan (welcome message) untuk kontak yang baru pertama kali mengirim pesan",
+            "Mengatur jeda waktu (delay) sebelum balasan otomatis dikirim"
+          ]
+        },
+        {
+          "judul": "Filter Kontak & Grup",
+          "poin": [
+            "Memilih kontak tertentu atau grup sebagai target balasan otomatis",
+            "Mengecualikan atau mengabaikan kontak maupun grup agar tidak menerima balasan otomatis",
+            "Dukungan variasi balasan dan penyesuaian isi pesan (seperti nama pengirim atau waktu)"
+          ]
+        },
+        {
+          "judul": "Pengelolaan Aturan",
+          "poin": [
+            "Mengaktifkan atau menonaktifkan aturan sesuai kebutuhan",
+            "Mencadangkan (backup) dan memulihkan aturan balasan agar mudah dipindahkan"
+          ]
+        }
+      ],
+      "kegunaan": [
+        "Membalas pesan pelanggan di WhatsApp Business secara otomatis saat sedang sibuk atau di luar jam operasional",
+        "Mengirim pesan sambutan otomatis untuk kontak baru",
+        "Menjawab pertanyaan yang sering ditanyakan (FAQ) menggunakan kata kunci tertentu",
+        "Memberi tahu pengirim secara otomatis saat sedang tidak bisa membuka HP"
+      ],
+      "tips": [
+        "Berikan izin Akses Notifikasi agar aplikasi dapat membaca pesan masuk dan mengirim balasan otomatis",
+        "Matikan pengoptimalan baterai untuk aplikasi ini agar tetap berjalan lancar di latar belakang",
+        "Uji setiap aturan menggunakan kontak lain sebelum mengaktifkannya untuk semua pesan",
+        "Gunakan daftar pengecualian untuk grup ramai atau kontak pribadi yang tidak perlu menerima balasan otomatis"
+      ],
+      "catatan": [
+        "Aplikasi bekerja melalui notifikasi Android, sehingga tidak akan membalas jika chat dibisukan (mute), notifikasi WhatsApp dimatikan, atau ruang chat sedang dibuka di layar.",
+        "Untuk menjaga kelancaran pengiriman balasan, pastikan aplikasi tidak dibatasi oleh penghemat daya sistem perangkat.",
+        "Ketersediaan fitur lanjutan tertentu dapat berbeda antara versi gratis, versi berbayar, serta antarversi aplikasi."
+      ],
+      "diperbarui": "2026-12-23T11:16:11+07:00"
+    },
+    {
       "id": "efiko",
       "slug": "EFIKO",
       "nama": "EFIKO",
