@@ -534,15 +534,15 @@
         "film"
       ],
       "logo": "images/moviebox-logo-qkhk.jpg",
-      "versi": "4.0.04.1127.05",
-      "ukuran": "65.94",
+      "versi": "4.0.05.1217.03",
+      "ukuran": "69.19",
       "build": [
         "arm64-v8a",
         "armeabi-v7a"
       ],
       "tagline": "Aplikasi menonton video lengkap dengan dukungan dubbing dan subtitle bahasa Indonesia.",
       "deskripsi": "movieBox adalah aplikasi untuk menonton berbagai konten video secara lengkap langsung dari perangkat Anda. Tersedia beragam pilihan tontonan dengan dukungan dubbing dan subtitle bahasa Indonesia sehingga lebih praktis dan mudah dinikmati.",
-      "link": "https://sfl.gl/hjPFej",
+      "link": "https://sfl.gl/ipop",
       "tombol": "Download APK",
       "playstore": "https://movie-box.co?utm_source=mb_app_inner_btmtip",
       "gambarJudul": "Tampilan Aplikasi",
@@ -580,7 +580,8 @@
       ],
       "catatan": [
         "APK BUAT NONTON VIDEO TERLENGKAP SEMUA ADA HENT😹I PUN ADA. ADA DUB/SUB INDONYA DI SEMUA TONTONAN"
-      ]
+      ],
+      "diperbarui": "2026-12-23T22:34:03.534+07:00"
     }
   ]
 }
