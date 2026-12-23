@@ -335,22 +335,23 @@
     }, "image/png");
   }
 
-  function openModal() {
-    var d = info();
+  function openModal(site) {
+    var d = site ? { name: "ANXERO", logo: "/logo.png", meta: "Katalog Aplikasi", url: location.origin + "/" } : info();
+    var judul = site ? "Bagikan Website" : "Bagikan Aplikasi";
     var old = document.getElementById("qrModal");
     if (old) old.remove();
     var m = document.createElement("div");
     m.id = "qrModal"; m.className = "modal";
     var first = (d.name || "A").charAt(0).toUpperCase();
     m.innerHTML =
-      '<div class="modal-box qr-box" role="dialog" aria-modal="true" aria-label="Bagikan Aplikasi">' +
+      '<div class="modal-box qr-box" role="dialog" aria-modal="true" aria-label="' + judul + '">' +
       '<button type="button" class="modal-close" aria-label="Tutup">' + ICON_X + "</button>" +
-      '<div class="qr-title">Bagikan Aplikasi</div>' +
+      '<div class="qr-title">' + judul + '</div>' +
       '<div class="qr-app">' +
       (d.logo ? '<img src="' + esc(d.logo) + '" alt="Logo ' + esc(d.name) + '">' : '<div class="qr-fb">' + esc(first) + "</div>") +
       "<div><b>" + esc(d.name) + "</b><span>" + esc(d.meta) + "</span></div></div>" +
       '<div class="qr-frame"><canvas id="qrCanvas" aria-label="QR code ' + esc(d.name) + '"></canvas></div>' +
-      '<p class="qr-hint">Scan QR ini untuk membuka halaman aplikasi langsung.</p>' +
+      '<p class="qr-hint">Scan QR ini untuk membuka ' + (site ? "website ANXERO" : "halaman aplikasi") + ' langsung.</p>' +
       '<div class="qr-url"><span>' + esc(d.url) + '</span><button type="button" class="button button-secondary" data-copy>Salin</button></div>' +
       '<button type="button" class="button button-primary qr-save" data-save>Simpan QR</button></div>';
     var fb = m.querySelector(".qr-app img");
@@ -416,10 +417,21 @@
       row.appendChild(el);
     });
   }
+  /* tombol QR website di pojok kanan atas */
+  var top = document.querySelector(".top-inner");
+  if (top) {
+    var w = document.createElement("button");
+    w.type = "button";
+    w.className = "icon-btn qr-open qr-site";
+    w.setAttribute("aria-label", "QR website");
+    w.innerHTML = ICON_QR;
+    top.appendChild(w);
+  }
   var view = document.getElementById("view");
   if (view) new MutationObserver(mount).observe(view, { childList: true, subtree: true });
   mount();
   document.addEventListener("click", function (e) {
-    if (e.target.closest && e.target.closest(".qr-open")) openModal();
+    var t = e.target.closest && e.target.closest(".qr-open");
+    if (t) openModal(t.classList.contains("qr-site"));
   });
 })();
