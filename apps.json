@@ -155,6 +155,136 @@
   ],
   "apps": [
     {
+      "id": "panda-video-compressor",
+      "slug": "Panda-Video-Compressor",
+      "nama": "Panda Video Compressor",
+      "kategori": "kompres",
+      "kategoriTambahan": [
+        "tools"
+      ],
+      "logo": "images/panda-video-compressor-logo-r3k5.png",
+      "versi": "1.3.31",
+      "ukuran": "109.17",
+      "build": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "tagline": "Aplikasi kompresor dan konverter video untuk memperkecil ukuran file, mengubah resolusi, serta mengonversi format video dengan tetap menjaga kualitas.",
+      "deskripsi": "Panda Video Compressor adalah aplikasi kompresi dan konversi video yang membantu mengurangi ukuran file tanpa mengorbankan kualitas secara signifikan. Aplikasi ini memungkinkan pengguna mengompres beberapa video, mengubah resolusi dan dimensi, memotong bagian video, serta mengonversi format dan codec sesuai kebutuhan. Hasil kompresi dapat membantu menghemat ruang penyimpanan, mengurangi penggunaan kuota internet, dan mempermudah pengiriman video melalui berbagai platform.",
+      "link": "https://sfl.gl/67Av",
+      "tombol": "Download APK",
+      "playstore": "https://play.google.com/store/apps/details?id=com.pandavideocompressor",
+      "gambarJudul": "Tampilan Aplikasi",
+      "gambar": [
+        "images/panda-video-compressor-ss-vbhv.jpg",
+        "images/panda-video-compressor-ss-031t.jpg",
+        "images/panda-video-compressor-ss-3og9.jpg",
+        "images/panda-video-compressor-ss-2one.jpg"
+      ],
+      "unggulan": [
+        "Mengompres video untuk mengurangi ukuran file dengan tetap menjaga kualitas gambar",
+        "Mendukung video berkualitas HD dan 4K",
+        "Mengubah resolusi serta dimensi video sesuai kebutuhan",
+        "Mengonversi berbagai format video seperti MP4, AVI, MKV, MOV, dan WebM",
+        "Mengubah codec video, termasuk H.264, H.265 (HEVC), dan VP9",
+        "Memotong bagian awal, akhir, atau bagian tengah video",
+        "Mendukung kompresi beberapa video sekaligus",
+        "Dapat merekam, mengompres, dan membagikan video melalui satu aplikasi"
+      ],
+      "kelebihan": [
+        "Membantu menghemat ruang penyimpanan tanpa harus langsung menghapus video",
+        "Mengurangi ukuran video agar lebih mudah dikirim melalui internet",
+        "Menyediakan berbagai pilihan format dan resolusi video",
+        "Dilengkapi fitur pemotongan video sederhana",
+        "Mendukung berbagai kebutuhan berbagi video melalui WhatsApp, Telegram, Gmail, dan media sosial",
+        "Mendukung penggantian file asli dengan versi hasil kompresi secara otomatis",
+        "Proses kompresi dan konversi dilakukan langsung di perangkat",
+        "Mendukung arsitektur arm64-v8a dan armeabi-v7a"
+      ],
+      "fitur": [
+        {
+          "judul": "Kompresi Video",
+          "poin": [
+            "Mengurangi ukuran file video agar lebih hemat ruang penyimpanan",
+            "Mempertahankan kualitas video HD dan 4K sesuai pengaturan kompresi",
+            "Mengatur tingkat kompresi untuk mendapatkan ukuran file yang diinginkan",
+            "Mendukung kompresi beberapa video sekaligus"
+          ]
+        },
+        {
+          "judul": "Pengaturan Resolusi & Ukuran Video",
+          "poin": [
+            "Mengubah resolusi dan dimensi video sesuai kebutuhan",
+            "Menyediakan pilihan resolusi seperti 640×480, 1024×768, dan 1600×1200",
+            "Mendukung pengolahan video beresolusi HD hingga 4K",
+            "Membantu menyesuaikan ukuran video agar lebih mudah dibagikan"
+          ]
+        },
+        {
+          "judul": "Konversi Format & Codec",
+          "poin": [
+            "Mengonversi video ke format MP4, AVI, MKV, FLV, RMVB, 3GP, MPEG, WebM, WMV, dan MOV",
+            "Mengubah codec video seperti H.264, HEVC (H.265), dan VP9",
+            "Membantu menyesuaikan format video dengan kebutuhan perangkat atau platform"
+          ]
+        },
+        {
+          "judul": "Pemotongan Video",
+          "poin": [
+            "Memotong bagian awal dan akhir video",
+            "Menghapus bagian tengah video yang tidak diperlukan",
+            "Menyimpan bagian video yang ingin digunakan saja"
+          ]
+        },
+        {
+          "judul": "Perekaman & Berbagi Video",
+          "poin": [
+            "Merekam video langsung melalui aplikasi",
+            "Mengompres video sebelum dibagikan",
+            "Mendukung pengiriman video melalui WhatsApp, Viber, dan Telegram",
+            "Membantu menyiapkan ukuran video untuk Gmail, Outlook, Yahoo, dan AOL",
+            "Mendukung kebutuhan berbagi konten ke Instagram, Facebook, YouTube, Discord, dan TikTok"
+          ]
+        },
+        {
+          "judul": "Pengelolaan File Video",
+          "poin": [
+            "Mengganti file video berukuran besar secara otomatis dengan versi hasil kompresi",
+            "Mempertahankan metadata video selama proses pengolahan",
+            "Melakukan kompresi, pengubahan ukuran, konversi, dan pengeditan langsung di perangkat"
+          ]
+        }
+      ],
+      "kegunaan": [
+        "Mengurangi ukuran video agar tidak terlalu banyak menggunakan ruang penyimpanan HP",
+        "Menghemat penggunaan kuota internet ketika mengirim atau mengunggah video",
+        "Memperkecil ukuran video agar lebih mudah dikirim melalui WhatsApp atau aplikasi pesan lainnya",
+        "Menyesuaikan resolusi video sebelum diunggah ke media sosial",
+        "Mengubah format video agar sesuai dengan kebutuhan perangkat atau aplikasi tertentu",
+        "Memotong bagian video yang tidak diperlukan sebelum dibagikan",
+        "Mengurangi ukuran video agar lebih mudah dilampirkan melalui email",
+        "Mengelola koleksi video tanpa harus menghapus file aslinya secara langsung"
+      ],
+      "tips": [
+        "Pilih tingkat kompresi sesuai kebutuhan agar ukuran file lebih kecil tanpa mengurangi kualitas secara berlebihan",
+        "Gunakan resolusi yang sesuai dengan tujuan penggunaan video agar ukuran file tidak terlalu besar",
+        "Simpan salinan video asli sebelum menggunakan fitur penggantian file otomatis",
+        "Gunakan fitur pemotongan untuk menghapus bagian video yang tidak diperlukan sebelum melakukan kompresi",
+        "Pastikan ruang penyimpanan perangkat mencukupi selama proses kompresi dan konversi",
+        "Untuk video yang akan dibagikan melalui email atau aplikasi pesan, sesuaikan ukuran file dengan batas lampiran platform tersebut"
+      ],
+      "catatan": [
+        "Versi gratis mendukung kompresi maksimal 3 video secara bersamaan. Kompresi video tanpa batas secara bersamaan termasuk fitur Premium.",
+        "Aplikasi menampilkan iklan pada versi gratis. Versi Premium menawarkan pengalaman tanpa iklan.",
+        "Kualitas akhir video bergantung pada resolusi, codec, dan tingkat kompresi yang dipilih.",
+        "Kecepatan proses kompresi dan konversi bergantung pada durasi video serta kemampuan perangkat.",
+        "Seluruh proses kompresi, pengubahan ukuran, konversi, dan pengeditan dilakukan langsung di perangkat menurut keterangan pengembang.",
+        "Pastikan memeriksa hasil video sebelum mengganti atau menghapus file asli."
+      ],
+      "pesanAdmin": "BAGUS TUH APK NYA GA BIKIN BURIK",
+      "diperbarui": "2026-12-24T15:36:18.575+07:00"
+    },
+    {
       "id": "autoresponder-untuk-wa",
       "slug": "AutoResponder-Untuk-WA",
       "nama": "AutoResponder untuk WA",
