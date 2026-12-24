@@ -47,6 +47,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 .source-list{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 .source-list a{color:#82b9ff;word-break:break-all}
 #hasilAnalisis{min-height:380px;font:12px/1.6 monospace}
+#hasilGemini{min-height:300px;font:12px/1.6 monospace}
+.upload-info{background:#102a20;border:1px solid #25d36655;border-radius:12px;padding:12px;color:#b8f5ce;font-size:12px;line-height:1.6;margin-top:12px}
 </style>
 </head>
 
@@ -108,7 +110,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 
 <label>Kode admin</label>
 <input id="kode" type="password" autocomplete="off" placeholder="Kode admin">
-<small>Diperlukan untuk mengunggah logo dan screenshot ke GitHub.</small>
+<small>Diperlukan untuk mengunggah logo, screenshot, dan hasil apps.json ke GitHub.</small>
 </section>
 
 <section class="card">
@@ -143,6 +145,21 @@ Hasilnya berupa satu teks lengkap berisi instruksi dan seluruh JSON. Salin teks 
 <textarea id="hasilAnalisis" readonly placeholder="Prompt Gemini akan muncul di sini setelah proses selesai."></textarea>
 
 <button id="salinPrompt" type="button" disabled>📋 Salin Prompt Lengkap</button>
+
+<div class="upload-info">
+<b>📤 Upload Hasil Gemini ke ANXERO</b><br><br>
+Setelah Gemini mengembalikan seluruh isi apps.json, salin JSON tersebut dan tempelkan ke kolom di bawah.
+<br><br>
+Sistem akan memeriksa apakah semua aplikasi lama masih lengkap dan tidak berubah sebelum mengunggah ke GitHub.
+</div>
+
+<label>Hasil JSON lengkap dari Gemini</label>
+<textarea id="hasilGemini" placeholder="Tempel seluruh hasil apps.json dari Gemini di sini..."></textarea>
+
+<small>Tempel seluruh JSON, bukan hanya data aplikasi baru. Jika Gemini menyertakan tanda ```json, sistem akan mencoba membersihkannya otomatis.</small>
+
+<button id="uploadGemini" type="button">🚀 Periksa dan Upload ke ANXERO</button>
+<div id="uploadGeminiStatus" class="status"></div>
 
 <button id="kosong" type="button" class="secondary">Kosongkan formulir</button>
 </section>
@@ -919,7 +936,6 @@ async function buatJSON() {
     const waktu = waktuWIB();
     const baru = susunAplikasi(f, waktu);
 
-    // Salin seluruh struktur apps.json tanpa mengubah data lama.
     const hasilApps = {
       ...D,
       apps: [
@@ -928,7 +944,6 @@ async function buatJSON() {
       ]
     };
 
-    // Menjaga struktur JSON lengkap, termasuk properti root lainnya.
     const jsonLengkap = JSON.stringify(hasilApps, null, 2);
 
     window.__appIdUntukPrompt = f.id;
@@ -951,7 +966,8 @@ async function buatJSON() {
       "2. Buka Gemini.\n" +
       "3. Tempel seluruh prompt tersebut.\n" +
       "4. Kirim dan tunggu Gemini mengembalikan apps.json lengkap.\n" +
-      "5. Periksa hasil JSON sebelum mengganti file apps.json di GitHub."
+      "5. Tempel hasil JSON Gemini ke kolom upload di bawah.\n" +
+      "6. Tekan Periksa dan Upload ke ANXERO."
     );
 
     $("hasilAnalisis").scrollIntoView({ behavior: "smooth" });
@@ -985,6 +1001,120 @@ async function salinPrompt() {
     } catch {
       status("Gagal menyalin otomatis. Tekan lama teks prompt, lalu pilih Salin.");
     }
+  }
+}
+
+/* ===== Upload hasil Gemini ke GitHub ===== */
+async function uploadHasilGemini() {
+  const tombol = $("uploadGemini");
+  const statusUpload = $("uploadGeminiStatus");
+
+  tombol.disabled = true;
+  tombol.textContent = "⏳ Memeriksa JSON...";
+
+  try {
+    if (!dataSiap) {
+      throw new Error("apps.json belum berhasil dimuat.");
+    }
+
+    let json = $("hasilGemini").value.trim();
+
+    if (!json) {
+      throw new Error("Tempel hasil JSON dari Gemini terlebih dahulu.");
+    }
+
+    // Bersihkan tanda Markdown jika ikut tersalin.
+    json = json
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/, "")
+      .trim();
+
+    // Periksa JSON sebelum dikirim.
+    let data;
+
+    try {
+      data = JSON.parse(json);
+    } catch {
+      throw new Error("JSON tidak valid. Periksa kembali hasil dari Gemini.");
+    }
+
+    if (!data || typeof data !== "object" ||
+        Array.isArray(data) || !Array.isArray(data.apps)) {
+      throw new Error(
+        "Format tidak sesuai. JSON harus memiliki properti apps berupa array."
+      );
+    }
+
+    if (data.apps.length !== D.apps.length + 1) {
+      throw new Error(
+        "Jumlah aplikasi tidak sesuai. Seharusnya ada " +
+        (D.apps.length + 1) + " aplikasi, yaitu aplikasi lama ditambah satu aplikasi baru."
+      );
+    }
+
+    const kode = ambilKode();
+
+    if (!kode) {
+      throw new Error("Kode admin belum dimasukkan.");
+    }
+
+    const konfirmasi = confirm(
+      "KONFIRMASI UPLOAD KE ANXERO\n\n" +
+      "Jumlah aplikasi lama: " + D.apps.length + "\n" +
+      "Jumlah aplikasi hasil Gemini: " + data.apps.length + "\n\n" +
+      "Server akan memeriksa seluruh data sebelum mengunggah.\n\n" +
+      "Lanjutkan upload?"
+    );
+
+    if (!konfirmasi) {
+      statusUpload.textContent = "Upload dibatalkan.";
+      return;
+    }
+
+    tombol.textContent = "⏳ Mengunggah ke GitHub...";
+
+    statusUpload.textContent =
+      "Sedang mengirim hasil Gemini ke server ANXERO.\n" +
+      "Mohon jangan menutup halaman.";
+
+    const r = await fetch("/api/replace-apps", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-code": kode
+      },
+      body: JSON.stringify({
+        appsJson: json
+      })
+    });
+
+    const hasil = await r.json().catch(() => ({}));
+
+    if (!r.ok || !hasil.ok) {
+      if (r.status === 401 || r.status === 403) {
+        kodeAdmin = "";
+      }
+
+      throw new Error(hasil.error || "Gagal mengunggah apps.json.");
+    }
+
+    statusUpload.textContent =
+      "✅ APPS.JSON BERHASIL DIPERBARUI!\n\n" +
+      "Aplikasi baru: " + hasil.nama + "\n" +
+      "Total aplikasi: " + hasil.total + "\n\n" +
+      "GitHub berhasil menerima perubahan.\n" +
+      "Commit: " + hasil.commit + "\n\n" +
+      "Vercel akan memperbarui website setelah deployment selesai.";
+
+    tombol.textContent = "✅ Berhasil Diunggah";
+
+    // Muat ulang data terbaru.
+    await loadData();
+
+  } catch (e) {
+    statusUpload.textContent = "⚠️ " + e.message;
+    tombol.textContent = "🚀 Periksa dan Upload ke ANXERO";
+    tombol.disabled = false;
   }
 }
 
@@ -1118,7 +1248,8 @@ function kosongkanForm() {
     "ukuran",
     "playstore",
     "pesan",
-    "hasilAnalisis"
+    "hasilAnalisis",
+    "hasilGemini"
   ].forEach(id => $(id).value = "");
 
   document.querySelectorAll(".build, .kat").forEach(x => {
@@ -1134,6 +1265,9 @@ function kosongkanForm() {
   gambarKecil();
 
   $("salinPrompt").disabled = true;
+  $("uploadGemini").disabled = false;
+  $("uploadGemini").textContent = "🚀 Periksa dan Upload ke ANXERO";
+  $("uploadGeminiStatus").textContent = "";
 
   ustatus("");
 
@@ -1146,6 +1280,7 @@ function kosongkanForm() {
 /* ===== Event ===== */
 $("buat").addEventListener("click", buatJSON);
 $("salinPrompt").addEventListener("click", salinPrompt);
+$("uploadGemini").addEventListener("click", uploadHasilGemini);
 $("kosong").addEventListener("click", kosongkanForm);
 
 $("kode").addEventListener("input", () => {
