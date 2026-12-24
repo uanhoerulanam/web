@@ -233,20 +233,24 @@
     "@keyframes qrDraw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}" +
     "@keyframes qrRing{0%{box-shadow:0 0 0 0 #31d6a290}70%,100%{box-shadow:0 0 0 9px #31d6a200}}" +
     ".qr-open svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}" +
-    ".qr-box{width:min(100%,420px)}" +
-    ".qr-title{font-size:17px;font-weight:800;padding:4px 44px 14px 4px}" +
-    ".qr-app{display:flex;align-items:center;gap:13px;padding:6px 4px 14px;min-width:0}" +
-    ".qr-app img,.qr-app .qr-fb{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none;background:#1d3e67;border:1px solid #ffffff1a;display:grid;place-items:center;font-weight:900;font-size:22px;color:#d9ecff}" +
-    ".qr-app b{display:block;font-size:15px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-    ".qr-app span{display:block;font-size:11px;color:#8bbaff;margin-top:3px;line-height:1.5}" +
+    /* popup lebih ramping, selalu muat di layar */
+    ".qr-box{width:min(100%,340px)}" +
+    ".modal-box.qr-box{padding:14px 14px 12px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-y:auto;-webkit-overflow-scrolling:touch}" +
+    ".qr-title{font-size:15px;font-weight:800;padding:0 40px 8px 2px;line-height:1.3}" +
+    ".qr-app{display:flex;align-items:center;gap:10px;padding:2px 2px 10px;min-width:0}" +
+    ".qr-app img,.qr-app .qr-fb{width:42px;height:42px;border-radius:11px;object-fit:cover;flex:none;background:#1d3e67;border:1px solid #ffffff1a;display:grid;place-items:center;font-weight:900;font-size:18px;color:#d9ecff}" +
+    ".qr-app b{display:block;font-size:13.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".qr-app span{display:block;font-size:10.5px;color:#8bbaff;margin-top:2px;line-height:1.4}" +
     ".qr-app div{min-width:0}" +
-    ".qr-frame{background:#fff;border-radius:18px;padding:14px;width:fit-content;margin:4px auto 0;max-width:100%}" +
-    ".qr-frame canvas{display:block;width:min(64vw,250px);height:min(64vw,250px);image-rendering:pixelated}" +
-    ".qr-hint{font-size:12px;color:#a8b5c5;text-align:center;line-height:1.6;margin:14px 6px 12px}" +
-    ".qr-url{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border:1px solid #29394d;border-radius:13px;background:#111a27}" +
-    ".qr-url span{flex:1;min-width:0;font-size:12px;color:#c6d4e7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-    ".qr-url .button{padding:9px 14px;flex:none}" +
-    ".qr-save{width:100%;margin-top:10px}";
+    ".qr-frame{background:#fff;border-radius:14px;padding:9px;width:fit-content;margin:2px auto 0;max-width:100%;line-height:0}" +
+    ".qr-frame canvas{display:block;image-rendering:pixelated}" +
+    ".qr-hint{font-size:11px;color:#a8b5c5;text-align:center;line-height:1.5;margin:10px 4px 9px}" +
+    ".qr-url{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;border:1px solid #29394d;border-radius:11px;background:#111a27}" +
+    ".qr-url span{flex:1;min-width:0;font-size:11px;color:#c6d4e7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".qr-box .qr-url .button{padding:7px 12px;font-size:12px;flex:none}" +
+    ".qr-box .qr-save{width:100%;margin-top:8px;padding:10px 14px;font-size:13px}" +
+    "@media (max-height:640px){.qr-hint{display:none}.qr-app{padding-bottom:6px}.qr-title{padding-bottom:4px}}" +
+    "@media (max-height:520px){.qr-app span{display:none}}";
   var st = document.createElement("style");
   st.textContent = css;
   document.head.appendChild(st);
@@ -260,11 +264,15 @@
     });
   }
 
-  function drawQR(canvas, text, px) {
+  /* Gambar QR dengan modul berukuran piksel bulat sesuai kerapatan layar (tajam di DPI rendah maupun tinggi) */
+  function drawQR(canvas, text, maxCss) {
     var mt = make(text), n = mt.length, quiet = 2;
-    var cell = Math.max(2, Math.floor(px / (n + quiet * 2)));
+    var dpr = window.devicePixelRatio || 1;
+    var target = Math.max(n + quiet * 2, Math.floor(maxCss * dpr));
+    var cell = Math.max(2, Math.floor(target / (n + quiet * 2)));
     var s = cell * (n + quiet * 2);
     canvas.width = canvas.height = s;
+    canvas.style.width = canvas.style.height = (s / dpr) + "px";
     var ctx = canvas.getContext("2d");
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, s, s);
@@ -372,8 +380,13 @@
     });
     document.addEventListener("keydown", onKey);
     document.body.appendChild(m);
-    try { drawQR(m.querySelector("#qrCanvas"), d.url, 520); }
-    catch (e) { m.querySelector(".qr-frame").innerHTML = '<p style="color:#333;font-size:12px;padding:20px">QR tidak dapat dibuat.</p>'; }
+    try {
+      /* ukuran QR mengikuti lebar dan tinggi layar, maksimal 200 px */
+      var vw = window.innerWidth || 360, vh = window.innerHeight || 640;
+      var ukuran = Math.max(140, Math.floor(Math.min(vw * 0.5, vh * 0.32, 200)));
+      drawQR(m.querySelector("#qrCanvas"), d.url, ukuran);
+    }
+    catch (e) { m.querySelector(".qr-frame").innerHTML = '<p style="color:#333;font-size:12px;padding:20px;line-height:1.5">QR tidak dapat dibuat.</p>'; }
     requestAnimationFrame(function () { m.classList.add("show"); });
   }
 
