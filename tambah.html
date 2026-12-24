@@ -46,7 +46,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 .analysis-info{background:#111b38;border:1px solid #5578d855;border-radius:12px;padding:12px;font-size:12px;color:#cbd8ff;line-height:1.6;margin-top:12px}
 .source-list{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 .source-list a{color:#82b9ff;word-break:break-all}
-#hasilAnalisis{min-height:330px;font:12px/1.6 monospace}
+#hasilAnalisis{min-height:380px;font:12px/1.6 monospace}
 </style>
 </head>
 
@@ -62,15 +62,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 <h2>⚙️ Pilih Mode</h2>
 <button type="button" id="modeTambah">➕ Tambah APK Baru</button>
 <button type="button" id="modeUpdate" class="secondary">🔄 Perbarui APK Lama</button>
-<p class="mode-info">Tambah APK baru dengan analisis Gemini otomatis. Perbarui APK lama untuk mengganti versi, ukuran, atau link download.</p>
+<p class="mode-info">Tambah APK baru dengan membuat prompt Gemini berisi instruksi dan seluruh data apps.json. Perbarui APK lama untuk mengganti versi, ukuran, atau link download.</p>
 </section>
 
-<!-- FORM TAMBAH APK -->
 <div id="areaTambah">
 
 <section class="card">
 <h2>📱 Data Aplikasi</h2>
-<p class="help">Isi informasi aplikasi terlebih dahulu. Gemini akan menganalisis fitur dan kegunaan aplikasi sebelum disimpan.</p>
+<p class="help">Isi informasi dasar aplikasi. Website akan membuat prompt yang bisa langsung kamu kirim ke Gemini untuk melengkapi informasi aplikasi.</p>
 
 <label>Nama APK</label>
 <input id="nama" placeholder="Contoh: BeautyPlus">
@@ -97,7 +96,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 
 <label>Link Google Play Store (opsional)</label>
 <input id="playstore" type="url" placeholder="Boleh dikosongkan">
-<small>Gemini menggunakan link ini sebagai salah satu sumber utama analisis.</small>
+<small>Gemini akan menggunakan link ini untuk memahami fungsi dan kegunaan aplikasi.</small>
 
 <label>Kategori aplikasi (boleh lebih dari satu)</label>
 <div id="kategori" class="checks"></div>
@@ -109,7 +108,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 
 <label>Kode admin</label>
 <input id="kode" type="password" autocomplete="off" placeholder="Kode admin">
-<small>Diperlukan untuk analisis, upload gambar, dan penyimpanan APK.</small>
+<small>Diperlukan untuk mengunggah logo dan screenshot ke GitHub.</small>
 </section>
 
 <section class="card">
@@ -123,34 +122,33 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 
 <div id="thumbs" class="thumbs"></div>
 <div id="ustatus" class="status"></div>
-<small>Gambar diunggah otomatis ke GitHub saat kamu menekan tombol Analisis dengan Gemini.</small>
+<small>Gambar akan diunggah ke GitHub saat tombol Buat Prompt Gemini ditekan.</small>
 </section>
 
 <section class="card">
-<h2>🤖 Analisis Aplikasi dengan Gemini</h2>
+<h2>🤖 Buat Prompt Gemini</h2>
 
 <div id="waktu" class="waktu"></div>
 
 <div class="analysis-info">
-Gemini akan mencari informasi aplikasi, memeriksa fitur unggulan, kegunaan, kelebihan, dan fitur khusus. Periksa hasil analisis sebelum menyimpan APK.
+Website akan mengambil seluruh data apps.json terbaru, menambahkan data dasar APK baru, lalu membuat instruksi khusus untuk Gemini. Gemini yang akan menganalisis Play Store dan melengkapi informasi aplikasi.
+<br><br>
+Hasilnya berupa satu teks lengkap berisi instruksi dan seluruh JSON. Salin teks tersebut lalu kirim ke Gemini.
 </div>
 
-<button id="buat" type="button">🔎 Analisis dengan Gemini</button>
+<button id="buat" type="button">✨ Buat Prompt Gemini</button>
 <div id="status" class="status"></div>
 
-<label>Hasil analisis Gemini</label>
-<textarea id="hasilAnalisis" placeholder="Hasil analisis Gemini akan muncul di sini. Kamu bisa memeriksa dan mengeditnya sebelum menyimpan."></textarea>
+<label>Prompt Gemini + seluruh apps.json</label>
+<textarea id="hasilAnalisis" readonly placeholder="Prompt Gemini akan muncul di sini setelah proses selesai."></textarea>
 
-<div id="sumberGemini" class="status"></div>
-
-<button id="simpanTambah" type="button" disabled>💾 Simpan APK ke ANXERO</button>
+<button id="salinPrompt" type="button" disabled>📋 Salin Prompt Lengkap</button>
 
 <button id="kosong" type="button" class="secondary">Kosongkan formulir</button>
 </section>
 
 </div>
 
-<!-- FORM PERBARUI APK -->
 <div id="areaUpdate" hidden>
 
 <section class="card">
@@ -196,9 +194,6 @@ let antrean = [];
 let kategoriDipilih = [];
 let modeForm = "tambah";
 let updateId = null;
-let hasilAnalisisSiap = false;
-let dataFormAnalisis = null;
-let sumberAnalisis = [];
 
 const RESERVED = ["api","app","apps","tambah","images","index","admin","sitemap","robots","logo","favicon","tutorial","kategori","jelajahi","static","assets","vercel","404"];
 const ORD = ["id","slug","slugLama","nama","kategori","kategoriTambahan","logo","versi","ukuran","android","build","rating","tagline","deskripsi","link","tombol","playstore","unggulan","stats","mod","gambarJudul","gambar","gambarAlt","gambarCap","kelebihan","fitur","tips","kegunaan","catatan","pesanAdmin","diperbarui","sumber"];
@@ -288,7 +283,6 @@ function slugValid(s) {
 function hitungSlug(apps) {
   const pakai = new Set(RESERVED);
   const slugDari = new Map();
-  const peta = new Map();
   const tanpa = [];
 
   apps.forEach(a => {
@@ -296,7 +290,6 @@ function hitungSlug(apps) {
     if (s && !pakai.has(s.toLowerCase())) {
       slugDari.set(a, s);
       pakai.add(s.toLowerCase());
-      peta.set(s.toLowerCase(), a);
     } else {
       tanpa.push(a);
     }
@@ -325,10 +318,9 @@ function hitungSlug(apps) {
 
     pakai.add(c.toLowerCase());
     slugDari.set(a, c);
-    peta.set(c.toLowerCase(), a);
   });
 
-  return { slugDari, peta };
+  return { slugDari };
 }
 
 function slugTerpakai(kecualiId) {
@@ -401,7 +393,6 @@ function kategoriOptions() {
       kategoriDipilih = kategoriDipilih.filter(x => x !== k.id);
       if (c.checked) kategoriDipilih.push(k.id);
       infoKategori();
-      resetAnalisis();
     });
 
     l.append(
@@ -457,8 +448,7 @@ async function loadData() {
 
   } catch (e) {
     dataSiap = false;
-    status("⚠️ " + e.message +
-      " Muat ulang halaman. Data lama tidak akan dihapus.");
+    status("⚠️ " + e.message + " Muat ulang halaman.");
     $("updateStatus").textContent = "⚠️ " + e.message;
   }
 }
@@ -477,13 +467,6 @@ function pilihMode(mode) {
     isiPilihanUpdate();
     $("updateWaktu").textContent = waktuWIB().teks;
   }
-}
-
-/* ===== Reset hasil analisis ===== */
-function resetAnalisis() {
-  hasilAnalisisSiap = false;
-  dataFormAnalisis = null;
-  $("simpanTambah").disabled = true;
 }
 
 /* ===== Validasi tambah APK ===== */
@@ -552,7 +535,7 @@ function validasi() {
   };
 }
 
-/* ===== Susun data aplikasi ===== */
+/* ===== Susun data aplikasi baru ===== */
 function susunAplikasi(f, waktu) {
   const dasar = buatSlug(f.nama) ||
     ("App-" + f.id.replace(/[^A-Za-z0-9]/g, "").slice(0, 12));
@@ -693,7 +676,8 @@ function gambarKecil() {
       URL.revokeObjectURL(f.url);
       antrean.splice(i, 1);
       gambarKecil();
-      resetAnalisis();
+      $("hasilAnalisis").value = "";
+      $("salinPrompt").disabled = true;
     };
 
     d.append(im, t, x);
@@ -727,7 +711,8 @@ $("fLogo").addEventListener("change", async e => {
 
     gambarKecil();
     ustatus("Logo siap.");
-    resetAnalisis();
+    $("hasilAnalisis").value = "";
+    $("salinPrompt").disabled = true;
 
   } catch (err) {
     ustatus("Gagal menyiapkan logo: " + err.message);
@@ -756,7 +741,8 @@ $("fFoto").addEventListener("change", async e => {
 
     gambarKecil();
     ustatus(files.length + " screenshot siap.");
-    resetAnalisis();
+    $("hasilAnalisis").value = "";
+    $("salinPrompt").disabled = true;
 
   } catch (err) {
     ustatus("Gagal menyiapkan screenshot: " + err.message);
@@ -849,7 +835,7 @@ async function uploadBelum(namaApp) {
 
 /* ===== Contoh format dari apps.json ===== */
 function ambilContohFormat() {
-  return D.apps.slice(0, 2).map(a => {
+  return D.apps.slice(0, 3).map(a => {
     const hasil = {};
 
     [
@@ -869,14 +855,51 @@ function ambilContohFormat() {
   });
 }
 
-/* ===== Analisis Gemini ===== */
+/* ===== Buat instruksi Gemini ===== */
+function buatInstruksiGemini() {
+  return `Kamu membantu melengkapi file apps.json untuk website katalog APK ANXERO.
+
+Di bawah ini ada isi LENGKAP apps.json. Aplikasi baru yang harus kamu lengkapi ada di daftar "apps" dengan id "${window.__appIdUntukPrompt}".
+
+Yang harus kamu lakukan:
+1. Buka link Google Play Store pada field "playstore" aplikasi baru itu, lalu pahami fungsi dan kegunaan aplikasinya. Jika link Play Store kosong, gunakan sumber resmi lain yang relevan berdasarkan nama aplikasi.
+2. Lengkapi informasi aplikasi baru tersebut dengan bahasa Indonesia yang profesional, jelas, dan mudah dipahami.
+3. Lengkapi field berikut jika informasinya memang tersedia dan bisa dipastikan:
+   - tagline
+   - deskripsi
+   - unggulan
+   - fitur
+   - kelebihan
+   - kegunaan
+   - tips
+   - catatan
+4. Ikuti format dan gaya penulisan aplikasi lama yang sudah ada di apps.json. Gunakan struktur data yang sesuai dengan contoh aplikasi lama.
+5. Isi fitur dan kegunaan berdasarkan informasi yang benar-benar tersedia dari aplikasi. Jangan mengarang fitur, fitur premium, jumlah fitur, atau kemampuan yang tidak terbukti.
+6. Jangan mengubah data dasar aplikasi baru, seperti id, slug, nama, kategori, kategoriTambahan, logo, versi, ukuran, build, link, tombol, playstore, gambarJudul, gambar, diperbarui, dan pesanAdmin.
+7. Jangan mengubah, menghapus, atau merombak data aplikasi lama. Semua aplikasi lama harus tetap ada dan datanya dipertahankan.
+8. Jangan mengubah struktur utama apps.json, termasuk link, tutorial, kategori, dan apps.
+9. Jangan menambahkan field yang tidak diperlukan. Jika informasi opsional tidak tersedia, lebih baik hilangkan daripada mengarang.
+10. Pastikan seluruh JSON valid dan bisa langsung digunakan sebagai file apps.json.
+
+PENTING:
+- Hanya lengkapi aplikasi baru dengan id "${window.__appIdUntukPrompt}".
+- Jangan hanya mengembalikan data aplikasi baru.
+- Kembalikan SELURUH isi apps.json, termasuk semua aplikasi lama dan aplikasi baru.
+- Jawaban akhir harus berupa satu blok kode JSON lengkap tanpa penjelasan di luar blok kode.
+- Periksa tanda koma, tanda kutip, kurung kurawal, dan kurung siku agar JSON valid.
+
+Berikut isi lengkap apps.json yang harus kamu lengkapi:
+
+${window.__jsonUntukPrompt}
+`;
+}
+
+/* ===== Membuat prompt lengkap ===== */
 async function buatJSON() {
   const tombol = $("buat");
   tombol.disabled = true;
-
-  resetAnalisis();
+  $("salinPrompt").disabled = true;
   $("hasilAnalisis").value = "";
-  $("sumberGemini").textContent = "";
 
   try {
     const f = validasi();
@@ -887,75 +910,48 @@ async function buatJSON() {
     }
 
     if (antrean.some(x => !x.path)) {
-      status("Mengunggah logo dan screenshot...");
+      status("Mengunggah logo dan screenshot ke GitHub...");
 
       if (!(await uploadBelum(f.nama)))
         throw new Error("Upload gambar gagal. Periksa pesan upload.");
     }
 
-    const kode = ambilKode();
+    const waktu = waktuWIB();
+    const baru = susunAplikasi(f, waktu);
 
-    if (!kode)
-      throw new Error("Kode admin belum dimasukkan.");
-
-    status(
-      "🤖 Gemini sedang mencari dan menganalisis aplikasi...\n" +
-      "Memeriksa fitur, kegunaan, dan keunggulan aplikasi.\n" +
-      "Mohon tunggu."
-    );
-
-    const r = await fetch("/api/analyze", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-admin-code": kode
-      },
-      body: JSON.stringify({
-        nama: f.nama,
-        link: f.link,
-        playstore: f.playstore,
-        versi: f.versi,
-        build: f.build,
-        contohFormat: ambilContohFormat()
-      })
-    });
-
-    const hasil = await r.json().catch(() => ({}));
-
-    if (!r.ok || !hasil.ok) {
-      if (r.status === 401) kodeAdmin = "";
-      throw new Error(hasil.error || "Analisis Gemini gagal.");
-    }
-
-    if (!hasil.analisis || typeof hasil.analisis !== "object")
-      throw new Error("Hasil analisis Gemini tidak valid.");
-
-    $("hasilAnalisis").value =
-      JSON.stringify(hasil.analisis, null, 2);
-
-    sumberAnalisis = hasil.sumber || [];
-
-    $("sumberGemini").textContent =
-      "Model: " + (hasil.model || "Gemini") + "\n" +
-      (sumberAnalisis.length
-        ? "Sumber yang ditemukan:\n" +
-          sumberAnalisis.map((s, i) =>
-            (i + 1) + ". " + s.judul + "\n" + s.url
-          ).join("\n")
-        : "Tidak ada sumber web yang dikembalikan Gemini. Periksa hasil analisis sebelum menyimpan.");
-
-    dataFormAnalisis = {
-      ...f,
-      build: [...f.build],
-      kategori: [...f.kategori]
+    // Salin seluruh struktur apps.json tanpa mengubah data lama.
+    const hasilApps = {
+      ...D,
+      apps: [
+        baru,
+        ...D.apps
+      ]
     };
 
-    hasilAnalisisSiap = true;
-    $("simpanTambah").disabled = false;
+    // Menjaga struktur JSON lengkap, termasuk properti root lainnya.
+    const jsonLengkap = JSON.stringify(hasilApps, null, 2);
+
+    window.__appIdUntukPrompt = f.id;
+    window.__jsonUntukPrompt = jsonLengkap;
+
+    const prompt = buatInstruksiGemini();
+
+    $("hasilAnalisis").value = prompt;
+    $("salinPrompt").disabled = false;
 
     status(
-      "✅ Analisis selesai!\n\n" +
-      "Periksa hasil Gemini di bawah. Kamu bisa mengedit hasilnya sebelum menyimpan."
+      "✅ PROMPT GEMINI BERHASIL DIBUAT!\n\n" +
+      "Nama aplikasi: " + f.nama + "\n" +
+      "ID aplikasi: " + f.id + "\n" +
+      "Jumlah aplikasi lama: " + D.apps.length + "\n" +
+      "Jumlah aplikasi setelah ditambahkan: " + hasilApps.apps.length + "\n\n" +
+      "Logo dan screenshot sudah diunggah ke GitHub.\n\n" +
+      "Langkah selanjutnya:\n" +
+      "1. Tekan tombol Salin Prompt Lengkap.\n" +
+      "2. Buka Gemini.\n" +
+      "3. Tempel seluruh prompt tersebut.\n" +
+      "4. Kirim dan tunggu Gemini mengembalikan apps.json lengkap.\n" +
+      "5. Periksa hasil JSON sebelum mengganti file apps.json di GitHub."
     );
 
     $("hasilAnalisis").scrollIntoView({ behavior: "smooth" });
@@ -967,140 +963,28 @@ async function buatJSON() {
   }
 }
 
-/* ===== Simpan APK baru otomatis ===== */
-async function simpanAPKBaru() {
-  const tombol = $("simpanTambah");
-  tombol.disabled = true;
-  tombol.textContent = "⏳ Menyimpan APK...";
+/* ===== Salin prompt ===== */
+async function salinPrompt() {
+  const teks = $("hasilAnalisis").value;
+
+  if (!teks) {
+    status("Buat prompt terlebih dahulu.");
+    return;
+  }
 
   try {
-    if (!hasilAnalisisSiap || !dataFormAnalisis)
-      throw new Error("Lakukan analisis Gemini terlebih dahulu.");
-
-    if (!dataSiap)
-      throw new Error("apps.json belum berhasil dimuat.");
-
-    const f = dataFormAnalisis;
-
-    // Pastikan data form tidak berubah setelah dianalisis.
-    if (
-      val("nama") !== f.nama ||
-      val("link") !== f.link ||
-      val("versi") !== f.versi ||
-      val("ukuran").replace(",", ".") !== f.ukuran ||
-      val("playstore") !== f.playstore ||
-      JSON.stringify(ambilBuild()) !== JSON.stringify(f.build) ||
-      JSON.stringify(kategoriDipilih) !== JSON.stringify(f.kategori) ||
-      val("pesan") !== f.pesanAdmin
-    ) {
-      throw new Error("Data aplikasi berubah setelah analisis. Silakan analisis ulang.");
-    }
-
-    if (antrean.some(x => !x.path))
-      throw new Error("Ada gambar yang belum berhasil diunggah. Analisis ulang.");
-
-    const analisis = JSON.parse(val("hasilAnalisis"));
-
-    if (!analisis || typeof analisis !== "object" || Array.isArray(analisis))
-      throw new Error("Hasil analisis harus berupa JSON yang valid.");
-
-    const wajib = [
-      "tagline",
-      "deskripsi",
-      "unggulan",
-      "fitur",
-      "kelebihan",
-      "kegunaan"
-    ];
-
-    for (const k of wajib) {
-      if (!(k in analisis))
-        throw new Error("Hasil Gemini belum memiliki field " + k + ".");
-    }
-
-    const waktu = waktuWIB();
-    const baru = susunAplikasi(f, waktu);
-
-    // Pertahankan data dasar, gabungkan hasil Gemini.
-    const dasar = { ...baru };
-
-    Object.keys(analisis).forEach(k => {
-      if (![
-        "id",
-        "slug",
-        "nama",
-        "kategori",
-        "logo",
-        "versi",
-        "ukuran",
-        "build",
-        "link",
-        "tombol",
-        "playstore",
-        "gambarJudul",
-        "gambar",
-        "diperbarui",
-        "kategoriTambahan",
-        "pesanAdmin"
-      ].includes(k)) {
-        dasar[k] = analisis[k];
-      }
-    });
-
-    if (sumberAnalisis.length && !Array.isArray(dasar.sumber)) {
-      dasar.sumber = sumberAnalisis.map(s => ({
-        judul: s.judul,
-        url: s.url
-      }));
-    }
-
-    const kode = ambilKode();
-
-    if (!kode)
-      throw new Error("Kode admin belum dimasukkan.");
-
-    status("Menyimpan APK baru ke GitHub...\nMohon jangan tutup halaman.");
-
-    const r = await fetch("/api/add", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-admin-code": kode
-      },
-      body: JSON.stringify({ app: dasar })
-    });
-
-    const hasil = await r.json().catch(() => ({}));
-
-    if (!r.ok || !hasil.ok) {
-      if (r.status === 401) kodeAdmin = "";
-      throw new Error(hasil.error || "Gagal menyimpan APK.");
-    }
-
-    D.apps.unshift(dasar);
-    isiPilihanUpdate();
-
-    status(
-      "✅ APK BERHASIL DITAMBAHKAN!\n\n" +
-      "Nama: " + hasil.nama + "\n" +
-      "Total aplikasi: " + hasil.total + "\n" +
-      "Commit GitHub: " + hasil.commit + "\n\n" +
-      "Data APK berhasil disimpan.\n" +
-      "Tunggu deployment Vercel selesai agar aplikasi tampil di website."
-    );
-
-    hasilAnalisisSiap = false;
-    dataFormAnalisis = null;
-    $("simpanTambah").disabled = true;
-    $("simpanTambah").textContent = "💾 Simpan APK ke ANXERO";
-
-    $("status").scrollIntoView({ behavior: "smooth" });
-
+    await navigator.clipboard.writeText(teks);
+    status("✅ Prompt lengkap berhasil disalin!\n\nSekarang buka Gemini dan tempel prompt tersebut.");
   } catch (e) {
-    status("⚠️ " + e.message);
-  } finally {
-    tombol.disabled = false;
-    tombol.textContent = "💾 Simpan APK ke ANXERO";
+    $("hasilAnalisis").focus();
+    $("hasilAnalisis").select();
+
+    try {
+      document.execCommand("copy");
+      status("✅ Prompt berhasil disalin. Sekarang tempel ke Gemini.");
+    } catch {
+      status("Gagal menyalin otomatis. Tekan lama teks prompt, lalu pilih Salin.");
+    }
   }
 }
 
@@ -1249,12 +1133,7 @@ function kosongkanForm() {
 
   gambarKecil();
 
-  hasilAnalisisSiap = false;
-  dataFormAnalisis = null;
-  sumberAnalisis = [];
-
-  $("simpanTambah").disabled = true;
-  $("sumberGemini").textContent = "";
+  $("salinPrompt").disabled = true;
 
   ustatus("");
 
@@ -1266,7 +1145,7 @@ function kosongkanForm() {
 
 /* ===== Event ===== */
 $("buat").addEventListener("click", buatJSON);
-$("simpanTambah").addEventListener("click", simpanAPKBaru);
+$("salinPrompt").addEventListener("click", salinPrompt);
 $("kosong").addEventListener("click", kosongkanForm);
 
 $("kode").addEventListener("input", () => {
@@ -1278,21 +1157,6 @@ $("modeUpdate").addEventListener("click", () => pilihMode("update"));
 
 $("pilihApp").addEventListener("change", muatPilihanApp);
 $("buatUpdate").addEventListener("click", buatUpdateJSON);
-
-[
-  "nama",
-  "link",
-  "versi",
-  "ukuran",
-  "playstore",
-  "pesan"
-].forEach(id => {
-  $(id).addEventListener("input", resetAnalisis);
-});
-
-document.querySelectorAll(".build").forEach(x => {
-  x.addEventListener("change", resetAnalisis);
-});
 
 tampilWaktu();
 setInterval(tampilWaktu, 15000);
