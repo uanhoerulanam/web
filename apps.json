@@ -151,6 +151,10 @@
       "id": "lainnya",
       "label": "Lainnya",
       "ikon": "✨"
+    },
+    {
+      "id": "sw-hd",
+      "label": "SW HD"
     }
   ],
   "apps": [
