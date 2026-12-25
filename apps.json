@@ -163,6 +163,120 @@
   ],
   "apps": [
     {
+      "id": "capcut",
+      "slug": "Capcut",
+      "nama": "capcut",
+      "kategori": "editor-umum",
+      "logo": "images/capcut-logo-8mvt.png",
+      "versi": "20.7.0",
+      "ukuran": "325.54",
+      "build": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "tagline": "Aplikasi editor video all-in-one untuk memotong klip, menambahkan efek, musik, teks, subtitle otomatis, dan memakai template siap pakai dengan mudah.",
+      "deskripsi": "CapCut adalah aplikasi pengeditan video serbaguna untuk Android yang dirancang agar mudah digunakan baik oleh pemula maupun kreator konten. Aplikasi ini menyediakan alat pengeditan dasar seperti memotong, memisahkan, menggabungkan klip, dan mengatur kecepatan video, serta fitur kreatif seperti overlay, animasi keyframe, chroma key, penghapus latar belakang, filter, transisi, efek visual, stiker, musik, dan subtitle otomatis. Pengguna juga dapat memanfaatkan template video siap pakai serta menyesuaikan resolusi dan frame rate saat mengekspor hasil edit.",
+      "link": "https://sfl.gl/tFJRg",
+      "tombol": "Download APK",
+      "playstore": "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas",
+      "gambarJudul": "Tampilan Aplikasi",
+      "gambar": [
+        "images/capcut-ss-vruu.jpg",
+        "images/capcut-ss-5idn.jpg",
+        "images/capcut-ss-7dtw.jpg",
+        "images/capcut-ss-rrqz.jpg",
+        "images/capcut-ss-eqwe.jpg"
+      ],
+      "unggulan": [
+        "Alat pengeditan video lengkap mulai dari pemotongan dasar hingga multi-layer (overlay)",
+        "Mendukung animasi keyframe, pengaturan kecepatan (speed), dan efek transisi",
+        "Dilengkapi teks, beragam gaya font, serta pembuatan subtitle otomatis (auto captions)",
+        "Menyediakan pustaka musik, efek suara, ekstraksi audio, dan fitur sulih suara (voiceover)",
+        "Pilihan filter, efek visual, stiker, dan template video siap pakai",
+        "Mendukung penghapusan latar belakang dan efek chroma key (layar hijau)",
+        "Pengaturan resolusi dan frame rate ekspor untuk hasil video yang tajam"
+      ],
+      "kelebihan": [
+        "Antarmuka rapi dan mudah dipelajari untuk pemula maupun kreator berpengalaman",
+        "Fitur pengeditan video dan audio yang lengkap dalam satu aplikasi",
+        "Mendukung pembuatan konten pendek untuk berbagai platform media sosial",
+        "Tersedia template siap pakai untuk mempercepat proses pengeditan",
+        "Mendukung ekspor video dalam berbagai pilihan resolusi dan frame rate sesuai perangkat",
+        "Mendukung arsitektur arm64-v8a dan armeabi-v7a"
+      ],
+      "fitur": [
+        {
+          "judul": "Pengeditan Video Dasar & Lanjutan",
+          "poin": [
+            "Memotong (trim), memisahkan (split), menggabungkan klip, dan membalikkan (reverse) video",
+            "Mengatur kecepatan putar video untuk efek gerak lambat (slow motion) atau gerak cepat",
+            "Pengeditan multi-layer menggunakan overlay (Picture-in-Picture)",
+            "Animasi keyframe dan masker (masking) untuk mengatur gerakan serta komposisi visual",
+            "Fitur chroma key (layar hijau) dan penghapusan latar belakang video"
+          ]
+        },
+        {
+          "judul": "Teks & Subtitle Otomatis",
+          "poin": [
+            "Menambahkan teks dengan berbagai pilihan font, warna, gaya, dan animasi",
+            "Membuat subtitle otomatis (auto captions) dari ucapan di dalam video",
+            "Dukungan fitur teks ke suara (text-to-speech) untuk narasi praktis"
+          ]
+        },
+        {
+          "judul": "Audio & Musik",
+          "poin": [
+            "Menambahkan musik latar dan efek suara dari pustaka aplikasi",
+            "Mengekstrak audio dari file video lain untuk digunakan dalam proyek",
+            "Merekam sulih suara (voiceover) langsung di dalam aplikasi",
+            "Mengatur volume serta efek fade-in dan fade-out audio"
+          ]
+        },
+        {
+          "judul": "Filter, Efek, Transisi & Stiker",
+          "poin": [
+            "Beragam filter warna serta penyesuaian kecerahan, kontras, saturasi, dan warna dasar",
+            "Efek visual dan animasi masuk/keluar untuk memperkaya tampilan klip",
+            "Transisi antar klip agar perpindahan adegan lebih halus",
+            "Pilihan stiker untuk mempercantik konten video"
+          ]
+        },
+        {
+          "judul": "Template, Ekspor & Berbagi",
+          "poin": [
+            "Template video siap pakai untuk menyusun konten dengan lebih cepat",
+            "Mengatur rasio aspek video sesuai kebutuhan platform tujuan",
+            "Menyesuaikan resolusi dan frame rate sebelum mengekspor video",
+            "Memudahkan penyimpanan dan berbagi hasil edit ke berbagai media sosial"
+          ]
+        }
+      ],
+      "kegunaan": [
+        "Mengedit video pendek untuk TikTok, Instagram Reels, YouTube Shorts, atau status media sosial",
+        "Membuat vlog, video dokumentasi, atau kompilasi klip harian",
+        "Menambahkan subtitle otomatis pada video tutorial, ulasan, atau konten berbicara",
+        "Menggabungkan beberapa potongan video dengan musik, efek suara, dan transisi",
+        "Membuat video secara cepat menggunakan template yang sudah tersedia",
+        "Menghapus atau mengganti latar belakang video untuk kebutuhan konten kreatif"
+      ],
+      "tips": [
+        "Atur rasio aspek di awal pengeditan agar sesuai dengan platform tempat video akan diunggah",
+        "Gunakan koneksi internet yang stabil saat mengunduh musik, efek, stiker, font, template, atau memakai fitur subtitle otomatis",
+        "Sesuaikan resolusi dan frame rate ekspor dengan kebutuhan platform serta kemampuan HP agar proses render tetap lancar",
+        "Bersihkan cache aplikasi secara berkala apabila ruang penyimpanan mulai penuh",
+        "Pastikan ruang penyimpanan mencukupi sebelum mengedit atau mengekspor video berdurasi panjang",
+        "Periksa kembali hasil video secara menyeluruh sebelum mengekspor dan menyimpannya ke galeri"
+      ],
+      "catatan": [
+        "Ukuran APK 325.54 MB belum termasuk ruang tambahan untuk cache, aset unduhan, dan file proyek video.",
+        "Beberapa fitur seperti template daring, aset efek, dan fitur berbasis AI atau cloud memerlukan koneksi internet.",
+        "Ketersediaan sebagian efek, filter, musik, font, template, dan fitur lanjutan (termasuk fitur berbayar/Pro) dapat berbeda tergantung wilayah, versi aplikasi, dan perangkat.",
+        "Kecepatan proses ekspor serta opsi resolusi dan frame rate tertinggi bergantung pada spesifikasi perangkat.",
+        "Ketersediaan dan batas penggunaan fitur dapat berubah mengikuti pembaruan aplikasi."
+      ],
+      "diperbarui": "2026-12-25T14:41:55.857+07:00"
+    },
+    {
       "id": "clearstatus",
       "slug": "clearStatus",
       "nama": "clearStatus",
