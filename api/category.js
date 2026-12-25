@@ -10,7 +10,10 @@ function samaAman(a, b) {
 }
 
 function gagal(res, kode, pesan) {
-  return res.status(kode).json({ ok: false, error: pesan });
+  return res.status(kode).json({
+    ok: false,
+    error: pesan
+  });
 }
 
 export default async function handler(req, res) {
@@ -38,23 +41,6 @@ export default async function handler(req, res) {
     return gagal(res, 401, "Kode admin salah.");
   }
 
-  const kategori = req.body?.kategori || {};
-  const id = String(kategori.id || "").trim().toLowerCase();
-  const label = String(kategori.label || "").trim();
-  const ikon = String(kategori.ikon || "").trim();
-
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
-    return gagal(res, 400, "ID kategori tidak valid. Gunakan huruf kecil dan tanda hubung.");
-  }
-
-  if (!label || label.length > 40) {
-    return gagal(res, 400, "Nama kategori wajib diisi, maksimal 40 karakter.");
-  }
-
-  if (id === "dewasa") {
-    return gagal(res, 400, "ID kategori tersebut tidak dapat ditambahkan melalui halaman ini.");
-  }
-
   async function gh(path, opsi = {}) {
     const r = await fetch(
       "https://api.github.com/repos/" + repo + path,
@@ -67,7 +53,9 @@ export default async function handler(req, res) {
           "User-Agent": "anxero-admin",
           "Content-Type": "application/json"
         },
-        body: opsi.body ? JSON.stringify(opsi.body) : undefined,
+        body: opsi.body
+          ? JSON.stringify(opsi.body)
+          : undefined,
         signal: AbortSignal.timeout(20000)
       }
     );
@@ -96,23 +84,186 @@ export default async function handler(req, res) {
       Buffer.from(file.content, "base64").toString("utf8")
     );
 
-    if (!Array.isArray(data.kategori) || !Array.isArray(data.apps)) {
+    if (
+      !Array.isArray(data.kategori) ||
+      !Array.isArray(data.apps)
+    ) {
       return gagal(res, 500, "Struktur apps.json tidak sesuai.");
     }
 
-    if (data.kategori.some(k => String(k.id) === id)) {
-      return gagal(res, 409, "ID kategori sudah digunakan.");
+    /*
+     * AKSI KHUSUS:
+     * Gabungkan Editor Foto ke Editor.
+     *
+     * - ID editor tetap dipakai.
+     * - Label editor menjadi Editor.
+     * - ID foto dihapus.
+     * - Semua aplikasi dengan kategori foto
+     *   dipindahkan ke editor.
+     * - SW HD dan kategori lainnya tidak diubah.
+     */
+    if (req.body?.action === "gabungkan-editor-foto") {
+      const editor = data.kategori.find(
+        k => String(k.id) === "editor"
+      );
+
+      const foto = data.kategori.find(
+        k => String(k.id) === "foto"
+      );
+
+      if (!editor) {
+        return gagal(
+          res,
+          404,
+          "Kategori editor tidak ditemukan."
+        );
+      }
+
+      let jumlahDiubah = 0;
+
+      editor.label = "Editor";
+      editor.ikon = "✏️";
+
+      data.kategori = data.kategori.filter(
+        k => String(k.id) !== "foto"
+      );
+
+      for (const app of data.apps) {
+        let berubah = false;
+
+        if (String(app.kategori) === "foto") {
+          app.kategori = "editor";
+          berubah = true;
+        }
+
+        if (Array.isArray(app.kategoriTambahan)) {
+          const kategoriBaru = [];
+
+          for (const id of app.kategoriTambahan) {
+            const tujuan = id === "foto" ? "editor" : id;
+
+            if (
+              tujuan !== app.kategori &&
+              !kategoriBaru.includes(tujuan)
+            ) {
+              kategoriBaru.push(tujuan);
+            }
+          }
+
+          if (
+            JSON.stringify(kategoriBaru) !==
+            JSON.stringify(app.kategoriTambahan)
+          ) {
+            berubah = true;
+          }
+
+          if (kategoriBaru.length) {
+            app.kategoriTambahan = kategoriBaru;
+          } else {
+            delete app.kategoriTambahan;
+          }
+        }
+
+        if (berubah) jumlahDiubah++;
+      }
+
+      const hasil = await gh("/contents/apps.json", {
+        method: "PUT",
+        body: {
+          message: "Gabungkan kategori Editor Foto ke Editor",
+          content: Buffer.from(
+            JSON.stringify(data, null, 2) + "\n"
+          ).toString("base64"),
+          sha: file.sha,
+          branch
+        }
+      });
+
+      return res.status(200).json({
+        ok: true,
+        message: "Kategori Editor Foto berhasil digabungkan ke Editor.",
+        kategori: {
+          id: "editor",
+          label: editor.label,
+          ikon: editor.ikon
+        },
+        kategoriFotoDihapus: Boolean(foto),
+        aplikasiDiperbarui: jumlahDiubah,
+        totalKategori: data.kategori.length,
+        commit: hasil.commit.sha
+      });
     }
 
-    if (data.kategori.some(
-      k => String(k.label || "").toLowerCase() === label.toLowerCase()
-    )) {
-      return gagal(res, 409, "Nama kategori sudah digunakan.");
+    /*
+     * FITUR LAMA:
+     * Tambah kategori baru.
+     */
+    const kategori = req.body?.kategori || {};
+
+    const id = String(kategori.id || "")
+      .trim()
+      .toLowerCase();
+
+    const label = String(kategori.label || "").trim();
+    const ikon = String(kategori.ikon || "").trim();
+
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
+      return gagal(
+        res,
+        400,
+        "ID kategori tidak valid. Gunakan huruf kecil dan tanda hubung."
+      );
+    }
+
+    if (!label || label.length > 40) {
+      return gagal(
+        res,
+        400,
+        "Nama kategori wajib diisi, maksimal 40 karakter."
+      );
+    }
+
+    if (ikon.length > 30) {
+      return gagal(
+        res,
+        400,
+        "Ikon kategori terlalu panjang."
+      );
+    }
+
+    if (id === "dewasa") {
+      return gagal(
+        res,
+        400,
+        "ID kategori tersebut tidak dapat ditambahkan melalui halaman ini."
+      );
+    }
+
+    if (data.kategori.some(k => String(k.id) === id)) {
+      return gagal(
+        res,
+        409,
+        "ID kategori sudah digunakan."
+      );
+    }
+
+    if (
+      data.kategori.some(
+        k => String(k.label || "").toLowerCase() === label.toLowerCase()
+      )
+    ) {
+      return gagal(
+        res,
+        409,
+        "Nama kategori sudah digunakan."
+      );
     }
 
     const baru = { id, label };
 
-    if (ikon) baru.ikon = ikon;
+    if (ikon) {
+      baru.ikon = ikon;
+    }
 
     data.kategori.push(baru);
 
@@ -137,16 +288,22 @@ export default async function handler(req, res) {
     });
 
   } catch (e) {
-    console.error("Tambah kategori gagal:", e.status, e.message);
+    console.error(
+      "Pengelolaan kategori gagal:",
+      e.status,
+      e.message
+    );
 
     return gagal(
       res,
-      e.status === 409 || e.status === 422 ? 409 : e.status || 500,
+      e.status === 409 || e.status === 422
+        ? 409
+        : e.status || 500,
       e.status === 401 || e.status === 403
         ? "GitHub menolak token. Periksa izin Contents: Read and write."
         : e.status === 404
           ? "Repository, branch, atau apps.json tidak ditemukan."
-          : e.message || "Gagal menyimpan kategori."
+          : e.message || "Gagal mengelola kategori."
     );
   }
 }
