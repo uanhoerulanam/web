@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,247 +6,171 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#080615">
 <title>Tambah Aplikasi | ANXERO</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:radial-gradient(circle at top left,#18265a,#080615 55%);color:#f4f4ff;min-height:100vh;padding:20px 14px 50px}
+body{font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at top left,#18265a,#080615 55%);color:#f4f4ff;min-height:100vh;padding:18px 14px 60px}
 .container{max-width:560px;margin:auto}
-header{text-align:center;padding:20px 10px}
-header h1{font-size:24px;background:linear-gradient(90deg,#39a5ff,#d45cff);background-clip:text;-webkit-background-clip:text;color:transparent}
-header p{font-size:13px;color:#aaa8c5;margin-top:8px}
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.17);border-radius:18px;padding:18px;margin-bottom:15px;box-shadow:0 8px 25px #0004}
-h2{font-size:16px;margin-bottom:6px}
-label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px;color:#d8d9f4}
-input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #ffffff30;background:#100d25;color:white;font:14px Arial;outline:none}
+header{text-align:center;padding:14px 10px 8px}
+header h1{font-size:23px;background:linear-gradient(90deg,#39a5ff,#d45cff);background-clip:text;-webkit-background-clip:text;color:transparent}
+header p{font-size:12.5px;color:#aaa8c5;margin-top:6px}
+header .data{font-size:11.5px;color:#7f88b8;margin-top:4px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.17);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 25px #0004}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px;color:#d8d9f4}
+label:first-child{margin-top:0}
+input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #ffffff30;background:#100d25;color:#fff;font:14px Arial;outline:none}
 input:focus,select:focus{border-color:#7b8dff}
-textarea{width:100%;min-height:90px;resize:vertical;padding:13px;border-radius:11px;border:1px solid #ffffff30;background:#100d25;color:white;font:14px Arial;outline:none}
+textarea{width:100%;min-height:80px;resize:vertical;padding:12px;border-radius:11px;border:1px solid #ffffff30;background:#100d25;color:#fff;font:14px Arial;outline:none}
 textarea:focus{border-color:#7b8dff}
-textarea::placeholder,input::placeholder{color:#85819f}
-small,.help{display:block;color:#aaa8c5;font-size:11.5px;line-height:1.5;margin-top:6px}
-button{width:100%;padding:14px;border:0;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;color:white;background:linear-gradient(100deg,#3478ff,#a83cff);margin-top:12px}
-button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:#ffffff15;border:1px solid #ffffff30}
-.status{font-size:13px;line-height:1.6;color:#c6c8e8;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.preview{background:#080615;border:1px solid #ffffff20;border-radius:12px;padding:13px;margin-top:12px;overflow-wrap:anywhere}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max-height:400px;overflow:auto}
+::placeholder{color:#85819f}
+small{display:block;color:#aaa8c5;font-size:11.5px;line-height:1.5;margin-top:6px}
+button{width:100%;padding:14px;border:0;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(100deg,#3478ff,#a83cff);margin-top:14px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.tabs{display:flex;gap:10px;padding:8px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.17);margin-bottom:14px}
+.tabs button{margin:0;background:#ffffff12;border:1px solid #ffffff22;font-weight:700}
+.tabs button.on{background:linear-gradient(100deg,#3478ff,#a83cff);border-color:transparent}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:380px){.row{grid-template-columns:1fr}}
 .checks{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
-.chk{display:flex;align-items:center;gap:8px;padding:11px 13px;border:1px solid #ffffff30;border-radius:11px;background:#100d25;font-size:13px;font-weight:700;cursor:pointer;margin:0;color:#f4f4ff}
+.chk{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #ffffff30;border-radius:11px;background:#100d25;font-size:13px;font-weight:700;cursor:pointer;margin:0;color:#f4f4ff}
 .chk input{width:18px;height:18px;padding:0;accent-color:#3478ff}
-.filebtn{display:block;text-align:center;padding:13px;border-radius:12px;background:#ffffff15;border:1px dashed #ffffff55;font-size:13.5px;font-weight:700;cursor:pointer;margin-top:8px;color:#fff}
+details{margin-top:14px;border:1px solid #ffffff22;border-radius:12px;padding:12px;background:#0d0b20}
+summary{cursor:pointer;font-size:13px;font-weight:700;color:#c9d2ff}
+.filebtn{display:block;text-align:center;padding:12px;border-radius:12px;background:#ffffff15;border:1px dashed #ffffff55;font-size:13px;font-weight:700;cursor:pointer;margin-top:8px;color:#fff}
+.filebtn input{display:none}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.th{position:relative;width:72px}
-.th img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid #ffffff40;display:block}
-.th span{display:block;font-size:10px;text-align:center;color:#aaa8c5;margin-top:3px}
-.th button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;padding:0;margin:0;border-radius:50%;font-size:11px;background:#8a2231}
-.waktu{background:#0a2a14;border:1px solid #25d36680;color:#9af0b8;border-radius:12px;padding:12px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-.mode-info{font-size:12px;color:#aaa8c5;line-height:1.6;margin-top:8px}
-.analysis-info{background:#111b38;border:1px solid #5578d855;border-radius:12px;padding:12px;font-size:12px;color:#cbd8ff;line-height:1.6;margin-top:12px}
-.source-list{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
-.source-list a{color:#82b9ff;word-break:break-all}
-#hasilAnalisis{min-height:380px;font:12px/1.6 monospace}
-#hasilGemini{min-height:300px;font:12px/1.6 monospace}
-.upload-info{background:#102a20;border:1px solid #25d36655;border-radius:12px;padding:12px;color:#b8f5ce;font-size:12px;line-height:1.6;margin-top:12px}
-
-/* Pengelola kategori */
-.category-manager{margin-top:16px;padding:14px;border:1px solid #7185ff55;border-radius:13px;background:#10172e}
-.category-manager h3{font-size:14px;margin-bottom:7px}
-.category-manager .help{margin-bottom:12px}
-.category-manager button{margin-top:14px}
-.category-manager .status{margin-top:10px}
-.category-manager .category-note{font-size:11px;color:#aaa8c5;line-height:1.6;margin-top:8px}
+.thumbs img{width:62px;height:62px;object-fit:cover;border-radius:10px;border:1px solid #ffffff40;display:block}
+.status{font-size:13px;line-height:1.6;color:#c6c8e8;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1px}
+.status.ok{color:#8ff0b0}
+.status.err{color:#ff9b9b}
+#pilihApp{padding:8px}
+#pilihApp option{padding:9px 6px;border-radius:8px}
+@media(max-width:380px){.row{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 <div class="container">
 
 <header>
-<h1>ANKRAIXMOTION</h1>
-<p>Tambah dan perbarui aplikasi</p>
+  <h1>ANXERO</h1>
+  <p>Tambah &amp; update APK — isi, simpan, selesai</p>
+  <p class="data" id="dataInfo">memuat data…</p>
 </header>
 
 <section class="card">
-<h2>⚙️ Pilih Mode</h2>
-<button type="button" id="modeTambah">➕ Tambah APK Baru</button>
-<button type="button" id="modeUpdate" class="secondary">🔄 Perbarui APK Lama</button>
-<p class="mode-info">Tambah APK baru dengan membuat prompt Gemini berisi instruksi dan seluruh data apps.json. Perbarui APK lama untuk mengganti versi, ukuran, atau link download.</p>
+  <label for="kode">🔑 Kode admin</label>
+  <input id="kode" type="password" autocomplete="off" placeholder="Kode admin ANXERO">
+  <small id="kodeInfo">Disimpan di HP ini — cukup diisi sekali.</small>
 </section>
 
-<div id="areaTambah">
-
-<section class="card">
-<h2>📱 Data Aplikasi</h2>
-<p class="help">Isi informasi dasar aplikasi. Website akan membuat prompt yang bisa langsung kamu kirim ke Gemini untuk melengkapi informasi aplikasi.</p>
-
-<label>Nama APK</label>
-<input id="nama" placeholder="Contoh: BeautyPlus">
-
-<label>Link download APK</label>
-<input id="link" type="url" placeholder="https://...">
-
-<label>Arsitektur APK (boleh pilih keduanya)</label>
-<div class="checks">
-<label class="chk"><input type="checkbox" class="build" value="arm64-v8a"> arm64-v8a</label>
-<label class="chk"><input type="checkbox" class="build" value="armeabi-v7a"> armeabi-v7a</label>
+<div class="tabs">
+  <button type="button" id="tabTambah" class="on">➕ Tambah APK</button>
+  <button type="button" id="tabUpdate">🔄 Update APK</button>
 </div>
 
-<div class="row">
-<div>
-<label>Versi APK</label>
-<input id="versi" placeholder="Contoh: 9.96.1">
-</div>
-<div>
-<label>Ukuran APK (MB)</label>
-<input id="ukuran" inputmode="decimal" placeholder="Contoh: 50.15">
-</div>
-</div>
+<section class="card" id="areaTambah">
+  <label for="nama">Nama APK</label>
+  <input id="nama" placeholder="Contoh: BeautyPlus">
 
-<label>Link Google Play Store (opsional)</label>
-<input id="playstore" type="url" placeholder="Boleh dikosongkan">
-<small>Gemini akan menggunakan link ini untuk memahami fungsi dan kegunaan aplikasi.</small>
+  <label for="link">Link download APK</label>
+  <input id="link" type="url" placeholder="https://...">
 
-<label>Kategori aplikasi (boleh lebih dari satu)</label>
-<div id="kategori" class="checks"></div>
-<small id="kategoriInfo"></small>
+  <label for="playstore">Link Google Play Store <span style="font-weight:400;color:#aaa8c5">(opsional)</span></label>
+  <input id="playstore" type="url" placeholder="https://play.google.com/store/apps/details?id=...">
+  <small>Kalau diisi, logo, screenshot, deskripsi, fitur, dan lainnya diambil otomatis.</small>
 
-<!-- Pengelola kategori baru -->
-<div class="category-manager">
-<h3>➕ Tambah Kategori Baru</h3>
-<p class="help">Tambahkan kategori sendiri. Kategori akan disimpan permanen di apps.json dan bisa digunakan untuk aplikasi berikutnya.</p>
+  <div class="row">
+    <div>
+      <label for="versi">Versi</label>
+      <input id="versi" placeholder="9.96.1">
+    </div>
+    <div>
+      <label for="ukuran">Ukuran (MB)</label>
+      <input id="ukuran" inputmode="decimal" placeholder="50.15">
+    </div>
+  </div>
 
-<label>Nama kategori</label>
-<input id="kategoriBaruNama" placeholder="Contoh: HD SW">
+  <label for="kategori">Kategori</label>
+  <select id="kategori">
+    <option value="">— pilih kategori —</option>
+  </select>
 
-<label>ID kategori</label>
-<input id="kategoriBaruId" placeholder="Contoh: hd-sw">
+  <label>Arsitektur</label>
+  <div class="checks">
+    <label class="chk"><input type="checkbox" class="build" value="arm64-v8a" checked> arm64-v8a</label>
+    <label class="chk"><input type="checkbox" class="build" value="armeabi-v7a"> armeabi-v7a</label>
+  </div>
 
-<label>Ikon kategori (opsional)</label>
-<input id="kategoriBaruIkon" placeholder="Contoh: ✨">
+  <details>
+    <summary>⚙️ Opsi manual (kalau tanpa Play Store)</summary>
 
-<button type="button" id="tambahKategori">➕ Simpan Kategori Baru</button>
-<div id="kategoriBaruStatus" class="status"></div>
-<p class="category-note">ID kategori dibuat otomatis dari nama kategori. Kamu juga bisa mengubah ID secara manual. Gunakan huruf kecil, angka, dan tanda hubung.</p>
-</div>
+    <label>Logo aplikasi</label>
+    <label class="filebtn">📷 Pilih logo<input type="file" id="fLogo" accept="image/*"></label>
+    <div class="thumbs" id="thLogo"></div>
 
-<label>Pesan dari admin (boleh dikosongkan)</label>
-<textarea id="pesan" placeholder="Contoh: Pakai versi ini kalau versi lama error."></textarea>
-<small>Tampil di halaman aplikasi. Kalau kosong, bagian pesan tidak muncul.</small>
+    <label>Screenshot (boleh banyak)</label>
+    <label class="filebtn">🖼️ Pilih screenshot<input type="file" id="fFoto" accept="image/*" multiple></label>
+    <div class="thumbs" id="thFoto"></div>
 
-<label>Kode admin</label>
-<input id="kode" type="password" autocomplete="off" placeholder="Kode admin">
-<small>Diperlukan untuk mengunggah logo, screenshot, kategori, dan hasil apps.json ke GitHub.</small>
+    <label for="tagline">Tagline (opsional)</label>
+    <input id="tagline" placeholder="Satu kalimat singkat tentang aplikasi">
+
+    <label for="deskripsi">Deskripsi (opsional)</label>
+    <textarea id="deskripsi" placeholder="Tulis deskripsi singkat aplikasi..."></textarea>
+  </details>
+
+  <button type="button" id="btnSimpan">✨ Simpan APK</button>
+  <div class="status" id="status"></div>
 </section>
 
-<section class="card">
-<h2>🖼️ Logo dan Screenshot</h2>
+<section class="card" id="areaUpdate" hidden>
+  <label for="cari">Cari aplikasi</label>
+  <input id="cari" placeholder="Ketik nama aplikasi...">
 
-<label>Logo aplikasi</label>
-<label class="filebtn">📷 Pilih logo dari HP<input type="file" id="fLogo" accept="image/*" hidden></label>
+  <label for="pilihApp">Pilih aplikasi</label>
+  <select id="pilihApp" size="6"></select>
 
-<label>Screenshot aplikasi (boleh banyak)</label>
-<label class="filebtn">🖼️ Pilih screenshot dari HP<input type="file" id="fFoto" accept="image/*" multiple hidden></label>
+  <div class="row">
+    <div>
+      <label for="uVersi">Versi baru</label>
+      <input id="uVersi" placeholder="9.96.2">
+    </div>
+    <div>
+      <label for="uUkuran">Ukuran (MB)</label>
+      <input id="uUkuran" inputmode="decimal" placeholder="50.15">
+    </div>
+  </div>
 
-<div id="thumbs" class="thumbs"></div>
-<div id="ustatus" class="status"></div>
-<small>Gambar akan diunggah ke GitHub saat tombol Buat Prompt Gemini ditekan.</small>
+  <label for="uLink">Link download APK</label>
+  <input id="uLink" type="url" placeholder="https://...">
+
+  <button type="button" id="btnUpdate">💾 Simpan Perubahan</button>
+  <div class="status" id="ustatus"></div>
 </section>
-
-<section class="card">
-<h2>🤖 Buat Prompt Gemini</h2>
-
-<div id="waktu" class="waktu"></div>
-
-<div class="analysis-info">
-Website akan mengambil seluruh data apps.json terbaru, menambahkan data dasar APK baru, lalu membuat instruksi khusus untuk Gemini. Gemini yang akan menganalisis Play Store dan melengkapi informasi aplikasi.
-<br><br>
-Hasilnya berupa satu teks lengkap berisi instruksi dan seluruh JSON. Salin teks tersebut lalu kirim ke Gemini.
-</div>
-
-<button id="buat" type="button">✨ Buat Prompt Gemini</button>
-<div id="status" class="status"></div>
-
-<label>Prompt Gemini + seluruh apps.json</label>
-<textarea id="hasilAnalisis" readonly placeholder="Prompt Gemini akan muncul di sini setelah proses selesai."></textarea>
-
-<button id="salinPrompt" type="button" disabled>📋 Salin Prompt Lengkap</button>
-
-<div class="upload-info">
-<b>📤 Upload Hasil Gemini ke ANXERO</b><br><br>
-Setelah Gemini mengembalikan seluruh isi apps.json, salin JSON tersebut dan tempelkan ke kolom di bawah.
-<br><br>
-Sistem akan memeriksa apakah semua aplikasi lama masih lengkap dan tidak berubah sebelum mengunggah ke GitHub.
-</div>
-
-<label>Hasil JSON lengkap dari Gemini</label>
-<textarea id="hasilGemini" placeholder="Tempel seluruh hasil apps.json dari Gemini di sini..."></textarea>
-
-<small>Tempel seluruh JSON, bukan hanya data aplikasi baru. Jika Gemini menyertakan tanda ```json, sistem akan mencoba membersihkannya otomatis.</small>
-
-<button id="uploadGemini" type="button">🚀 Periksa dan Upload ke ANXERO</button>
-<div id="uploadGeminiStatus" class="status"></div>
-
-<button id="kosong" type="button" class="secondary">Kosongkan formulir</button>
-</section>
-
-</div>
-
-<div id="areaUpdate" hidden>
-
-<section class="card">
-<h2>🔄 Perbarui APK Lama</h2>
-<p class="help">Pilih aplikasi yang sudah ada di apps.json. Kamu hanya perlu mengubah versi, ukuran, atau link download.</p>
-
-<label>Pilih aplikasi</label>
-<select id="pilihApp">
-<option value="">-- Pilih aplikasi --</option>
-</select>
-
-<label>Nama APK</label>
-<input id="updateNama" readonly placeholder="Pilih aplikasi terlebih dahulu">
-
-<label>Versi APK</label>
-<input id="updateVersi" placeholder="Contoh: 9.96.1">
-
-<label>Ukuran APK (MB)</label>
-<input id="updateUkuran" inputmode="decimal" placeholder="Contoh: 50.15">
-
-<label>Link download APK</label>
-<input id="updateLink" type="url" placeholder="https://...">
-
-<div id="updateWaktu" class="waktu" style="margin-top:15px"></div>
-<small>Tanggal diperbarui otomatis menggunakan waktu WIB saat tombol simpan ditekan.</small>
-
-<button id="buatUpdate" type="button">⚡ Simpan Pembaruan</button>
-<div id="updateStatus" class="status"></div>
-</section>
-
-</div>
 
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-const val = id => $(id).value.trim();
+const $ = (id) => document.getElementById(id);
+const val = (id) => { const el = $(id); return el && el.value ? el.value.trim() : ""; };
 
-let D = { link: {}, tutorial: {}, kategori: [], apps: [] };
-let dataSiap = false;
-let kodeAdmin = "";
-let antrean = [];
-let kategoriDipilih = [];
-let modeForm = "tambah";
-let updateId = null;
+const state = {
+  apps: [],
+  kategori: [],
+  kode: "",
+  logoManual: null,
+  fotoManual: []
+};
 
 const RESERVED = ["api","app","apps","tambah","images","index","admin","sitemap","robots","logo","favicon","tutorial","kategori","jelajahi","static","assets","vercel","404"];
-const ORD = ["id","slug","slugLama","nama","kategori","kategoriTambahan","logo","versi","ukuran","android","build","rating","tagline","deskripsi","link","tombol","playstore","unggulan","stats","mod","gambarJudul","gambar","gambarAlt","gambarCap","kelebihan","fitur","tips","kegunaan","catatan","pesanAdmin","diperbarui","sumber"];
-const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 
-function status(t) { $("status").textContent = t; }
-function ustatus(t) { $("ustatus").textContent = t; }
+try { state.kode = localStorage.getItem("anxero_kode") || ""; } catch (e) {}
 
-const ambilBuild = () =>
-  [...document.querySelectorAll(".build:checked")].map(x => x.value);
+/* ===== util ===== */
+function acak(n) {
+  const c = "abcdefghijklmnopqrstuvwxyz0123456789";
+  let s = "";
+  for (let i = 0; i < n; i++) s += c[Math.floor(Math.random() * c.length)];
+  return s;
+}
 
 function slugId(t) {
   return String(t || "").toLowerCase()
@@ -257,50 +180,6 @@ function slugId(t) {
     .replace(/^-|-$/g, "");
 }
 
-const adaHttp = u => /^https?:\/\//i.test(String(u || ""));
-
-function linkPlayStore(link) {
-  try {
-    const u = new URL(link);
-    return u.hostname === "play.google.com" &&
-      u.pathname === "/store/apps/details" &&
-      !!u.searchParams.get("id");
-  } catch {
-    return false;
-  }
-}
-
-function ambilKode() {
-  if (!kodeAdmin)
-    kodeAdmin = val("kode") || prompt("Masukkan kode admin:") || "";
-  return kodeAdmin;
-}
-
-/* ===== Waktu WIB ===== */
-function waktuWIB() {
-  const w = new Date(Date.now() + 7 * 3600 * 1000);
-  const p = n => String(n).padStart(2, "0");
-
-  const y = w.getUTCFullYear();
-  const mo = w.getUTCMonth();
-  const d = w.getUTCDate();
-  const h = w.getUTCHours();
-  const mi = w.getUTCMinutes();
-  const s = w.getUTCSeconds();
-
-  return {
-    iso: y + "-" + p(mo + 1) + "-" + p(d) +
-      "T" + p(h) + ":" + p(mi) + ":" + p(s) + "+07:00",
-    teks: "Diperbarui " + d + " " + BULAN[mo] +
-      " " + y + " · " + p(h) + "." + p(mi) + " WIB"
-  };
-}
-
-function tampilWaktu() {
-  $("waktu").textContent = waktuWIB().teks;
-}
-
-/* ===== Slug ===== */
 function buatSlug(nama) {
   const kata = String(nama || "")
     .normalize("NFKD")
@@ -309,1152 +188,467 @@ function buatSlug(nama) {
     .trim()
     .split(/\s+/)
     .filter(Boolean);
-
-  return kata.map(k =>
-    k === k.toLowerCase()
-      ? k.charAt(0).toUpperCase() + k.slice(1)
-      : k
-  ).join("-").slice(0, 60).replace(/-+$/, "");
+  return kata.map(function (k) {
+    return k === k.toLowerCase() ? k.charAt(0).toUpperCase() + k.slice(1) : k;
+  }).join("-").slice(0, 60).replace(/-+$/, "");
 }
 
-function slugValid(s) {
-  return typeof s === "string" &&
-    s.length <= 80 &&
-    /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(s)
-    ? s : "";
-}
-
-function hitungSlug(apps) {
+function slugUnik(dasar) {
   const pakai = new Set(RESERVED);
-  const slugDari = new Map();
-  const tanpa = [];
-
-  apps.forEach(a => {
-    const s = slugValid(a.slug);
-    if (s && !pakai.has(s.toLowerCase())) {
-      slugDari.set(a, s);
-      pakai.add(s.toLowerCase());
-    } else {
-      tanpa.push(a);
-    }
+  state.apps.forEach(function (a) {
+    if (a.slug) pakai.add(String(a.slug).toLowerCase());
+    if (Array.isArray(a.slugLama)) a.slugLama.forEach(function (o) { pakai.add(String(o).toLowerCase()); });
   });
-
-  apps.forEach(a => {
-    (Array.isArray(a.slugLama) ? a.slugLama : []).forEach(o => {
-      const s = slugValid(o);
-      if (s) pakai.add(s.toLowerCase());
-    });
-  });
-
-  tanpa.forEach(a => {
-    let dasar = buatSlug(a.nama);
-
-    if (!dasar) {
-      const k = String(a.id || "")
-        .replace(/[^A-Za-z0-9]/g, "")
-        .slice(0, 12);
-      dasar = k ? "App-" + k : "App";
-    }
-
-    let c = dasar, n = 2;
-    while (pakai.has(c.toLowerCase()))
-      c = dasar + "-" + n++;
-
-    pakai.add(c.toLowerCase());
-    slugDari.set(a, c);
-  });
-
-  return { slugDari };
-}
-
-function slugTerpakai(kecualiId) {
-  const pakai = new Set(RESERVED);
-  const { slugDari } = hitungSlug(D.apps);
-
-  D.apps.forEach(a => {
-    if (kecualiId && a.id === kecualiId) return;
-
-    pakai.add(String(slugDari.get(a)).toLowerCase());
-
-    (Array.isArray(a.slugLama) ? a.slugLama : []).forEach(o => {
-      if (slugValid(o)) pakai.add(o.toLowerCase());
-    });
-  });
-
-  return pakai;
-}
-
-function slugUnik(dasar, kecualiId) {
-  if (!dasar) return "";
-
-  const pakai = slugTerpakai(kecualiId);
   let c = dasar, n = 2;
-
-  while (pakai.has(c.toLowerCase()))
-    c = dasar + "-" + n++;
-
+  while (pakai.has(c.toLowerCase())) c = dasar + "-" + (n++);
   return c;
 }
 
-/* ===== Kategori ===== */
-function labelKategori(id) {
-  const k = D.kategori.find(x => x.id === id);
-  return k ? k.label : id;
-}
-
-function infoKategori() {
-  const t = $("kategoriInfo");
-
-  if (!kategoriDipilih.length) {
-    t.textContent = "";
-    return;
-  }
-
-  t.textContent = "Kategori utama: " +
-    labelKategori(kategoriDipilih[0]) +
-    (kategoriDipilih.length > 1
-      ? "\nKategori lain: " +
-        kategoriDipilih.slice(1).map(labelKategori).join(", ")
-      : "");
-
-  t.style.whiteSpace = "pre-wrap";
-}
-
-function kategoriOptions() {
-  const w = $("kategori");
-  w.textContent = "";
-
-  D.kategori.filter(k => k.id !== "dewasa").forEach(k => {
-    const l = document.createElement("label");
-    l.className = "chk";
-
-    const c = document.createElement("input");
-    c.type = "checkbox";
-    c.value = k.id;
-    c.className = "kat";
-    c.checked = kategoriDipilih.includes(k.id);
-
-    c.addEventListener("change", () => {
-      kategoriDipilih = kategoriDipilih.filter(x => x !== k.id);
-      if (c.checked) kategoriDipilih.push(k.id);
-      infoKategori();
-    });
-
-    l.append(
-      c,
-      document.createTextNode(" " + ((k.ikon || "") + " " + k.label).trim())
-    );
-
-    w.appendChild(l);
-  });
-}
-
-/* ===== Tambah kategori baru ===== */
-$("kategoriBaruNama").addEventListener("input", () => {
-  const idInput = $("kategoriBaruId");
-
-  if (idInput.dataset.manual !== "1") {
-    idInput.value = slugId($("kategoriBaruNama").value);
-  }
-});
-
-$("kategoriBaruId").addEventListener("input", () => {
-  $("kategoriBaruId").dataset.manual = "1";
-});
-
-async function simpanKategoriBaru() {
-  const tombol = $("tambahKategori");
-  const statusKategori = $("kategoriBaruStatus");
-
-  if (tombol.disabled) return;
-
-  tombol.disabled = true;
-  tombol.textContent = "⏳ Menyimpan kategori...";
-
+function linkPlayStore(link) {
   try {
-    if (!dataSiap)
-      throw new Error("apps.json belum berhasil dimuat.");
+    const u = new URL(link);
+    return u.hostname === "play.google.com" &&
+      u.pathname === "/store/apps/details" &&
+      !!u.searchParams.get("id");
+  } catch (e) { return false; }
+}
 
-    const label = val("kategoriBaruNama");
-    const id = slugId(val("kategoriBaruId") || label);
-    const ikon = val("kategoriBaruIkon");
+/* ===== kode admin ===== */
+function kode() {
+  const k = val("kode") || state.kode;
+  if (!k) throw new Error("Isi kode admin dulu di kotak paling atas.");
+  state.kode = k;
+  try { localStorage.setItem("anxero_kode", k); } catch (e) {}
+  return k;
+}
 
-    if (!label)
-      throw new Error("Isi nama kategori.");
+$("kode").addEventListener("input", function () {
+  const v = val("kode");
+  if (v) {
+    state.kode = v;
+    try { localStorage.setItem("anxero_kode", v); } catch (e) {}
+    $("kodeInfo").textContent = "✅ Tersimpan di HP ini.";
+  } else {
+    $("kodeInfo").textContent = "Belum diisi.";
+  }
+});
 
-    if (label.length > 40)
-      throw new Error("Nama kategori maksimal 40 karakter.");
-
-    if (!id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))
-      throw new Error("ID kategori tidak valid.");
-
-    if (id === "dewasa")
-      throw new Error("ID kategori tersebut tidak dapat digunakan.");
-
-    if (D.kategori.some(k => String(k.id) === id))
-      throw new Error("ID kategori sudah digunakan.");
-
-    if (D.kategori.some(k =>
-      String(k.label || "").toLowerCase() === label.toLowerCase()
-    ))
-      throw new Error("Nama kategori sudah digunakan.");
-
-    const kode = ambilKode();
-
-    if (!kode)
-      throw new Error("Kode admin wajib diisi.");
-
-    const yakin = confirm(
-      "Simpan kategori baru ke apps.json?\n\n" +
-      "Nama: " + label + "\n" +
-      "ID: " + id + "\n" +
-      "Ikon: " + (ikon || "Tidak ada") + "\n\n" +
-      "Kategori akan tersedia untuk aplikasi berikutnya."
-    );
-
-    if (!yakin) {
-      statusKategori.textContent = "Penambahan kategori dibatalkan.";
-      return;
-    }
-
-    statusKategori.textContent = "Menghubungi server GitHub...";
-
-    const r = await fetch("/api/category", {
+/* ===== API ===== */
+async function api(path, body) {
+  let r;
+  try {
+    r = await fetch(path, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-admin-code": kode
-      },
-      body: JSON.stringify({
-        kategori: { id, label, ikon }
-      })
+      headers: { "Content-Type": "application/json", "x-admin-code": kode() },
+      body: JSON.stringify(body || {})
     });
-
-    const hasil = await r.json().catch(() => ({}));
-
-    if (!r.ok || !hasil.ok) {
-      if (r.status === 401 || r.status === 403)
-        kodeAdmin = "";
-
-      throw new Error(hasil.error || "Gagal menyimpan kategori.");
-    }
-
-    // Masukkan kategori baru ke data lokal.
-    D.kategori.push(hasil.kategori);
-
-    // Langsung tampilkan kategori baru sebagai checkbox.
-    kategoriOptions();
-
-    // Pilih otomatis kategori yang baru dibuat.
-    kategoriDipilih.push(hasil.kategori.id);
-
-    const checkboxBaru = [...document.querySelectorAll(".kat")]
-      .find(x => x.value === hasil.kategori.id);
-
-    if (checkboxBaru) checkboxBaru.checked = true;
-
-    infoKategori();
-
-    $("kategoriBaruNama").value = "";
-    $("kategoriBaruId").value = "";
-    $("kategoriBaruIkon").value = "";
-    $("kategoriBaruId").dataset.manual = "";
-
-    statusKategori.textContent =
-      "✅ KATEGORI BERHASIL DITAMBAHKAN!\n\n" +
-      "Nama: " + hasil.kategori.label + "\n" +
-      "ID: " + hasil.kategori.id + "\n" +
-      "Total kategori: " + hasil.total + "\n\n" +
-      "Kategori sudah tersimpan di GitHub dan langsung tersedia.";
-
   } catch (e) {
-    statusKategori.textContent = "⚠️ " + e.message;
-  } finally {
-    tombol.disabled = false;
-    tombol.textContent = "➕ Simpan Kategori Baru";
+    throw new Error("Tidak bisa terhubung ke situs. Cek internet lalu coba lagi.");
   }
+  const j = await r.json().catch(function () { return {}; });
+  if (!r.ok) throw new Error(j.error || ("Gagal (" + r.status + ")"));
+  return j;
 }
 
-$("tambahKategori").addEventListener("click", simpanKategoriBaru);
-
-/* ===== Pilihan APK untuk update ===== */
-function isiPilihanUpdate() {
-  const s = $("pilihApp");
-  const pilihanSebelumnya = s.value;
-
-  s.innerHTML = '<option value="">-- Pilih aplikasi --</option>';
-
-  D.apps.forEach(app => {
-    const o = document.createElement("option");
-    o.value = app.id;
-    o.textContent = app.nama || app.id;
-    s.appendChild(o);
-  });
-
-  if (D.apps.some(a => String(a.id) === String(pilihanSebelumnya))) {
-    s.value = pilihanSebelumnya;
-    muatPilihanApp();
-  }
-}
-
-/* ===== Muat apps.json ===== */
+/* ===== data ===== */
 async function loadData() {
   try {
-    const r = await fetch("/apps.json?v=" + Date.now(), {
-      cache: "no-store"
-    });
-
-    if (!r.ok) throw new Error("Tidak bisa memuat apps.json.");
-
+    const r = await fetch("/apps.json?v=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
     const j = await r.json();
-
-    if (!j || !Array.isArray(j.apps) || !Array.isArray(j.kategori))
-      throw new Error("Struktur apps.json tidak sesuai.");
-
-    D = j;
-    dataSiap = true;
-
-    kategoriOptions();
-    isiPilihanUpdate();
-
-    status("Terhubung ke apps.json: " + D.apps.length + " aplikasi tersimpan.");
-
+    state.apps = Array.isArray(j.apps) ? j.apps : [];
+    state.kategori = Array.isArray(j.kategori) ? j.kategori : [];
+    isiKategori();
+    isiAppList();
+    $("dataInfo").textContent = state.apps.length + " aplikasi · " + state.kategori.length + " kategori";
   } catch (e) {
-    dataSiap = false;
-    status("⚠️ " + e.message + " Muat ulang halaman.");
-    $("updateStatus").textContent = "⚠️ " + e.message;
+    $("dataInfo").textContent = "gagal memuat data — cek internet lalu muat ulang";
   }
 }
 
-/* ===== Mode halaman ===== */
-function pilihMode(mode) {
-  modeForm = mode;
-
-  $("areaTambah").hidden = mode !== "tambah";
-  $("areaUpdate").hidden = mode !== "update";
-
-  $("modeTambah").className = mode === "tambah" ? "" : "secondary";
-  $("modeUpdate").className = mode === "update" ? "" : "secondary";
-
-  if (mode === "update") {
-    isiPilihanUpdate();
-    $("updateWaktu").textContent = waktuWIB().teks;
-  }
-}
-
-/* ===== Validasi tambah APK ===== */
-function validasi() {
-  if (!dataSiap)
-    throw new Error("apps.json belum berhasil dimuat.");
-
-  const nama = val("nama");
-  const link = val("link");
-  const versi = val("versi");
-  const playstore = val("playstore");
-  const ukuran = val("ukuran").replace(",", ".");
-  const build = ambilBuild();
-
-  if (!nama) throw new Error("Isi Nama APK.");
-  if (!link) throw new Error("Isi Link download APK.");
-  if (!adaHttp(link))
-    throw new Error("Link download harus diawali http:// atau https://.");
-
-  if (!build.length)
-    throw new Error("Pilih minimal satu arsitektur APK.");
-
-  if (!versi) throw new Error("Isi Versi APK.");
-
-  if (!/^\d+(\.\d+)?$/.test(ukuran) || Number(ukuran) <= 0)
-    throw new Error("Ukuran APK harus berupa angka dalam MB, contoh: 50.15");
-
-  if (playstore && !linkPlayStore(playstore))
-    throw new Error("Link Play Store tidak valid.");
-
-  if (!kategoriDipilih.length)
-    throw new Error("Pilih minimal satu kategori.");
-
-  if (!antrean.some(x => x.tipe === "logo"))
-    throw new Error("Pilih logo aplikasi.");
-
-  if (!antrean.some(x => x.tipe === "foto"))
-    throw new Error("Pilih minimal satu screenshot aplikasi.");
-
-  let id = slugId(nama);
-
-  if (!id) throw new Error("Nama aplikasi tidak valid.");
-
-  if (D.apps.some(a => a.id === id)) {
-    if (!confirm(
-      "Sudah ada aplikasi dengan nama yang sama.\n\n" +
-      "OK = tambahkan sebagai aplikasi BARU dengan ID berbeda.\n" +
-      "Batal = jangan lanjut."
-    )) return null;
-
-    let n = 2;
-    while (D.apps.some(a => a.id === id + "-" + n)) n++;
-    id = id + "-" + n;
-  }
-
-  return {
-    id,
-    nama,
-    link,
-    versi,
-    ukuran,
-    playstore,
-    build,
-    kategori: kategoriDipilih.slice(),
-    pesanAdmin: val("pesan")
-  };
-}
-
-/* ===== Susun data aplikasi baru ===== */
-function susunAplikasi(f, waktu) {
-  const dasar = buatSlug(f.nama) ||
-    ("App-" + f.id.replace(/[^A-Za-z0-9]/g, "").slice(0, 12));
-
-  const slug = slugUnik(dasar, null);
-
-  const a = {
-    id: f.id,
-    slug,
-    nama: f.nama,
-    kategori: f.kategori[0],
-    logo: antrean.find(x => x.tipe === "logo").path,
-    versi: f.versi,
-    ukuran: f.ukuran,
-    build: f.build,
-    link: f.link,
-    tombol: "Download APK",
-    playstore: f.playstore,
-    gambarJudul: "Tampilan Aplikasi",
-    gambar: antrean.filter(x => x.tipe === "foto").map(x => x.path),
-    diperbarui: waktu.iso
-  };
-
-  if (!f.playstore) delete a.playstore;
-  if (f.kategori.length > 1)
-    a.kategoriTambahan = f.kategori.slice(1);
-
-  if (f.pesanAdmin) a.pesanAdmin = f.pesanAdmin;
-
-  const o = {};
-  ORD.forEach(k => {
-    if (k in a) o[k] = a[k];
+function isiKategori() {
+  const s = $("kategori");
+  const pilih = s.value;
+  s.innerHTML = '<option value="">— pilih kategori —</option>';
+  state.kategori.forEach(function (k) {
+    const o = document.createElement("option");
+    o.value = k.id;
+    o.textContent = (k.ikon ? k.ikon + " " : "") + (k.label || k.id);
+    s.appendChild(o);
   });
-
-  return o;
+  if (pilih) s.value = pilih;
 }
 
-/* ===== Upload gambar ===== */
-function muatGambar(file) {
-  return new Promise((ok, gagal) => {
-    const url = URL.createObjectURL(file);
+/* ===== gambar ===== */
+function muatGambar(blob) {
+  return new Promise(function (resolve, reject) {
+    const url = URL.createObjectURL(blob);
     const im = new Image();
-
-    im.onload = () => {
-      URL.revokeObjectURL(url);
-      ok(im);
-    };
-
-    im.onerror = () => {
-      URL.revokeObjectURL(url);
-      gagal(new Error("Gambar tidak bisa dibaca."));
-    };
-
+    im.onload = function () { URL.revokeObjectURL(url); resolve(im); };
+    im.onerror = function () { URL.revokeObjectURL(url); reject(new Error("Gambar tidak bisa dibaca.")); };
     im.src = url;
   });
 }
 
-async function kecilkan(file, maks, png) {
-  const im = await muatGambar(file);
+function kanvasBlob(c, tipe, q) {
+  return new Promise(function (resolve) { c.toBlob(resolve, tipe, q); });
+}
 
-  const s = Math.min(
-    1,
-    maks / Math.max(im.naturalWidth, im.naturalHeight)
-  );
-
-  const w = Math.max(1, Math.round(im.naturalWidth * s));
-  const h = Math.max(1, Math.round(im.naturalHeight * s));
-
+/* hasil: { blob, ext } */
+async function kecilkan(blob, sisi, png) {
+  const im = await muatGambar(blob);
+  const w0 = im.naturalWidth || im.width || 1;
+  const h0 = im.naturalHeight || im.height || 1;
+  const skala = Math.min(1, sisi / Math.max(w0, h0));
+  const w = Math.max(1, Math.round(w0 * skala));
+  const h = Math.max(1, Math.round(h0 * skala));
   const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
+  c.width = w; c.height = h;
+  c.getContext("2d").drawImage(im, 0, 0, w, h);
 
-  const ctx = c.getContext("2d");
-
-  if (!png) {
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, w, h);
+  if (png) {
+    const outPng = await kanvasBlob(c, "image/png");
+    if (outPng && outPng.size <= 2600000) return { blob: outPng, ext: "png" };
   }
+  let q = 0.86;
+  let out = await kanvasBlob(c, "image/jpeg", q);
+  while (out && out.size > 2500000 && q > 0.4) {
+    q -= 0.15;
+    out = await kanvasBlob(c, "image/jpeg", q);
+  }
+  return { blob: out, ext: "jpg" };
+}
 
-  ctx.drawImage(im, 0, 0, w, h);
+async function ambilBlob(url) {
+  const r = await fetch(url, { mode: "cors", cache: "force-cache" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return await r.blob();
+}
 
-  return new Promise((ok, gagal) => {
-    c.toBlob(
-      b => b ? ok(b) : gagal(new Error("Gagal mengecilkan gambar.")),
-      png ? "image/png" : "image/jpeg",
-      0.82
-    );
+function blobKeB64(blob) {
+  return new Promise(function (resolve, reject) {
+    const fr = new FileReader();
+    fr.onload = function () { resolve(String(fr.result).split(",")[1] || ""); };
+    fr.onerror = function () { reject(new Error("Gagal membaca gambar.")); };
+    fr.readAsDataURL(blob);
   });
 }
 
-function keBase64(blob) {
-  return new Promise((ok, gagal) => {
-    const r = new FileReader();
-
-    r.onload = () => ok(String(r.result).split(",")[1]);
-    r.onerror = () => gagal(new Error("Gagal membaca gambar."));
-
-    r.readAsDataURL(blob);
-  });
-}
-
-async function buatItem(tipe, blob, ext) {
-  const dasar = (slugId(val("nama")) || "app").slice(0, 40);
-
-  return {
-    tipe,
-    nama: dasar + "-" +
-      (tipe === "logo" ? "logo" : "ss") + "-" +
-      Math.random().toString(36).slice(2, 6) + "." + ext,
-    b64: await keBase64(blob),
-    url: URL.createObjectURL(blob),
-    path: ""
-  };
-}
-
-function gambarKecil() {
-  const w = $("thumbs");
-  w.textContent = "";
-
-  antrean.forEach((f, i) => {
-    const d = document.createElement("div");
-    d.className = "th";
-
-    const im = document.createElement("img");
-    im.src = f.url;
-    im.alt = "";
-
-    const t = document.createElement("span");
-    t.textContent = (f.tipe === "logo" ? "Logo" : "Foto") +
-      (f.path ? " ✓" : "");
-
-    const x = document.createElement("button");
-    x.type = "button";
-    x.textContent = "✕";
-    x.setAttribute("aria-label", "Buang gambar");
-
-    x.onclick = () => {
-      URL.revokeObjectURL(f.url);
-      antrean.splice(i, 1);
-      gambarKecil();
-      $("hasilAnalisis").value = "";
-      $("salinPrompt").disabled = true;
-    };
-
-    d.append(im, t, x);
-    w.appendChild(d);
-  });
-}
-
-$("fLogo").addEventListener("change", async e => {
-  const file = e.target.files[0];
-  e.target.value = "";
-
-  if (!file) return;
-
-  try {
-    ustatus("Menyiapkan logo...");
-
-    antrean = antrean.filter(x => {
-      if (x.tipe === "logo") URL.revokeObjectURL(x.url);
-      return x.tipe !== "logo";
-    });
-
-    const png = file.type === "image/png";
-
-    antrean.unshift(
-      await buatItem(
-        "logo",
-        await kecilkan(file, 512, png),
-        png ? "png" : "jpg"
-      )
-    );
-
-    gambarKecil();
-    ustatus("Logo siap.");
-    $("hasilAnalisis").value = "";
-    $("salinPrompt").disabled = true;
-
-  } catch (err) {
-    ustatus("Gagal menyiapkan logo: " + err.message);
-  }
-});
-
-$("fFoto").addEventListener("change", async e => {
-  const files = [...e.target.files];
-  e.target.value = "";
-
-  if (!files.length) return;
-
-  try {
-    for (let i = 0; i < files.length; i++) {
-      ustatus("Menyiapkan screenshot " +
-        (i + 1) + " dari " + files.length + "...");
-
-      antrean.push(
-        await buatItem(
-          "foto",
-          await kecilkan(files[i], 1280, false),
-          "jpg"
-        )
-      );
-    }
-
-    gambarKecil();
-    ustatus(files.length + " screenshot siap.");
-    $("hasilAnalisis").value = "";
-    $("salinPrompt").disabled = true;
-
-  } catch (err) {
-    ustatus("Gagal menyiapkan screenshot: " + err.message);
-  }
-});
-
-async function uploadBelum(namaApp) {
-  const belum = antrean.filter(x => !x.path);
-  if (!belum.length) return true;
-
-  const kode = ambilKode();
-
-  if (!kode) {
-    ustatus("Kode admin belum dimasukkan.");
-    return false;
+async function unggahGambar(list, namaApp) {
+  const siap = [];
+  for (let i = 0; i < list.length; i++) {
+    siap.push({ name: list[i].name, data: await blobKeB64(list[i].blob) });
   }
 
-  try {
-    const batch = [];
-    let cur = [];
-    let ukur = 0;
+  const hasil = [];
+  let batch = [];
+  let ukuran = 0;
 
-    for (const f of belum) {
-      if (cur.length && ukur + f.b64.length > 3300000) {
-        batch.push(cur);
-        cur = [];
-        ukur = 0;
-      }
-
-      cur.push(f);
-      ukur += f.b64.length;
-    }
-
-    if (cur.length) batch.push(cur);
-
-    for (let i = 0; i < batch.length; i++) {
-      ustatus("Mengunggah gambar " + (i + 1) + " dari " + batch.length + "...");
-
-      const r = await fetch("/api/upload", {
+  async function kirimBatch() {
+    if (!batch.length) return;
+    let r;
+    try {
+      r = await fetch("/api/upload", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-code": kode
-        },
-        body: JSON.stringify({
-          files: batch[i].map(f => ({
-            name: f.nama,
-            data: f.b64
-          })),
-          pesan: "Upload gambar " + (namaApp || "aplikasi")
-        })
+        headers: { "Content-Type": "application/json", "x-admin-code": kode() },
+        body: JSON.stringify({ files: batch, pesan: "Tambah APK: " + (namaApp || "") })
       });
-
-      const data = await r.json().catch(() => ({}));
-
-      if (!r.ok) {
-        if (r.status === 401 || r.status === 403)
-          kodeAdmin = "";
-
-        if (data.kode === "belum-diatur")
-          throw new Error("Upload otomatis belum diatur di Vercel.");
-
-        throw new Error(data.error || "Upload gagal.");
-      }
-
-      const hasil = data.files || [];
-
-      if (
-        hasil.length !== batch[i].length ||
-        hasil.some(h => !h || !h.path)
-      ) {
-        throw new Error("Server tidak mengembalikan alamat semua gambar.");
-      }
-
-      batch[i].forEach((f, idx) => {
-        f.path = hasil[idx].path;
-      });
+    } catch (e) {
+      throw new Error("Tidak bisa terhubung ke situs saat upload gambar.");
     }
-
-    gambarKecil();
-    ustatus("✅ Upload gambar selesai.");
-
-    return true;
-
-  } catch (e) {
-    ustatus("Gagal: " + e.message);
-    return false;
+    const j = await r.json().catch(function () { return {}; });
+    if (!r.ok) throw new Error(j.error || "Upload gambar gagal.");
+    const fl = j.files || [];
+    if (fl.length !== batch.length) throw new Error("Upload gambar tidak lengkap.");
+    fl.forEach(function (f) { hasil.push(f.path); });
+    batch = [];
+    ukuran = 0;
   }
+
+  for (let i = 0; i < siap.length; i++) {
+    const f = siap[i];
+    if (batch.length >= 10 || (batch.length && ukuran + f.data.length > 3200000)) await kirimBatch();
+    batch.push(f);
+    ukuran += f.data.length;
+  }
+  await kirimBatch();
+  return hasil;
 }
 
-/* ===== Contoh format dari apps.json ===== */
-function ambilContohFormat() {
-  return D.apps.slice(0, 3).map(a => {
-    const hasil = {};
-
-    [
-      "tagline",
-      "deskripsi",
-      "unggulan",
-      "fitur",
-      "kelebihan",
-      "kegunaan",
-      "tips",
-      "catatan"
-    ].forEach(k => {
-      if (k in a) hasil[k] = a[k];
-    });
-
-    return hasil;
+/* pilihan gambar manual */
+function tampilThumb(el, files) {
+  el.innerHTML = "";
+  files.forEach(function (f) {
+    const im = document.createElement("img");
+    im.src = URL.createObjectURL(f);
+    el.appendChild(im);
   });
 }
 
-/* ===== Buat instruksi Gemini ===== */
-function buatInstruksiGemini() {
-  return `Kamu membantu melengkapi file apps.json untuk website katalog APK ANXERO.
+$("fLogo").addEventListener("change", function (e) {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  state.logoManual = f;
+  tampilThumb($("thLogo"), [f]);
+});
 
-Di bawah ini ada isi LENGKAP apps.json. Aplikasi baru yang harus kamu lengkapi ada di daftar "apps" dengan id "${window.__appIdUntukPrompt}".
+$("fFoto").addEventListener("change", function (e) {
+  const files = Array.prototype.slice.call(e.target.files || []);
+  if (!files.length) return;
+  state.fotoManual = files.slice(0, 8);
+  tampilThumb($("thFoto"), state.fotoManual);
+});
 
-Yang harus kamu lakukan:
-1. Buka link Google Play Store pada field "playstore" aplikasi baru itu, lalu pahami fungsi dan kegunaan aplikasinya. Jika link Play Store kosong, gunakan sumber resmi lain yang relevan berdasarkan nama aplikasi.
-2. Lengkapi informasi aplikasi baru tersebut dengan bahasa Indonesia yang profesional, jelas, dan mudah dipahami.
-3. Lengkapi field berikut jika informasinya memang tersedia dan bisa dipastikan:
-   - tagline
-   - deskripsi
-   - unggulan
-   - fitur
-   - kelebihan
-   - kegunaan
-   - tips
-   - catatan
-4. Ikuti format dan gaya penulisan aplikasi lama yang sudah ada di apps.json. Gunakan struktur data yang sesuai dengan contoh aplikasi lama.
-5. Isi fitur dan kegunaan berdasarkan informasi yang benar-benar tersedia dari aplikasi. Jangan mengarang fitur, fitur premium, jumlah fitur, atau kemampuan yang tidak terbukti.
-6. Jangan mengubah data dasar aplikasi baru, seperti id, slug, nama, kategori, kategoriTambahan, logo, versi, ukuran, build, link, tombol, playstore, gambarJudul, gambar, diperbarui, dan pesanAdmin.
-7. Jangan mengubah, menghapus, atau merombak data aplikasi lama. Semua aplikasi lama harus tetap ada dan datanya dipertahankan.
-8. Jangan mengubah struktur utama apps.json, termasuk link, tutorial, kategori, dan apps.
-9. Jangan menambahkan field yang tidak diperlukan. Jika informasi opsional tidak tersedia, lebih baik hilangkan daripada mengarang.
-10. Pastikan seluruh JSON valid dan bisa langsung digunakan sebagai file apps.json.
-
-PENTING:
-- Hanya lengkapi aplikasi baru dengan id "${window.__appIdUntukPrompt}".
-- Jangan hanya mengembalikan data aplikasi baru.
-- Kembalikan SELURUH isi apps.json, termasuk semua aplikasi lama dan aplikasi baru.
-- Jawaban akhir harus berupa satu blok kode JSON lengkap tanpa penjelasan di luar blok kode.
-- Periksa tanda koma, tanda kutip, kurung kurawal, dan kurung siku agar JSON valid.
-
-Berikut isi lengkap apps.json yang harus kamu lengkapi:
-
-${window.__jsonUntukPrompt}
-`;
+/* ===== tab ===== */
+function pilihTab(m) {
+  $("areaTambah").hidden = m !== "tambah";
+  $("areaUpdate").hidden = m !== "update";
+  $("tabTambah").className = m === "tambah" ? "on" : "";
+  $("tabUpdate").className = m === "update" ? "on" : "";
+  if (m === "update") isiAppList();
 }
 
-/* ===== Membuat prompt lengkap ===== */
-async function buatJSON() {
-  const tombol = $("buat");
-  tombol.disabled = true;
-  $("salinPrompt").disabled = true;
-  $("hasilAnalisis").value = "";
+$("tabTambah").addEventListener("click", function () { pilihTab("tambah"); });
+$("tabUpdate").addEventListener("click", function () { pilihTab("update"); });
+
+/* ===== simpan APK baru ===== */
+let sibuk = false;
+
+async function simpanTambah() {
+  if (sibuk) return;
+  const st = $("status");
+  const tombol = $("btnSimpan");
+  const tulis = function (t, cls) {
+    st.textContent = t;
+    st.className = "status" + (cls ? " " + cls : "");
+  };
 
   try {
-    const f = validasi();
+    kode();
+    const nama = val("nama");
+    const link = val("link");
+    const play = val("playstore");
+    const versi = val("versi");
+    const ukuran = val("ukuran").replace(",", ".");
+    const build = Array.prototype.slice.call(document.querySelectorAll(".build:checked")).map(function (x) { return x.value; });
+    let kategori = $("kategori").value;
 
-    if (!f) {
-      status("Dibatalkan.");
-      return;
+    if (!nama) throw new Error("Nama APK belum diisi.");
+    if (!/^https?:\/\//i.test(link)) throw new Error("Link download APK belum diisi / harus diawali http(s)://");
+    if (!versi) throw new Error("Versi APK belum diisi.");
+    if (!/^\d+(\.\d+)?$/.test(ukuran) || Number(ukuran) <= 0) throw new Error("Ukuran harus angka MB, contoh: 50.15");
+    if (!build.length) throw new Error("Pilih minimal satu arsitektur.");
+    if (play && !linkPlayStore(play)) throw new Error("Link Play Store tidak valid.");
+
+    const id = slugId(nama);
+    if (!id) throw new Error("Nama APK tidak valid.");
+    if (state.apps.some(function (a) { return String(a.id) === id; }))
+      throw new Error('ID "' + id + '" sudah ada. Pakai tab Update, atau ubah namanya.');
+
+    sibuk = true;
+    tombol.disabled = true;
+
+    let hasil = null;
+    let logo = null;
+    const sss = [];
+
+    if (play) {
+      tulis("Mengambil data dari Google Play…");
+      const g = await api("/api/generate", {
+        nama: nama,
+        versi: versi,
+        ukuran: ukuran,
+        link: play,
+        kategori: state.kategori.map(function (k) { return { id: k.id, label: k.label || k.id }; })
+      });
+      hasil = g.result || {};
+
+      if (!kategori && hasil.kategori && state.kategori.some(function (k) { return k.id === hasil.kategori; })) {
+        kategori = hasil.kategori;
+        $("kategori").value = kategori;
+      }
+
+      if (hasil.logo) {
+        tulis("Mengunduh logo…");
+        try { logo = await kecilkan(await ambilBlob(hasil.logo), 512, true); } catch (e) { logo = null; }
+      }
+
+      const daftar = (Array.isArray(hasil.gambar) ? hasil.gambar : []).filter(Boolean).slice(0, 8);
+      if (daftar.length) {
+        tulis("Mengunduh " + daftar.length + " screenshot…");
+        for (let i = 0; i < daftar.length; i++) {
+          try { sss.push(await kecilkan(await ambilBlob(daftar[i]), 720, false)); } catch (e) {}
+        }
+      }
     }
 
-    if (antrean.some(x => !x.path)) {
-      status("Mengunggah logo dan screenshot ke GitHub...");
-
-      if (!(await uploadBelum(f.nama)))
-        throw new Error("Upload gambar gagal. Periksa pesan upload.");
+    if (!logo && state.logoManual) {
+      tulis("Menyiapkan logo…");
+      logo = await kecilkan(state.logoManual, 512, true);
+    }
+    if (!sss.length && state.fotoManual.length) {
+      tulis("Menyiapkan screenshot…");
+      for (let i = 0; i < state.fotoManual.length; i++) {
+        sss.push(await kecilkan(state.fotoManual[i], 720, false));
+      }
     }
 
-    const waktu = waktuWIB();
-    const baru = susunAplikasi(f, waktu);
+    if (!logo) throw new Error('Logo tidak dapat. Isi link Play Store yang benar, atau pilih logo manual di "Opsi manual".');
+    if (!sss.length) throw new Error('Screenshot tidak dapat. Isi link Play Store yang benar, atau pilih screenshot manual di "Opsi manual".');
+    if (!kategori) throw new Error("Pilih kategori dulu.");
 
-    const hasilApps = {
-      ...D,
-      apps: [
-        baru,
-        ...D.apps
-      ]
-    };
-
-    const jsonLengkap = JSON.stringify(hasilApps, null, 2);
-
-    window.__appIdUntukPrompt = f.id;
-    window.__jsonUntukPrompt = jsonLengkap;
-
-    const prompt = buatInstruksiGemini();
-
-    $("hasilAnalisis").value = prompt;
-    $("salinPrompt").disabled = false;
-
-    // Bersihkan hasil Gemini lama agar tidak tertukar.
-    $("hasilGemini").value = "";
-    $("uploadGeminiStatus").textContent = "";
-    $("uploadGemini").disabled = false;
-    $("uploadGemini").textContent = "🚀 Periksa dan Upload ke ANXERO";
-
-    status(
-      "✅ PROMPT GEMINI BERHASIL DIBUAT!\n\n" +
-      "Nama aplikasi: " + f.nama + "\n" +
-      "ID aplikasi: " + f.id + "\n" +
-      "Jumlah aplikasi lama: " + D.apps.length + "\n" +
-      "Jumlah aplikasi setelah ditambahkan: " + hasilApps.apps.length + "\n\n" +
-      "Logo dan screenshot sudah diunggah ke GitHub.\n\n" +
-      "Langkah selanjutnya:\n" +
-      "1. Tekan tombol Salin Prompt Lengkap.\n" +
-      "2. Buka Gemini.\n" +
-      "3. Tempel seluruh prompt tersebut.\n" +
-      "4. Kirim dan tunggu Gemini mengembalikan apps.json lengkap.\n" +
-      "5. Tempel hasil JSON Gemini ke kolom upload di bawah.\n" +
-      "6. Tekan Periksa dan Upload ke ANXERO."
-    );
-
-    $("hasilAnalisis").scrollIntoView({ behavior: "smooth" });
-
-  } catch (e) {
-    status("⚠️ " + e.message);
-  } finally {
-    tombol.disabled = false;
-  }
-}
-
-/* ===== Salin prompt ===== */
-async function salinPrompt() {
-  const teks = $("hasilAnalisis").value;
-
-  if (!teks) {
-    status("Buat prompt terlebih dahulu.");
-    return;
-  }
-
-  try {
-    await navigator.clipboard.writeText(teks);
-    status("✅ Prompt lengkap berhasil disalin!\n\nSekarang buka Gemini dan tempel prompt tersebut.");
-  } catch (e) {
-    $("hasilAnalisis").focus();
-    $("hasilAnalisis").select();
-
-    try {
-      document.execCommand("copy");
-      status("✅ Prompt berhasil disalin. Sekarang tempel ke Gemini.");
-    } catch {
-      status("Gagal menyalin otomatis. Tekan lama teks prompt, lalu pilih Salin.");
-    }
-  }
-}
-
-/* ===== Upload hasil Gemini ke GitHub ===== */
-async function uploadHasilGemini() {
-  const tombol = $("uploadGemini");
-  const statusUpload = $("uploadGeminiStatus");
-
-  if (tombol.disabled) return;
-
-  tombol.disabled = true;
-  tombol.textContent = "⏳ Memeriksa JSON...";
-
-  try {
-    if (!dataSiap)
-      throw new Error("apps.json belum berhasil dimuat.");
-
-    let json = $("hasilGemini").value.trim();
-
-    if (!json)
-      throw new Error("Tempel hasil JSON dari Gemini terlebih dahulu.");
-
-    json = json
-      .replace(/^```(?:json)?\s*/i, "")
-      .replace(/\s*```$/, "")
-      .trim();
-
-    let data;
-
-    try {
-      data = JSON.parse(json);
-    } catch {
-      throw new Error("JSON tidak valid. Periksa kembali hasil dari Gemini.");
-    }
-
-    if (!data || typeof data !== "object" ||
-        Array.isArray(data) || !Array.isArray(data.apps)) {
-      throw new Error(
-        "Format tidak sesuai. JSON harus memiliki properti apps berupa array."
-      );
-    }
-
-    if (data.apps.length !== D.apps.length + 1) {
-      throw new Error(
-        "Jumlah aplikasi tidak sesuai. Seharusnya ada " +
-        (D.apps.length + 1) +
-        " aplikasi, yaitu aplikasi lama ditambah satu aplikasi baru."
-      );
-    }
-
-    const kode = ambilKode();
-
-    if (!kode)
-      throw new Error("Kode admin belum dimasukkan.");
-
-    const konfirmasi = confirm(
-      "KONFIRMASI UPLOAD KE ANXERO\n\n" +
-      "Jumlah aplikasi lama: " + D.apps.length + "\n" +
-      "Jumlah aplikasi hasil Gemini: " + data.apps.length + "\n\n" +
-      "Server akan memeriksa seluruh data sebelum mengunggah.\n\n" +
-      "Lanjutkan upload?"
-    );
-
-    if (!konfirmasi) {
-      statusUpload.textContent = "Upload dibatalkan.";
-      return;
-    }
-
-    tombol.textContent = "⏳ Mengunggah ke GitHub...";
-
-    statusUpload.textContent =
-      "Sedang mengirim hasil Gemini ke server ANXERO.\n" +
-      "Mohon jangan menutup halaman.";
-
-    const r = await fetch("/api/replace-apps", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-admin-code": kode
-      },
-      body: JSON.stringify({
-        appsJson: json
-      })
+    tulis("Mengunggah gambar ke ANXERO…");
+    const dasar = (id.replace(/[^a-z0-9-]/g, "").slice(0, 40)) || "app";
+    const daftarUpload = [{ name: dasar + "-logo-" + acak(4) + "." + logo.ext, blob: logo.blob }];
+    sss.forEach(function (s) {
+      daftarUpload.push({ name: dasar + "-ss-" + acak(4) + "." + s.ext, blob: s.blob });
     });
 
-    const hasil = await r.json().catch(() => ({}));
+    const paths = await unggahGambar(daftarUpload, nama);
 
-    if (!r.ok || !hasil.ok) {
-      if (r.status === 401 || r.status === 403)
-        kodeAdmin = "";
+    const app = {
+      id: id,
+      slug: slugUnik(buatSlug(nama) || ("App-" + dasar)),
+      nama: nama,
+      kategori: kategori,
+      logo: paths[0],
+      versi: versi,
+      ukuran: ukuran,
+      build: build,
+      link: link,
+      tombol: "Download APK",
+      gambarJudul: "Tampilan Aplikasi",
+      gambar: paths.slice(1)
+    };
 
-      throw new Error(hasil.error || "Gagal mengunggah apps.json.");
+    if (play) app.playstore = play;
+    if (hasil) {
+      if (hasil.tagline) app.tagline = hasil.tagline;
+      if (hasil.deskripsi) app.deskripsi = hasil.deskripsi;
+      if (hasil.rating) app.rating = String(hasil.rating);
+      if (Array.isArray(hasil.kelebihan) && hasil.kelebihan.length) app.kelebihan = hasil.kelebihan;
+      if (Array.isArray(hasil.fitur) && hasil.fitur.length) app.fitur = hasil.fitur;
+      if (Array.isArray(hasil.kegunaan) && hasil.kegunaan.length) app.kegunaan = hasil.kegunaan;
+      if (Array.isArray(hasil.tips) && hasil.tips.length) app.tips = hasil.tips;
+      if (Array.isArray(hasil.catatan) && hasil.catatan.length) app.catatan = hasil.catatan;
     }
+    if (val("tagline")) app.tagline = val("tagline");
+    if (val("deskripsi")) app.deskripsi = val("deskripsi");
 
-    statusUpload.textContent =
-      "✅ APPS.JSON BERHASIL DIPERBARUI!\n\n" +
-      "Aplikasi baru: " + hasil.nama + "\n" +
-      "Total aplikasi: " + hasil.total + "\n\n" +
-      "GitHub berhasil menerima perubahan.\n" +
-      "Commit: " + hasil.commit + "\n\n" +
-      "Vercel akan memperbarui website setelah deployment selesai.";
+    tulis("Menyimpan ke ANXERO…");
+    const res = await api("/api/add", { app: app });
 
-    tombol.textContent = "✅ Berhasil Diunggah";
+    tulis("✅ BERHASIL! " + (res.nama || nama) + " sudah ditambahkan. Total " + (res.total || (state.apps.length + 1)) + " aplikasi.\nHalamannya muncul di situs setelah deploy selesai (±1 menit).", "ok");
 
+    ["nama", "link", "playstore", "versi", "ukuran", "tagline", "deskripsi"].forEach(function (x) { $(x).value = ""; });
+    $("kategori").value = "";
+    state.logoManual = null;
+    state.fotoManual = [];
+    $("thLogo").innerHTML = "";
+    $("thFoto").innerHTML = "";
+    $("fLogo").value = "";
+    $("fFoto").value = "";
     await loadData();
 
   } catch (e) {
-    statusUpload.textContent = "⚠️ " + e.message;
-    tombol.textContent = "🚀 Periksa dan Upload ke ANXERO";
-    tombol.disabled = false;
+    tulis("⚠️ " + (e && e.message ? e.message : "Gagal."), "err");
+  } finally {
+    sibuk = false;
+    $("btnSimpan").disabled = false;
   }
 }
 
-/* ===== Perbarui APK lama ===== */
-function muatPilihanApp() {
-  const id = $("pilihApp").value;
-  const app = D.apps.find(a => String(a.id) === String(id));
+$("btnSimpan").addEventListener("click", simpanTambah);
 
-  updateId = app ? app.id : null;
-
-  $("updateNama").value = app ? app.nama || "" : "";
-  $("updateVersi").value = app ? app.versi || "" : "";
-  $("updateUkuran").value = app ? app.ukuran || "" : "";
-  $("updateLink").value = app ? app.link || "" : "";
-
-  $("updateStatus").textContent = app
-    ? "Aplikasi dipilih. Ubah data yang ingin diperbarui."
-    : "";
+/* ===== update APK lama ===== */
+function isiAppList() {
+  const sel = $("pilihApp");
+  const q = val("cari").toLowerCase();
+  const pilihan = sel.value;
+  sel.innerHTML = "";
+  const daftar = state.apps.filter(function (a) {
+    return !q || String(a.nama || a.id).toLowerCase().indexOf(q) !== -1;
+  });
+  if (!daftar.length) {
+    const o = document.createElement("option");
+    o.value = "";
+    o.textContent = "— tidak ditemukan —";
+    sel.appendChild(o);
+    return;
+  }
+  daftar.forEach(function (a) {
+    const o = document.createElement("option");
+    o.value = a.id;
+    o.textContent = (a.nama || a.id) + (a.versi ? " · v" + a.versi : "");
+    sel.appendChild(o);
+  });
+  if (pilihan && daftar.some(function (a) { return a.id === pilihan; })) sel.value = pilihan;
+  isiFormUpdate();
 }
 
-async function buatUpdateJSON() {
-  const tombol = $("buatUpdate");
+function isiFormUpdate() {
+  const id = $("pilihApp").value;
+  const a = state.apps.find(function (x) { return String(x.id) === id; });
+  if (!a) return;
+  $("uVersi").value = a.versi || "";
+  $("uUkuran").value = a.ukuran || "";
+  $("uLink").value = a.link || "";
+  $("ustatus").textContent = "";
+  $("ustatus").className = "status";
+}
 
-  tombol.disabled = true;
-  tombol.textContent = "⏳ Menyimpan pembaruan...";
+$("cari").addEventListener("input", isiAppList);
+$("pilihApp").addEventListener("change", isiFormUpdate);
 
+async function simpanUpdate() {
+  if (sibuk) return;
+  const st = $("ustatus");
+  const tulis = function (t, cls) {
+    st.textContent = t;
+    st.className = "status" + (cls ? " " + cls : "");
+  };
   try {
-    if (!dataSiap)
-      throw new Error("apps.json belum berhasil dimuat.");
+    kode();
+    const id = $("pilihApp").value;
+    const app = state.apps.find(function (x) { return String(x.id) === id; });
+    if (!app) throw new Error("Pilih aplikasi dulu.");
 
-    if (!updateId)
-      throw new Error("Pilih aplikasi yang ingin diperbarui.");
+    const versi = val("uVersi");
+    const ukuran = val("uUkuran").replace(",", ".");
+    const link = val("uLink");
 
-    const appLama = D.apps.find(
-      a => String(a.id) === String(updateId)
-    );
+    if (!versi) throw new Error("Versi baru belum diisi.");
+    if (!/^\d+(\.\d+)?$/.test(ukuran) || Number(ukuran) <= 0) throw new Error("Ukuran harus angka MB, contoh: 50.15");
+    if (!/^https?:\/\//i.test(link)) throw new Error("Link download tidak valid.");
 
-    if (!appLama)
-      throw new Error("Aplikasi tidak ditemukan.");
+    sibuk = true;
+    $("btnUpdate").disabled = true;
+    tulis("Menyimpan perubahan…");
 
-    const versi = val("updateVersi");
-    const ukuran = val("updateUkuran").replace(",", ".");
-    const link = val("updateLink");
+    const res = await api("/api/update", { id: id, versi: versi, ukuran: ukuran, link: link });
+    const pesan = "✅ BERHASIL! " + (res.nama || app.nama) + " → v" + versi + " (" + ukuran + " MB)\nSitus update ±1 menit lagi.";
 
-    if (!versi)
-      throw new Error("Isi versi APK.");
-
-    if (!/^\d+(\.\d+)?$/.test(ukuran) || Number(ukuran) <= 0)
-      throw new Error("Ukuran APK harus berupa angka dalam MB.");
-
-    if (!link || !adaHttp(link))
-      throw new Error("Link download tidak valid.");
-
-    const kode = ambilKode();
-
-    if (!kode)
-      throw new Error("Kode admin belum dimasukkan.");
-
-    $("updateStatus").textContent =
-      "Mengirim pembaruan ke GitHub...\nMohon tunggu.";
-
-    const r = await fetch("/api/update", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-admin-code": kode
-      },
-      body: JSON.stringify({
-        id: updateId,
-        versi,
-        ukuran,
-        link
-      })
-    });
-
-    const hasil = await r.json().catch(() => ({}));
-
-    if (!r.ok || !hasil.ok) {
-      if (r.status === 401 || r.status === 403)
-        kodeAdmin = "";
-
-      throw new Error(hasil.error || "Gagal menyimpan pembaruan.");
-    }
-
-    const waktu = waktuWIB();
-
-    const index = D.apps.findIndex(
-      a => String(a.id) === String(updateId)
-    );
-
-    if (index !== -1) {
-      D.apps[index] = {
-        ...D.apps[index],
-        versi,
-        ukuran,
-        link,
-        diperbarui: waktu.iso
-      };
-    }
-
-    $("updateWaktu").textContent = waktu.teks;
-
-    $("updateStatus").textContent =
-      "✅ PEMBARUAN BERHASIL DISIMPAN!\n\n" +
-      "Aplikasi: " + hasil.nama + "\n" +
-      "Versi baru: " + versi + "\n" +
-      "Ukuran: " + ukuran + " MB\n" +
-      "Link download: " + link + "\n\n" +
-      "apps.json berhasil diperbarui di GitHub.\n" +
-      "Commit: " + hasil.commit + "\n\n" +
-      "Website akan diperbarui setelah deployment Vercel selesai.";
-
-    isiPilihanUpdate();
-    $("pilihApp").value = updateId;
-    muatPilihanApp();
+    await loadData();
+    $("pilihApp").value = id;
+    isiFormUpdate();
+    tulis(pesan, "ok");
 
   } catch (e) {
-    $("updateStatus").textContent = "⚠️ " + e.message;
+    tulis("⚠️ " + (e && e.message ? e.message : "Gagal."), "err");
   } finally {
-    tombol.disabled = false;
-    tombol.textContent = "⚡ Simpan Pembaruan";
+    sibuk = false;
+    $("btnUpdate").disabled = false;
   }
 }
 
-/* ===== Kosongkan formulir ===== */
-function kosongkanForm() {
-  [
-    "nama",
-    "link",
-    "versi",
-    "ukuran",
-    "playstore",
-    "pesan",
-    "hasilAnalisis",
-    "hasilGemini"
-  ].forEach(id => $(id).value = "");
+$("btnUpdate").addEventListener("click", simpanUpdate);
 
-  document.querySelectorAll(".build, .kat").forEach(x => {
-    x.checked = false;
-  });
-
-  kategoriDipilih = [];
-  infoKategori();
-
-  antrean.forEach(f => URL.revokeObjectURL(f.url));
-  antrean = [];
-
-  gambarKecil();
-
-  $("salinPrompt").disabled = true;
-  $("uploadGemini").disabled = false;
-  $("uploadGemini").textContent = "🚀 Periksa dan Upload ke ANXERO";
-  $("uploadGeminiStatus").textContent = "";
-
-  ustatus("");
-
-  status(dataSiap
-    ? "Terhubung ke apps.json: " + D.apps.length + " aplikasi."
-    : ""
-  );
+/* ===== mulai ===== */
+if (state.kode) {
+  $("kode").value = state.kode;
+  $("kodeInfo").textContent = "✅ Tersimpan di HP ini.";
 }
-
-/* ===== Event ===== */
-$("buat").addEventListener("click", buatJSON);
-$("salinPrompt").addEventListener("click", salinPrompt);
-$("uploadGemini").addEventListener("click", uploadHasilGemini);
-$("kosong").addEventListener("click", kosongkanForm);
-
-$("kode").addEventListener("input", () => {
-  kodeAdmin = "";
-});
-
-$("modeTambah").addEventListener("click", () => pilihMode("tambah"));
-$("modeUpdate").addEventListener("click", () => pilihMode("update"));
-
-$("pilihApp").addEventListener("change", muatPilihanApp);
-$("buatUpdate").addEventListener("click", buatUpdateJSON);
-
-tampilWaktu();
-setInterval(tampilWaktu, 15000);
 loadData();
 </script>
-
 </body>
 </html>
