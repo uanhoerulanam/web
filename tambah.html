@@ -49,6 +49,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 #hasilAnalisis{min-height:380px;font:12px/1.6 monospace}
 #hasilGemini{min-height:300px;font:12px/1.6 monospace}
 .upload-info{background:#102a20;border:1px solid #25d36655;border-radius:12px;padding:12px;color:#b8f5ce;font-size:12px;line-height:1.6;margin-top:12px}
+
+/* Pengelola kategori */
+.category-manager{margin-top:16px;padding:14px;border:1px solid #7185ff55;border-radius:13px;background:#10172e}
+.category-manager h3{font-size:14px;margin-bottom:7px}
+.category-manager .help{margin-bottom:12px}
+.category-manager button{margin-top:14px}
+.category-manager .status{margin-top:10px}
+.category-manager .category-note{font-size:11px;color:#aaa8c5;line-height:1.6;margin-top:8px}
 </style>
 </head>
 
@@ -104,13 +112,32 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#d8e1ff;max
 <div id="kategori" class="checks"></div>
 <small id="kategoriInfo"></small>
 
+<!-- Pengelola kategori baru -->
+<div class="category-manager">
+<h3>➕ Tambah Kategori Baru</h3>
+<p class="help">Tambahkan kategori sendiri. Kategori akan disimpan permanen di apps.json dan bisa digunakan untuk aplikasi berikutnya.</p>
+
+<label>Nama kategori</label>
+<input id="kategoriBaruNama" placeholder="Contoh: HD SW">
+
+<label>ID kategori</label>
+<input id="kategoriBaruId" placeholder="Contoh: hd-sw">
+
+<label>Ikon kategori (opsional)</label>
+<input id="kategoriBaruIkon" placeholder="Contoh: ✨">
+
+<button type="button" id="tambahKategori">➕ Simpan Kategori Baru</button>
+<div id="kategoriBaruStatus" class="status"></div>
+<p class="category-note">ID kategori dibuat otomatis dari nama kategori. Kamu juga bisa mengubah ID secara manual. Gunakan huruf kecil, angka, dan tanda hubung.</p>
+</div>
+
 <label>Pesan dari admin (boleh dikosongkan)</label>
 <textarea id="pesan" placeholder="Contoh: Pakai versi ini kalau versi lama error."></textarea>
 <small>Tampil di halaman aplikasi. Kalau kosong, bagian pesan tidak muncul.</small>
 
 <label>Kode admin</label>
 <input id="kode" type="password" autocomplete="off" placeholder="Kode admin">
-<small>Diperlukan untuk mengunggah logo, screenshot, dan hasil apps.json ke GitHub.</small>
+<small>Diperlukan untuk mengunggah logo, screenshot, kategori, dan hasil apps.json ke GitHub.</small>
 </section>
 
 <section class="card">
@@ -405,6 +432,7 @@ function kategoriOptions() {
     c.type = "checkbox";
     c.value = k.id;
     c.className = "kat";
+    c.checked = kategoriDipilih.includes(k.id);
 
     c.addEventListener("change", () => {
       kategoriDipilih = kategoriDipilih.filter(x => x !== k.id);
@@ -420,6 +448,134 @@ function kategoriOptions() {
     w.appendChild(l);
   });
 }
+
+/* ===== Tambah kategori baru ===== */
+$("kategoriBaruNama").addEventListener("input", () => {
+  const idInput = $("kategoriBaruId");
+
+  if (idInput.dataset.manual !== "1") {
+    idInput.value = slugId($("kategoriBaruNama").value);
+  }
+});
+
+$("kategoriBaruId").addEventListener("input", () => {
+  $("kategoriBaruId").dataset.manual = "1";
+});
+
+async function simpanKategoriBaru() {
+  const tombol = $("tambahKategori");
+  const statusKategori = $("kategoriBaruStatus");
+
+  if (tombol.disabled) return;
+
+  tombol.disabled = true;
+  tombol.textContent = "⏳ Menyimpan kategori...";
+
+  try {
+    if (!dataSiap)
+      throw new Error("apps.json belum berhasil dimuat.");
+
+    const label = val("kategoriBaruNama");
+    const id = slugId(val("kategoriBaruId") || label);
+    const ikon = val("kategoriBaruIkon");
+
+    if (!label)
+      throw new Error("Isi nama kategori.");
+
+    if (label.length > 40)
+      throw new Error("Nama kategori maksimal 40 karakter.");
+
+    if (!id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))
+      throw new Error("ID kategori tidak valid.");
+
+    if (id === "dewasa")
+      throw new Error("ID kategori tersebut tidak dapat digunakan.");
+
+    if (D.kategori.some(k => String(k.id) === id))
+      throw new Error("ID kategori sudah digunakan.");
+
+    if (D.kategori.some(k =>
+      String(k.label || "").toLowerCase() === label.toLowerCase()
+    ))
+      throw new Error("Nama kategori sudah digunakan.");
+
+    const kode = ambilKode();
+
+    if (!kode)
+      throw new Error("Kode admin wajib diisi.");
+
+    const yakin = confirm(
+      "Simpan kategori baru ke apps.json?\n\n" +
+      "Nama: " + label + "\n" +
+      "ID: " + id + "\n" +
+      "Ikon: " + (ikon || "Tidak ada") + "\n\n" +
+      "Kategori akan tersedia untuk aplikasi berikutnya."
+    );
+
+    if (!yakin) {
+      statusKategori.textContent = "Penambahan kategori dibatalkan.";
+      return;
+    }
+
+    statusKategori.textContent = "Menghubungi server GitHub...";
+
+    const r = await fetch("/api/category", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-code": kode
+      },
+      body: JSON.stringify({
+        kategori: { id, label, ikon }
+      })
+    });
+
+    const hasil = await r.json().catch(() => ({}));
+
+    if (!r.ok || !hasil.ok) {
+      if (r.status === 401 || r.status === 403)
+        kodeAdmin = "";
+
+      throw new Error(hasil.error || "Gagal menyimpan kategori.");
+    }
+
+    // Masukkan kategori baru ke data lokal.
+    D.kategori.push(hasil.kategori);
+
+    // Langsung tampilkan kategori baru sebagai checkbox.
+    kategoriOptions();
+
+    // Pilih otomatis kategori yang baru dibuat.
+    kategoriDipilih.push(hasil.kategori.id);
+
+    const checkboxBaru = [...document.querySelectorAll(".kat")]
+      .find(x => x.value === hasil.kategori.id);
+
+    if (checkboxBaru) checkboxBaru.checked = true;
+
+    infoKategori();
+
+    $("kategoriBaruNama").value = "";
+    $("kategoriBaruId").value = "";
+    $("kategoriBaruIkon").value = "";
+    $("kategoriBaruId").dataset.manual = "";
+
+    statusKategori.textContent =
+      "✅ KATEGORI BERHASIL DITAMBAHKAN!\n\n" +
+      "Nama: " + hasil.kategori.label + "\n" +
+      "ID: " + hasil.kategori.id + "\n" +
+      "Total kategori: " + hasil.total + "\n\n" +
+      "Kategori sudah tersimpan di GitHub dan langsung tersedia.";
+
+  } catch (e) {
+    statusKategori.textContent = "⚠️ " + e.message;
+  } finally {
+    tombol.disabled = false;
+    tombol.textContent = "➕ Simpan Kategori Baru";
+  }
+}
+
+$("tambahKategori").addEventListener("click", simpanKategoriBaru);
 
 /* ===== Pilihan APK untuk update ===== */
 function isiPilihanUpdate() {
@@ -954,6 +1110,12 @@ async function buatJSON() {
     $("hasilAnalisis").value = prompt;
     $("salinPrompt").disabled = false;
 
+    // Bersihkan hasil Gemini lama agar tidak tertukar.
+    $("hasilGemini").value = "";
+    $("uploadGeminiStatus").textContent = "";
+    $("uploadGemini").disabled = false;
+    $("uploadGemini").textContent = "🚀 Periksa dan Upload ke ANXERO";
+
     status(
       "✅ PROMPT GEMINI BERHASIL DIBUAT!\n\n" +
       "Nama aplikasi: " + f.nama + "\n" +
@@ -1009,27 +1171,25 @@ async function uploadHasilGemini() {
   const tombol = $("uploadGemini");
   const statusUpload = $("uploadGeminiStatus");
 
+  if (tombol.disabled) return;
+
   tombol.disabled = true;
   tombol.textContent = "⏳ Memeriksa JSON...";
 
   try {
-    if (!dataSiap) {
+    if (!dataSiap)
       throw new Error("apps.json belum berhasil dimuat.");
-    }
 
     let json = $("hasilGemini").value.trim();
 
-    if (!json) {
+    if (!json)
       throw new Error("Tempel hasil JSON dari Gemini terlebih dahulu.");
-    }
 
-    // Bersihkan tanda Markdown jika ikut tersalin.
     json = json
       .replace(/^```(?:json)?\s*/i, "")
       .replace(/\s*```$/, "")
       .trim();
 
-    // Periksa JSON sebelum dikirim.
     let data;
 
     try {
@@ -1048,15 +1208,15 @@ async function uploadHasilGemini() {
     if (data.apps.length !== D.apps.length + 1) {
       throw new Error(
         "Jumlah aplikasi tidak sesuai. Seharusnya ada " +
-        (D.apps.length + 1) + " aplikasi, yaitu aplikasi lama ditambah satu aplikasi baru."
+        (D.apps.length + 1) +
+        " aplikasi, yaitu aplikasi lama ditambah satu aplikasi baru."
       );
     }
 
     const kode = ambilKode();
 
-    if (!kode) {
+    if (!kode)
       throw new Error("Kode admin belum dimasukkan.");
-    }
 
     const konfirmasi = confirm(
       "KONFIRMASI UPLOAD KE ANXERO\n\n" +
@@ -1091,9 +1251,8 @@ async function uploadHasilGemini() {
     const hasil = await r.json().catch(() => ({}));
 
     if (!r.ok || !hasil.ok) {
-      if (r.status === 401 || r.status === 403) {
+      if (r.status === 401 || r.status === 403)
         kodeAdmin = "";
-      }
 
       throw new Error(hasil.error || "Gagal mengunggah apps.json.");
     }
@@ -1108,7 +1267,6 @@ async function uploadHasilGemini() {
 
     tombol.textContent = "✅ Berhasil Diunggah";
 
-    // Muat ulang data terbaru.
     await loadData();
 
   } catch (e) {
