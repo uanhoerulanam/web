@@ -155,6 +155,10 @@
     {
       "id": "sw-hd",
       "label": "SW HD"
+    },
+    {
+      "id": "editor-umum",
+      "label": "editor"
     }
   ],
   "apps": [
