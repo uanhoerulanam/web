@@ -22,14 +22,20 @@ function waktuWIB() {
 function samaData(a, b) {
   if (a === b) return true;
 
-  if (a === null || b === null || typeof a !== "object" || typeof b !== "object") {
+  if (
+    a === null ||
+    b === null ||
+    typeof a !== "object" ||
+    typeof b !== "object"
+  ) {
     return false;
   }
 
   if (Array.isArray(a) !== Array.isArray(b)) return false;
 
   if (Array.isArray(a)) {
-    return a.length === b.length && a.every((v, i) => samaData(v, b[i]));
+    return a.length === b.length &&
+      a.every((v, i) => samaData(v, b[i]));
   }
 
   const ka = Object.keys(a).sort();
@@ -39,12 +45,89 @@ function samaData(a, b) {
     ka.every((k, i) => k === kb[i] && samaData(a[k], b[k]));
 }
 
-function validasiAplikasi(app) {
+function validasiKategori(kategoriLama, kategoriBaru) {
+  if (!Array.isArray(kategoriLama) || !Array.isArray(kategoriBaru)) {
+    return "Properti kategori harus berupa array.";
+  }
+
+  if (kategoriBaru.length < kategoriLama.length) {
+    return "Upload ditolak: kategori lama tidak boleh dihapus.";
+  }
+
+  const idDipakai = new Set();
+
+  // Semua kategori lama wajib tetap sama dan urutannya tidak berubah.
+  for (let i = 0; i < kategoriLama.length; i++) {
+    const lama = kategoriLama[i];
+    const baru = kategoriBaru[i];
+
+    if (!baru || !samaData(lama, baru)) {
+      return "Upload ditolak: kategori lama tidak boleh diubah atau dipindahkan.";
+    }
+
+    if (
+      !lama ||
+      typeof lama.id !== "string" ||
+      !lama.id.trim() ||
+      idDipakai.has(lama.id)
+    ) {
+      return "ID kategori lama bermasalah atau duplikat.";
+    }
+
+    idDipakai.add(lama.id);
+  }
+
+  // Kategori baru hanya boleh ditambahkan setelah kategori lama.
+  for (let i = kategoriLama.length; i < kategoriBaru.length; i++) {
+    const k = kategoriBaru[i];
+
+    if (!k || typeof k !== "object" || Array.isArray(k)) {
+      return "Format kategori baru tidak valid.";
+    }
+
+    if (
+      typeof k.id !== "string" ||
+      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(k.id)
+    ) {
+      return "ID kategori baru tidak valid.";
+    }
+
+    if (idDipakai.has(k.id)) {
+      return "ID kategori " + k.id + " sudah digunakan.";
+    }
+
+    if (typeof k.label !== "string" || !k.label.trim()) {
+      return "Nama kategori baru belum diisi.";
+    }
+
+    if (
+      k.ikon !== undefined &&
+      typeof k.ikon !== "string"
+    ) {
+      return "Ikon kategori baru tidak valid.";
+    }
+
+    idDipakai.add(k.id);
+  }
+
+  return null;
+}
+
+function validasiAplikasi(app, semuaKategori) {
   if (!app || typeof app !== "object" || Array.isArray(app)) {
     return "Data aplikasi baru tidak valid.";
   }
 
-  const wajib = ["id", "slug", "nama", "kategori", "logo", "versi", "ukuran", "link"];
+  const wajib = [
+    "id",
+    "slug",
+    "nama",
+    "kategori",
+    "logo",
+    "versi",
+    "ukuran",
+    "link"
+  ];
 
   for (const k of wajib) {
     if (typeof app[k] !== "string" || !app[k].trim()) {
@@ -60,26 +143,51 @@ function validasiAplikasi(app) {
     return "Slug aplikasi baru tidak valid.";
   }
 
-  if (!Array.isArray(app.build) || !app.build.length ||
-      !app.build.every(x => typeof x === "string" && x.trim())) {
+  if (!semuaKategori.has(app.kategori)) {
+    return "Kategori utama aplikasi tidak ditemukan.";
+  }
+
+  if (app.kategoriTambahan !== undefined) {
+    if (
+      !Array.isArray(app.kategoriTambahan) ||
+      !app.kategoriTambahan.every(
+        x => typeof x === "string" && semuaKategori.has(x)
+      )
+    ) {
+      return "Kategori tambahan aplikasi tidak valid.";
+    }
+  }
+
+  if (
+    !Array.isArray(app.build) ||
+    !app.build.length ||
+    !app.build.every(x => typeof x === "string" && x.trim())
+  ) {
     return "Arsitektur APK aplikasi baru tidak valid.";
   }
 
-  if (!Array.isArray(app.gambar) || !app.gambar.length ||
-      !app.gambar.every(x => typeof x === "string" && x.trim())) {
+  if (
+    !Array.isArray(app.gambar) ||
+    !app.gambar.length ||
+    !app.gambar.every(x => typeof x === "string" && x.trim())
+  ) {
     return "Screenshot aplikasi baru belum tersedia.";
   }
 
   try {
     const download = new URL(app.link);
+
     if (!["http:", "https:"].includes(download.protocol)) {
       return "Link download tidak valid.";
     }
 
     for (const link of [app.logo, ...app.gambar]) {
       const u = new URL(link, "https://anxero.my.id");
-      if (!["http:", "https:"].includes(u.protocol) ||
-          !u.pathname.startsWith("/images/")) {
+
+      if (
+        !["http:", "https:"].includes(u.protocol) ||
+        !u.pathname.startsWith("/images/")
+      ) {
         return "Lokasi gambar harus berada di folder /images/.";
       }
     }
@@ -133,9 +241,18 @@ export default async function handler(req, res) {
     return gagal(res, 400, "JSON tidak valid. Periksa hasil dari Gemini.");
   }
 
-  if (!hasilData || typeof hasilData !== "object" ||
-      Array.isArray(hasilData) || !Array.isArray(hasilData.apps)) {
-    return gagal(res, 400, "Struktur JSON tidak sesuai. Properti apps harus berupa array.");
+  if (
+    !hasilData ||
+    typeof hasilData !== "object" ||
+    Array.isArray(hasilData) ||
+    !Array.isArray(hasilData.apps) ||
+    !Array.isArray(hasilData.kategori)
+  ) {
+    return gagal(
+      res,
+      400,
+      "Struktur JSON tidak sesuai. Properti apps dan kategori harus berupa array."
+    );
   }
 
   async function gh(path, opsi = {}) {
@@ -179,31 +296,62 @@ export default async function handler(req, res) {
       Buffer.from(file.content, "base64").toString("utf8")
     );
 
-    if (!dataLama || !Array.isArray(dataLama.apps)) {
+    if (
+      !dataLama ||
+      !Array.isArray(dataLama.apps) ||
+      !Array.isArray(dataLama.kategori)
+    ) {
       return gagal(res, 500, "Format apps.json lama tidak sesuai.");
     }
 
-    // Pastikan data utama di luar properti apps tidak berubah.
+    // Data utama selain apps dan kategori harus tetap sama.
     const rootLama = { ...dataLama };
     const rootBaru = { ...hasilData };
+
     delete rootLama.apps;
     delete rootBaru.apps;
+
+    delete rootLama.kategori;
+    delete rootBaru.kategori;
 
     if (!samaData(rootLama, rootBaru)) {
       return gagal(
         res,
         400,
-        "Upload ditolak: data utama seperti link, tutorial, atau kategori berubah."
+        "Upload ditolak: data utama seperti link atau tutorial berubah."
       );
     }
+
+    // Validasi kategori lama dan kategori baru.
+    const errorKategori = validasiKategori(
+      dataLama.kategori,
+      hasilData.kategori
+    );
+
+    if (errorKategori) {
+      return gagal(res, 400, errorKategori);
+    }
+
+    const semuaKategori = new Set(
+      hasilData.kategori.map(k => k.id)
+    );
 
     // Pastikan semua aplikasi lama masih ada dan tidak berubah.
     const lamaById = new Map();
 
     for (const app of dataLama.apps) {
-      if (!app || typeof app.id !== "string" || lamaById.has(app.id)) {
-        return gagal(res, 500, "ID aplikasi pada apps.json lama bermasalah.");
+      if (
+        !app ||
+        typeof app.id !== "string" ||
+        lamaById.has(app.id)
+      ) {
+        return gagal(
+          res,
+          500,
+          "ID aplikasi pada apps.json lama bermasalah."
+        );
       }
+
       lamaById.set(app.id, app);
     }
 
@@ -227,7 +375,9 @@ export default async function handler(req, res) {
           return gagal(
             res,
             400,
-            "Upload ditolak: data aplikasi lama dengan ID " + app.id + " berubah."
+            "Upload ditolak: data aplikasi lama dengan ID " +
+              app.id +
+              " berubah."
           );
         }
       } else {
@@ -236,11 +386,19 @@ export default async function handler(req, res) {
     }
 
     if (baru.length !== 1) {
-      return gagal(res, 400, "Hanya satu aplikasi baru yang boleh ditambahkan.");
+      return gagal(
+        res,
+        400,
+        "Hanya satu aplikasi baru yang boleh ditambahkan."
+      );
     }
 
     const aplikasiBaru = baru[0];
-    const errorValidasi = validasiAplikasi(aplikasiBaru);
+
+    const errorValidasi = validasiAplikasi(
+      aplikasiBaru,
+      semuaKategori
+    );
 
     if (errorValidasi) {
       return gagal(res, 400, errorValidasi);
@@ -248,20 +406,23 @@ export default async function handler(req, res) {
 
     const slugBaru = aplikasiBaru.slug.toLowerCase();
 
-    if (hasilData.apps.some(app =>
-      app.id !== aplikasiBaru.id &&
-      String(app.slug || "").toLowerCase() === slugBaru
-    )) {
+    if (
+      hasilData.apps.some(app =>
+        app.id !== aplikasiBaru.id &&
+        String(app.slug || "").toLowerCase() === slugBaru
+      )
+    ) {
       return gagal(res, 409, "Slug aplikasi baru sudah digunakan.");
     }
 
-    // Atur tanggal pembaruan dari server, bukan dari hasil Gemini.
+    // Atur tanggal pembaruan dari server.
     aplikasiBaru.diperbarui = waktuWIB();
 
     const hasil = await gh("/contents/apps.json", {
       method: "PUT",
       body: {
-        message: "Tambah APK via Gemini: " + aplikasiBaru.nama,
+        message:
+          "Tambah APK via Gemini: " + aplikasiBaru.nama,
         content: Buffer.from(
           JSON.stringify(hasilData, null, 2) + "\n"
         ).toString("base64"),
@@ -275,20 +436,28 @@ export default async function handler(req, res) {
       message: "apps.json berhasil diperbarui.",
       nama: aplikasiBaru.nama,
       total: hasilData.apps.length,
+      totalKategori: hasilData.kategori.length,
       commit: hasil.commit.sha
     });
 
   } catch (e) {
-    console.error("Upload hasil Gemini gagal:", e.status, e.message);
+    console.error(
+      "Upload hasil Gemini gagal:",
+      e.status,
+      e.message
+    );
 
     return gagal(
       res,
-      e.status === 409 || e.status === 422 ? 409 : e.status || 500,
+      e.status === 409 || e.status === 422
+        ? 409
+        : e.status || 500,
       e.status === 401 || e.status === 403
         ? "GitHub menolak token. Periksa izin Contents: Read and write."
         : e.status === 404
           ? "Repository, branch, atau apps.json tidak ditemukan."
-          : e.message || "Terjadi kesalahan saat mengunggah apps.json."
+          : e.message ||
+            "Terjadi kesalahan saat mengunggah apps.json."
     );
   }
 }
