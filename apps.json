@@ -159,6 +159,109 @@
   ],
   "apps": [
     {
+      "id": "clearstatus",
+      "slug": "clearStatus",
+      "nama": "clearStatus",
+      "kategori": "sw-hd",
+      "logo": "images/clearstatus-logo-s27j.jpg",
+      "versi": "3.26",
+      "ukuran": "40.14",
+      "build": [
+        "arm64-v8a"
+      ],
+      "tagline": "Aplikasi pengoptimal foto dan video untuk membantu menghasilkan Status WhatsApp yang lebih jernih dan mengurangi efek buram.",
+      "deskripsi": "Clear Status - No Blur Status adalah aplikasi yang membantu mengoptimalkan foto dan video sebelum diunggah ke Status WhatsApp. Aplikasi ini dirancang untuk mengurangi penurunan kualitas media yang dapat terjadi saat mengunggah Status sehingga hasilnya terlihat lebih jelas. Pengguna cukup memilih foto atau video, menjalankan proses optimasi, kemudian membuka WhatsApp untuk mengunggah hasilnya. Aplikasi ini juga menyediakan fitur tambahan untuk menyesuaikan konten Status, seperti menambahkan musik, stiker, lokasi, teks, serta mengatur suara video.",
+      "link": "https://sfl.gl/PzSnjH9",
+      "tombol": "Download APK",
+      "playstore": "https://play.google.com/store/apps/details?id=hd.clear.status.app.clearstatus",
+      "gambarJudul": "Tampilan Aplikasi",
+      "gambar": [
+        "images/clearstatus-ss-l2u0.jpg",
+        "images/clearstatus-ss-1eo7.jpg",
+        "images/clearstatus-ss-f0zp.jpg",
+        "images/clearstatus-ss-j0iz.jpg"
+      ],
+      "unggulan": [
+        "Mengoptimalkan foto dan video sebelum diunggah ke Status WhatsApp",
+        "Membantu mengurangi tampilan buram akibat penurunan kualitas media",
+        "Mendukung optimasi foto dan video dalam satu aplikasi",
+        "Proses optimasi praktis dengan satu kali ketuk",
+        "Dilengkapi fitur tambahan untuk menyesuaikan konten Status",
+        "Memudahkan pengguna membuka WhatsApp setelah media selesai dioptimalkan"
+      ],
+      "kelebihan": [
+        "Berfokus pada peningkatan tampilan foto dan video untuk Status WhatsApp",
+        "Mendukung pengolahan foto maupun video",
+        "Proses penggunaan sederhana dan mudah dipahami",
+        "Menyediakan fitur tambahan seperti musik, stiker, teks, dan lokasi",
+        "Membantu menyiapkan media sebelum dibagikan ke WhatsApp",
+        "Mendukung arsitektur arm64-v8a"
+      ],
+      "fitur": [
+        {
+          "judul": "Optimasi Foto & Video",
+          "poin": [
+            "Mengoptimalkan foto sebelum diunggah ke Status WhatsApp",
+            "Mengoptimalkan video untuk membantu mengurangi tampilan buram",
+            "Mendukung pengolahan foto dan video",
+            "Menyediakan proses optimasi melalui satu kali ketuk"
+          ]
+        },
+        {
+          "judul": "Integrasi dengan WhatsApp",
+          "poin": [
+            "Membuka WhatsApp setelah media selesai dioptimalkan",
+            "Memudahkan pengguna melanjutkan proses unggah media ke Status WhatsApp",
+            "Menyediakan alur penggunaan sederhana mulai dari memilih media hingga mengunggahnya"
+          ]
+        },
+        {
+          "judul": "Pengaturan Audio & Musik",
+          "poin": [
+            "Menyediakan pilihan untuk membisukan suara video sebelum diunggah",
+            "Mendukung penambahan musik sendiri pada konten foto dan video"
+          ]
+        },
+        {
+          "judul": "Stiker, Teks & Lokasi",
+          "poin": [
+            "Menambahkan stiker untuk mempercantik foto dan video",
+            "Menambahkan teks atau judul khusus pada gambar dan video",
+            "Menyertakan tag lokasi pada konten Status"
+          ]
+        }
+      ],
+      "kegunaan": [
+        "Mengoptimalkan video sebelum mengunggahnya ke Status WhatsApp",
+        "Membantu mengurangi tampilan video yang buram setelah diunggah",
+        "Meningkatkan kejernihan tampilan foto yang dibagikan melalui Status WhatsApp",
+        "Menyiapkan foto dan video agar lebih sesuai untuk dibagikan ke WhatsApp",
+        "Menambahkan musik sendiri pada konten Status",
+        "Membisukan suara video sebelum dibagikan",
+        "Mempercantik foto dan video menggunakan stiker",
+        "Menambahkan teks, judul, atau lokasi pada konten Status"
+      ],
+      "tips": [
+        "Pilih foto atau video yang ingin digunakan sebelum memulai proses optimasi",
+        "Pastikan proses optimasi selesai sebelum membuka WhatsApp",
+        "Untuk hasil terbaik, gunakan tombol Teruskan (Forward) daripada tombol Bagikan (Share) saat memposting Status sesuai petunjuk pengembang",
+        "Gunakan foto atau video asli dengan kualitas yang baik agar hasil optimasi lebih maksimal",
+        "Periksa kembali hasil media sebelum mengunggahnya ke Status WhatsApp",
+        "Sesuaikan musik, stiker, teks, dan lokasi dengan konten yang ingin dibagikan"
+      ],
+      "catatan": [
+        "Aplikasi ini berfokus pada optimasi media untuk Status WhatsApp, bukan aplikasi pengunduh Status orang lain.",
+        "Hasil akhir tetap dipengaruhi kualitas file asli dan proses kompresi WhatsApp.",
+        "Versi gratis memiliki batas penggunaan optimasi, sedangkan optimasi tanpa batas termasuk dalam fitur Premium.",
+        "Fitur Premium juga menawarkan pemrosesan lebih cepat dan pengalaman tanpa iklan.",
+        "Aplikasi menyediakan iklan dan pembelian dalam aplikasi.",
+        "Hasil optimasi tidak menjamin seluruh foto atau video akan selalu tampil tanpa penurunan kualitas setelah diunggah ke WhatsApp.",
+        "Ketersediaan dan batas penggunaan fitur dapat berubah mengikuti pembaruan aplikasi."
+      ],
+      "pesanAdmin": "KALAU KODENYA\n*Silakan KLIK KIRIM untuk mendapatkan Video HD Anda!*\n\n <null>\n\nCOBA ULANGI LAGI PROSESNYA",
+      "diperbarui": "2026-12-25T13:21:12.657+07:00"
+    },
+    {
       "id": "panda-video-compressor",
       "slug": "Panda-Video-Compressor",
       "nama": "Panda Video Compressor",
