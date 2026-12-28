@@ -180,7 +180,7 @@ function route(){let path=decodeURIComponent(location.pathname).replace(/^\/|\/$
 document.addEventListener('click',e=>{let a=e.target.closest('a[href]');if(!a||a.target==='_blank'||e.defaultPrevented)return;let u=new URL(a.href,location.href);if(u.origin!==location.origin)return;if(!(/^\/(?:index\.html)?$/.test(u.pathname)||/^\/[A-Za-z0-9_-]+\/?$/.test(u.pathname)))return;e.preventDefault();history.pushState(null,'',u.pathname+u.search+u.hash);route()});window.addEventListener('popstate',route);window.addEventListener('hashchange',route);$('#menuButton').addEventListener('click',openDrawer);$('#closeMenu').addEventListener('click',closeDrawer);$('#backdrop').addEventListener('click',closeDrawer);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 async function start(){try{let r=await fetch('/apps.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('apps.json tidak dapat dimuat ('+r.status+').');DATA=await r.json();if(!Array.isArray(DATA.apps)||!Array.isArray(DATA.kategori))throw Error('Format apps.json tidak sesuai.');let l=DATA.link||{};[['waLink',l.wa],['tgLink',l.tg],['ytLink',l.youtube],['ttLink',l.tiktok]].forEach(([id,url])=>{let el=document.getElementById(id);if(url)el.href=url;else el.hidden=true});route()}catch(e){$('#view').innerHTML=`<div class="error"><b>Katalog belum bisa dimuat</b><br>${safe(e.message)}<br>Pastikan apps.json berada di folder utama bersama index.html.</div>`}}start();
 
-/* ===== Verifikasi Turnstile saat web dibuka ===== */
+/* ===== Wajib buka saluran sebelum download ===== */
 (function(){
 const SITE_KEY='0x4AAAAAAG8DngOtL_1kmz5l',KEY='anxero_lolos';
 try{if(sessionStorage.getItem(KEY)==='1')return}catch(e){}
