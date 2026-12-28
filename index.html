@@ -182,29 +182,6 @@ async function start(){try{let r=await fetch('/apps.json?v='+Date.now(),{cache:'
 
 /* ===== Wajib buka saluran sebelum download ===== */
 (function(){
-const SITE_KEY='0x4AAAAAAG8DngOtL_1kmz5l',KEY='anxero_lolos';
-try{if(sessionStorage.getItem(KEY)==='1')return}catch(e){}
-const g=document.createElement('div');
-g.style.cssText='position:fixed;inset:0;z-index:100;background:#080d18;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center';
-g.innerHTML='<h2>Verifikasi dulu</h2><div data-box></div><p data-info style="font-size:13px;color:#a9bdd5">Memastikan kamu bukan bot...</p><button type="button" class="button button-primary" data-ulang hidden>Coba lagi</button>';
-document.body.appendChild(g);document.body.style.overflow='hidden';
-const info=g.querySelector('[data-info]'),ulang=g.querySelector('[data-ulang]');
-const gagal=t=>{info.textContent=t;ulang.hidden=false};
-ulang.onclick=()=>location.reload();
-window.onTurnstile=()=>turnstile.render(g.querySelector('[data-box]'),{sitekey:SITE_KEY,theme:'dark',
-'error-callback':()=>gagal('Verifikasi gagal dimuat.'),
-callback:async token=>{try{
-const r=await fetch('/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});
-const d=await r.json();if(!d.ok)return gagal(d.error||'Verifikasi gagal.');
-try{sessionStorage.setItem(KEY,'1')}catch(e){}
-g.remove();document.body.style.overflow='';
-}catch(e){gagal('Koneksi bermasalah.')}}});
-const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstile';
-sc.onerror=()=>gagal('Verifikasi gagal dimuat.');document.head.appendChild(sc);
-})();
-
-/* ===== Wajib buka saluran sebelum download ===== */
-(function(){
 const KEY='anxero_gabung';let sudah=false;
 try{sudah=localStorage.getItem(KEY)==='1'}catch(e){}
 function buka(url){
