@@ -163,6 +163,68 @@
   ],
   "apps": [
     {
+      "id": "alight-motion",
+      "slug": "Alight-Motion",
+      "nama": "Alight Motion",
+      "kategori": "editor",
+      "logo": "images/alight-motion-logo-tmiy.png",
+      "versi": "5.0.273.1028417",
+      "ukuran": "116.67",
+      "build": [
+        "arm64-v8a"
+      ],
+      "link": "https://sfl.gl/GIwoXyv",
+      "tombol": "Download APK",
+      "gambarJudul": "Tampilan Aplikasi",
+      "gambar": [
+        "images/alight-motion-ss-y8cm.jpg",
+        "images/alight-motion-ss-xnje.jpg",
+        "images/alight-motion-ss-0a3o.jpg",
+        "images/alight-motion-ss-p95q.jpg",
+        "images/alight-motion-ss-29kd.jpg",
+        "images/alight-motion-ss-cgak.jpg",
+        "images/alight-motion-ss-0wyb.jpg",
+        "images/alight-motion-ss-0m64.jpg"
+      ],
+      "playstore": "https://play.google.com/store/apps/details?id=com.alightcreative.motion",
+      "tagline": "jangan lupa aktifkan premium nya dulu seperti di video tutorialnya",
+      "deskripsi": "Alight Motion adalah aplikasi yang memungkinkan pengguna untuk membuat animasi, mengedit video, dan mengolah foto. Aplikasi ini menyediakan berbagai alat untuk menambahkan efek visual ke dalam karya kreatif Anda. Pengguna dapat mengeksplorasi kreativitas dengan fitur-fitur pengeditan yang tersedia di dalam aplikasi. Aplikasi ini dirancang untuk siapa saja yang ingin membuat konten visual berkualitas langsung dari perangkat seluler.",
+      "rating": "3.7",
+      "kelebihan": [
+        "Menyediakan alat untuk membuat animasi",
+        "Mendukung pengeditan video dan foto dalam satu aplikasi",
+        "Memungkinkan penambahan efek visual",
+        "Memudahkan pembuatan konten kreatif"
+      ],
+      "fitur": [
+        {
+          "judul": "Pengeditan Visual",
+          "poin": [
+            "Membuat animasi sendiri",
+            "Mengedit video dengan berbagai alat",
+            "Mengedit foto secara kreatif",
+            "Menambahkan efek visual"
+          ]
+        }
+      ],
+      "kegunaan": [
+        "Membuat animasi pendek untuk media sosial",
+        "Mengedit video hasil rekaman pribadi",
+        "Melakukan penyuntingan foto untuk kebutuhan konten",
+        "Menambahkan efek visual pada proyek video"
+      ],
+      "tips": [
+        "Gunakan alat animasi untuk membuat gerakan pada objek",
+        "Manfaatkan fitur edit video untuk menyusun klip",
+        "Eksplorasi berbagai efek visual untuk mempercantik hasil editan"
+      ],
+      "catatan": [
+        "Ketersediaan fitur mungkin bergantung pada spesifikasi perangkat",
+        "Aplikasi memerlukan ruang penyimpanan yang cukup untuk instalasi"
+      ],
+      "diperbarui": "2026-12-28T16:46:25.052+07:00"
+    },
+    {
       "id": "capcut",
       "slug": "Capcut",
       "nama": "capcut",
