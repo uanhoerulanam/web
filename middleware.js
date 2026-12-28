@@ -212,7 +212,8 @@ function onTurnstile() {
         info.textContent =
           "Verifikasi berhasil. Membuka ANXERO...";
 
-        location.replace("/");
+        // Tetap di halaman yang dituju pengunjung.
+        location.reload();
 
       } catch (error) {
         fail(
@@ -271,8 +272,9 @@ export default async function middleware(request) {
 
   const protectedPath =
     path === "/" ||
+    path === "/index.html" ||
+    path === "/tambah.html" ||
     path === "/apps.json" ||
-    path === "/sitemap.xml" ||
     /^\/[A-Za-z0-9-]+\/?$/.test(path);
 
   if (!protectedPath) {
@@ -301,6 +303,20 @@ export default async function middleware(request) {
     );
 
     if (!isValid) {
+      // Permintaan data dibalas JSON, bukan halaman HTML.
+      if (path === "/apps.json") {
+        return new Response(
+          JSON.stringify({ ok: false, error: "Verifikasi diperlukan." }),
+          {
+            status: 401,
+            headers: {
+              "Content-Type": "application/json; charset=utf-8",
+              "Cache-Control": "no-store"
+            }
+          }
+        );
+      }
+
       return challengePage();
     }
 
