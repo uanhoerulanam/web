@@ -1,39 +1,41 @@
 
 const COOKIE = "anxero_pass";
 const SITE_KEY = "0x4AAAAAAG8DngOtL_1kmz5l";
+const COOKIE_MAX_AGE = 30 * 24 * 60 * 60;
 
 function base64url(bytes) {
   let binary = "";
-  for (const b of bytes) binary += String.fromCharCode(b);
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+
   return btoa(binary)
     .replace(/=/g, "")
     .replace(/\+/g, "-")
     .replace(/\//g, "_");
 }
 
-async function signature(expires, secret) {
-  const encoder = new TextEncoder();
-
+async function createSignature(expires, secret) {
   const key = await crypto.subtle.importKey(
     "raw",
-    encoder.encode(secret),
+    new TextEncoder().encode(secret),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"]
   );
 
-  const result = await crypto.subtle.sign(
+  const signature = await crypto.subtle.sign(
     "HMAC",
     key,
-    encoder.encode("anxero:" + expires)
+    new TextEncoder().encode("anxero:" + expires)
   );
 
-  return base64url(new Uint8Array(result));
+  return base64url(new Uint8Array(signature));
 }
 
 async function validCookie(request, secret) {
-  const raw = request.headers.get("cookie") || "";
-  const match = raw.match(/(?:^|;\s*)anxero_pass=([^;]+)/);
+  const cookieHeader = request.headers.get("cookie") || "";
+  const match = cookieHeader.match(
+    new RegExp("(?:^|;\\s*)" + COOKIE + "=([^;]+)")
+  );
 
   if (!match) return false;
 
@@ -41,15 +43,13 @@ async function validCookie(request, secret) {
   if (parts.length !== 2) return false;
 
   const expires = Number(parts[0]);
+  const now = Math.floor(Date.now() / 1000);
 
-  if (
-    !Number.isSafeInteger(expires) ||
-    expires <= Math.floor(Date.now() / 1000)
-  ) {
+  if (!Number.isSafeInteger(expires) || expires <= now) {
     return false;
   }
 
-  const expected = await signature(expires, secret);
+  const expected = await createSignature(expires, secret);
 
   return parts[1] === expected;
 }
@@ -91,7 +91,8 @@ h1{
 .info{
   color:#a9bdd5;
   font-size:14px;
-  margin-top:18px
+  margin-top:18px;
+  line-height:1.6
 }
 .retry{
   display:none;
@@ -107,10 +108,10 @@ h1{
 </head>
 <body>
 <main class="wrap">
-<h1>Verifikasi keamanan</h1>
-<div class="box" id="turnstile"></div>
-<p class="info" id="info">Memastikan koneksi aman...</p>
-<button class="retry" id="retry" onclick="location.reload()">Coba lagi</button>
+  <h1>Verifikasi keamanan</h1>
+  <div class="box" id="turnstile"></div>
+  <p class="info" id="info">Memastikan koneksi aman...</p>
+  <button class="retry" id="retry" onclick="location.reload()">Coba lagi</button>
 </main>
 
 <script>
@@ -124,7 +125,7 @@ function fail(message) {
 
 function onTurnstile() {
   if (!window.turnstile) {
-    fail("Verifikasi gagal dimuat. Periksa koneksi.");
+    fail("Verifikasi gagal dimuat. Periksa koneksi internet.");
     return;
   }
 
@@ -132,33 +133,53 @@ function onTurnstile() {
     sitekey: "${SITE_KEY}",
     theme: "dark",
 
-    callback: async token => {
+    callback: async function(token) {
       info.textContent = "Memeriksa verifikasi...";
+      retry.style.display = "none";
 
       try {
-        const r = await fetch("/api/verify", {
+        const response = await fetch("/api/verify", {
           method: "POST",
+          credentials: "same-origin",
+          cache: "no-store",
           headers: {
             "Content-Type": "application/json"
           },
           body: JSON.stringify({ token })
         });
 
-        const d = await r.json();
+        const result = await response.json();
 
-        if (!r.ok || !d.ok) {
-          fail(d.error || "Verifikasi gagal.");
+        if (!response.ok || !result.ok) {
+          fail(result.error || "Verifikasi gagal. Silakan coba lagi.");
           return;
         }
 
-        location.reload();
-      } catch (e) {
-        fail("Koneksi bermasalah. Coba lagi.");
+        info.textContent = "Menyimpan status verifikasi...";
+
+        // Pastikan browser sudah menyimpan cookie dan server dapat membacanya.
+        const check = await fetch("/api/verify", {
+          method: "GET",
+          credentials: "same-origin",
+          cache: "no-store"
+        });
+
+        const checkResult = await check.json();
+
+        if (!check.ok || !checkResult.ok) {
+          fail("Status verifikasi belum tersimpan di browser. Periksa pengaturan cookie Chrome, lalu coba lagi.");
+          return;
+        }
+
+        info.textContent = "Verifikasi berhasil. Membuka ANXERO...";
+        location.replace("/");
+      } catch (error) {
+        fail("Koneksi bermasalah. Periksa internet lalu coba lagi.");
       }
     },
 
-    "error-callback": () => {
-      fail("Verifikasi gagal. Muat ulang halaman.");
+    "error-callback": function() {
+      fail("Verifikasi gagal dimuat. Silakan muat ulang halaman.");
     }
   });
 }
@@ -176,18 +197,19 @@ function onTurnstile() {
     status: 200,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "no-store",
+      "Cache-Control": "no-store, no-cache, must-revalidate",
+      "Pragma": "no-cache",
       "X-Content-Type-Options": "nosniff",
       "X-Robots-Tag": "noindex, nofollow"
     }
   });
 }
 
-// FIX: gunakan default export untuk Vercel Routing Middleware
 export default async function middleware(request) {
   const url = new URL(request.url);
   const path = url.pathname;
 
+  // API verifikasi harus selalu bisa diakses.
   if (
     path === "/api/verify" ||
     path.startsWith("/_vercel/")
@@ -195,10 +217,7 @@ export default async function middleware(request) {
     return;
   }
 
-  if (
-    request.method !== "GET" &&
-    request.method !== "HEAD"
-  ) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
     return;
   }
 
@@ -206,15 +225,29 @@ export default async function middleware(request) {
     path === "/" ||
     path === "/apps.json" ||
     path === "/sitemap.xml" ||
-    /^\/[A-Za-z0-9-]+\/?$/.test(path);
+    /^\\/[A-Za-z0-9-]+\\/?$/.test(path);
 
   if (!protectedPath) return;
 
   const secret = process.env.TURNSTILE_SECRET;
 
-  if (!secret || !(await validCookie(request, secret))) {
+  if (!secret) {
+    return new Response("TURNSTILE_SECRET belum diatur di Vercel.", {
+      status: 500,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store"
+      }
+    });
+  }
+
+  const isValid = await validCookie(request, secret);
+
+  if (!isValid) {
     return challengePage();
   }
+
+  return;
 }
 
 export const config = {
