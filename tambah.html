@@ -99,14 +99,17 @@ summary{cursor:pointer;font-size:13px;font-weight:700;color:#c9d2ff}
     <label class="chk"><input type="checkbox" class="build" value="armeabi-v7a"> armeabi-v7a</label>
   </div>
 
+  <label for="pesanAdmin">Pesan dari admin <span style="font-weight:400;color:#aaa8c5">(opsional)</span></label>
+  <textarea id="pesanAdmin" maxlength="1000" placeholder="Tampil di halaman aplikasi"></textarea>
+
   <details>
-    <summary>⚙️ Opsi manual (kalau tanpa Play Store)</summary>
+    <summary>⚙️ Foto tambahan &amp; opsi manual</summary>
 
     <label>Logo aplikasi</label>
     <label class="filebtn">📷 Pilih logo<input type="file" id="fLogo" accept="image/*"></label>
     <div class="thumbs" id="thLogo"></div>
 
-    <label>Screenshot (boleh banyak)</label>
+    <label>Foto / screenshot tambahan (maks. 8, ditambahkan ke screenshot Play Store)</label>
     <label class="filebtn">🖼️ Pilih screenshot<input type="file" id="fFoto" accept="image/*" multiple></label>
     <div class="thumbs" id="thFoto"></div>
 
@@ -141,6 +144,9 @@ summary{cursor:pointer;font-size:13px;font-weight:700;color:#c9d2ff}
 
   <label for="uLink">Link download APK</label>
   <input id="uLink" type="url" placeholder="https://...">
+
+  <label for="uPesan">Pesan dari admin <span style="font-weight:400;color:#aaa8c5">(kosongkan untuk menghapus)</span></label>
+  <textarea id="uPesan" maxlength="1000"></textarea>
 
   <button type="button" id="btnUpdate">💾 Simpan Perubahan</button>
   <div class="status" id="ustatus"></div>
@@ -486,11 +492,13 @@ async function simpanTambah() {
       tulis("Menyiapkan logo…");
       logo = await kecilkan(state.logoManual, 512, true);
     }
-    if (!sss.length && state.fotoManual.length) {
+    if (state.fotoManual.length) {
       tulis("Menyiapkan screenshot…");
+      const sendiri = [];
       for (let i = 0; i < state.fotoManual.length; i++) {
-        sss.push(await kecilkan(state.fotoManual[i], 720, false));
+        sendiri.push(await kecilkan(state.fotoManual[i], 720, false));
       }
+      sss.unshift.apply(sss, sendiri);
     }
 
     if (!logo) throw new Error('Logo tidak dapat. Isi link Play Store yang benar, atau pilih logo manual di "Opsi manual".');
@@ -534,13 +542,14 @@ async function simpanTambah() {
     }
     if (val("tagline")) app.tagline = val("tagline");
     if (val("deskripsi")) app.deskripsi = val("deskripsi");
+    if (val("pesanAdmin")) app.pesanAdmin = val("pesanAdmin");
 
     tulis("Menyimpan ke ANXERO…");
     const res = await api("/api/add", { app: app });
 
     tulis("✅ BERHASIL! " + (res.nama || nama) + " sudah ditambahkan. Total " + (res.total || (state.apps.length + 1)) + " aplikasi.\nHalamannya muncul di situs setelah deploy selesai (±1 menit).", "ok");
 
-    ["nama", "link", "playstore", "versi", "ukuran", "tagline", "deskripsi"].forEach(function (x) { $(x).value = ""; });
+    ["nama", "link", "playstore", "versi", "ukuran", "tagline", "deskripsi", "pesanAdmin"].forEach(function (x) { $(x).value = ""; });
     $("kategori").value = "";
     state.logoManual = null;
     state.fotoManual = [];
@@ -593,6 +602,7 @@ function isiFormUpdate() {
   $("uVersi").value = a.versi || "";
   $("uUkuran").value = a.ukuran || "";
   $("uLink").value = a.link || "";
+  $("uPesan").value = a.pesanAdmin || "";
   $("ustatus").textContent = "";
   $("ustatus").className = "status";
 }
@@ -625,7 +635,7 @@ async function simpanUpdate() {
     $("btnUpdate").disabled = true;
     tulis("Menyimpan perubahan…");
 
-    const res = await api("/api/update", { id: id, versi: versi, ukuran: ukuran, link: link });
+    const res = await api("/api/update", { id: id, versi: versi, ukuran: ukuran, link: link, pesanAdmin: val("uPesan") });
     const pesan = "✅ BERHASIL! " + (res.nama || app.nama) + " → v" + versi + " (" + ukuran + " MB)\nSitus update ±1 menit lagi.";
 
     await loadData();
