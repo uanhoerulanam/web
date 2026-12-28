@@ -56,6 +56,11 @@ export default async function handler(req, res) {
   const ukuran = String(body.ukuran || "").trim();
   const link = String(body.link || "").trim();
 
+  // Tidak dikirim = pesan lama dipertahankan; dikirim kosong = dihapus.
+  const pesanAdmin = typeof body.pesanAdmin === "string" ? body.pesanAdmin.trim() : null;
+  if (pesanAdmin !== null && pesanAdmin.length > 1000)
+    return gagal(400, "Pesan admin maksimal 1000 karakter.");
+
   if (!id) return gagal(400, "ID aplikasi tidak ditemukan.");
   if (!versi || versi.length > 50)
     return gagal(400, "Versi APK tidak valid.");
@@ -129,6 +134,9 @@ export default async function handler(req, res) {
       link,
       diperbarui: waktuWIB()
     };
+
+    if (pesanAdmin) data.apps[index].pesanAdmin = pesanAdmin;
+    else if (pesanAdmin === "") delete data.apps[index].pesanAdmin;
 
     // Simpan apps.json ke GitHub
     const hasil = await gh("/contents/apps.json", {
