@@ -6,6 +6,7 @@ const COOKIE_MAX_AGE = 30 * 24 * 60 * 60;
 
 function verifyCookie(req, secret) {
   const raw = req.headers.cookie || "";
+
   const match = raw.match(
     /(?:^|;\s*)anxero_pass=([^;]+)/
   );
@@ -13,12 +14,16 @@ function verifyCookie(req, secret) {
   if (!match) return false;
 
   const parts = match[1].split(".");
+
   if (parts.length !== 2) return false;
 
   const expires = Number(parts[0]);
   const now = Math.floor(Date.now() / 1000);
 
-  if (!Number.isSafeInteger(expires) || expires <= now) {
+  if (
+    !Number.isSafeInteger(expires) ||
+    expires <= now
+  ) {
     return false;
   }
 
@@ -30,11 +35,16 @@ function verifyCookie(req, secret) {
   const actualBuffer = Buffer.from(parts[1]);
   const expectedBuffer = Buffer.from(expected);
 
-  if (actualBuffer.length !== expectedBuffer.length) {
+  if (
+    actualBuffer.length !== expectedBuffer.length
+  ) {
     return false;
   }
 
-  return crypto.timingSafeEqual(actualBuffer, expectedBuffer);
+  return crypto.timingSafeEqual(
+    actualBuffer,
+    expectedBuffer
+  );
 }
 
 module.exports = async (req, res) => {
@@ -54,7 +64,7 @@ module.exports = async (req, res) => {
     });
   }
 
-  // Pemeriksaan apakah cookie benar-benar sudah tersimpan.
+  // Pemeriksaan cookie yang sudah tersimpan.
   if (req.method === "GET") {
     const valid = verifyCookie(req, secret);
 
@@ -98,10 +108,11 @@ module.exports = async (req, res) => {
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/x-www-form-urlencoded"
+          "Content-Type":
+            "application/x-www-form-urlencoded"
         },
         body: new URLSearchParams({
-          secret,
+          secret: secret,
           response: body.token
         })
       }
@@ -112,30 +123,30 @@ module.exports = async (req, res) => {
     if (!check.ok || !result.success) {
       return res.status(403).json({
         ok: false,
-        error: "Verifikasi Cloudflare ditolak. Silakan coba lagi."
+        error: "Verifikasi Cloudflare ditolak."
       });
     }
 
     const expires =
-      Math.floor(Date.now() / 1000) + COOKIE_MAX_AGE;
+      Math.floor(Date.now() / 1000) +
+      COOKIE_MAX_AGE;
 
     const signature = crypto
       .createHmac("sha256", secret)
       .update("anxero:" + expires)
       .digest("base64url");
 
-    const cookieValue = expires + "." + signature;
-
-    const expiresDate = new Date(
-      expires * 1000
-    ).toUTCString();
+    const cookieValue =
+      expires + "." + signature;
 
     res.setHeader(
       "Set-Cookie",
       COOKIE + "=" + cookieValue +
       "; Path=/" +
       "; Max-Age=" + COOKIE_MAX_AGE +
-      "; Expires=" + expiresDate +
+      "; Expires=" + new Date(
+        expires * 1000
+      ).toUTCString() +
       "; HttpOnly" +
       "; Secure" +
       "; SameSite=Lax"
@@ -143,13 +154,14 @@ module.exports = async (req, res) => {
 
     return res.status(200).json({
       ok: true,
-      expires
+      expires: expires
     });
 
   } catch (error) {
     return res.status(502).json({
       ok: false,
-      error: "Server verifikasi Cloudflare tidak bisa dihubungi."
+      error:
+        "Server verifikasi Cloudflare tidak bisa dihubungi."
     });
   }
 };
