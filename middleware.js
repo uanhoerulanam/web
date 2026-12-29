@@ -275,6 +275,8 @@ export default async function middleware(request) {
     path === "/index.html" ||
     path === "/tambah.html" ||
     path === "/apps.json" ||
+    // Memakai kuota YouTube: hanya untuk pengunjung terverifikasi.
+    path === "/api/music" ||
     /^\/[A-Za-z0-9-]+\/?$/.test(path);
 
   if (!protectedPath) {
@@ -304,7 +306,7 @@ export default async function middleware(request) {
 
     if (!isValid) {
       // Permintaan data dibalas JSON, bukan halaman HTML.
-      if (path === "/apps.json") {
+      if (path === "/apps.json" || path === "/api/music") {
         return new Response(
           JSON.stringify({ ok: false, error: "Verifikasi diperlukan." }),
           {
